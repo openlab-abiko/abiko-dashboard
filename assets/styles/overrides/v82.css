@@ -40,67 +40,151 @@ html body header#globalHeader.v37-header.v38-floating-nav .v37-mainnav a.v37-nav
   min-height:32px!important;height:32px!important;padding:6px 12px!important;
  }
 }
-/* Home: align the card links without making the text artificially equal-height. */
-body[data-view="home"] .v66-highlights .v80-editorial-card .v64-brief-link{
- display:flex!important;flex-direction:column!important;height:100%!important;
+/* Shared editorial cards on the home and council pages. */
+:is(.summary-pickup-head, .summary-card) {
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
 }
-body[data-view="home"] .v66-highlights .v80-editorial-card .v80-card-media{
- flex:0 0 auto!important;height:220px!important;min-height:0!important;
- margin-top:0!important;
+.summary-pickup-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-bottom: 7px;
 }
-body[data-view="home"] .v66-highlights .v81-dashboard-card .v80-card-media{
- height:270px!important;
+.summary-pickup-head > .summary-pickup-title {
+  margin: 0 !important;
+  color: #214e37 !important;
+  font-family: inherit !important;
+  font-size: var(--abiko-pickup-size) !important;
+  font-weight: 650 !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0 !important;
 }
-body[data-view="home"] .v66-highlights .v80-editorial-card .v80-card-media:has(.v66-photo){
- height:auto!important;aspect-ratio:var(--abiko-card-photo-ratio)!important;
+.summary-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #26332b;
+  border-radius: 21px;
+  background: #fff;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  transition: box-shadow .2s ease, transform .2s ease;
 }
-body[data-view="home"] .v80-card-media .v66-photo img{
- position:absolute;inset:0;
+.summary-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 13px 15px 15px;
 }
-/* Keep the city hall podium in the crop below the residential tower. */
-body[data-view="home"] .v80-editorial-card a[href="articles/toshima-cityhall.html"] .v66-photo img{
- object-position:center 85%;
+body[data-view] .summary-card :is(.summary-card-copy, .summary-card-link) .summary-card-title {
+  margin: 0 0 var(--abiko-card-title-gap, 14px) !important;
+  color: #203b2d;
+  font-size: clamp(18px, 1.4vw, 21px) !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  letter-spacing: -.025em !important;
+  text-wrap: balance;
 }
-body[data-view="home"] .v66-highlights .v80-editorial-card .v80-card-bottom{
- margin-top:auto!important;order:4!important;flex:0 0 auto!important;
+.summary-card .summary-card-link {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: none !important;
 }
-body[data-view="home"] .v80-card-copy{width:100%;box-sizing:border-box;}
-body[data-view="home"] .v82-card-meta{
- width:100%;min-width:0;display:flex;align-items:flex-start;
- justify-content:space-between;gap:10px;margin-bottom:13px;
+.summary-card-link::after { content: ""; position: absolute; inset: 0; }
+.summary-card:focus-within { outline: 2px solid #17634c; outline-offset: 2px; }
+:is(.council-chip, .summary-card-chip) {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  border: 1px solid #237253;
+  border-radius: var(--abiko-pill-radius);
+  background: #fff;
+  color: #25664d;
+  font-size: 10px;
+  font-weight: 450;
+  line-height: 1.3;
+  text-decoration: none;
 }
-body[data-view="home"] .v80-category{
- flex:0 1 auto;max-width:72%;margin:0!important;
- background:#fff!important;color:#20724e!important;border:1px solid #27865b!important;
- border-radius:var(--abiko-pill-radius)!important;font-weight:500!important;
+.council-chip { white-space: nowrap; }
+:is(.council-chip--muted, .summary-card-chip--muted) {
+  border-color: #dce4de;
+  background: #e9edeb;
+  color: #34433a;
 }
-body[data-view="home"] .v82-card-date{
- flex:0 0 auto;margin-top:6px;white-space:nowrap;text-align:right;
- font-size:10.5px;line-height:1.4;color:#79857d;font-weight:400;
+.summary-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0 0 10px;
+  color: #52665c;
+  font-size: 11px;
+  line-height: 1.65;
 }
-body[data-view="home"] .v82-card-tags{
- order:3!important;display:flex!important;align-content:flex-start;flex-wrap:wrap;
- gap:6px;padding:13px 21px 13px!important;margin:0!important;min-height:46px;
- box-sizing:border-box;flex:0 0 auto!important;
+.summary-card .summary-card-lead {
+  margin: 0 0 15px !important;
+  color: #48584f !important;
+  font-size: 13px !important;
+  font-weight: 400;
+  line-height: 1.82 !important;
 }
-body[data-view="home"] .v82-card-tag{
- border:0!important;border-radius:var(--abiko-pill-radius);background:#edf0ed;color:#27312a;
- padding:5px 10px;font-size:11px;font-weight:450;line-height:1.4;
- white-space:normal;word-break:keep-all;
+.summary-card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 9px; }
+.summary-card-credit {
+  margin: 0 0 10px;
+  color: #52665c;
+  font-size: 12px;
+  line-height: 1.8;
 }
-body[data-view="home"] .v80-card-bottom{border-top:1px solid #e8eee9!important;}
-@media(min-width:701px){
- /* Grid cards share row height and align their links. */
- body[data-view="home"] .v66-highlights .v80-editorial-card{height:100%!important;}
+.summary-card :is(.summary-card-tags, .summary-card-credit) a { position: relative; z-index: 1; }
+.summary-card-credit a {
+  color: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: .24em;
 }
-@media(max-width:700px){
- body[data-view="home"] .v82-card-meta{gap:9px;margin-bottom:14px;}
- body[data-view="home"] .v80-category{font-size:12px!important;padding:6px 9px!important;max-width:70%;}
- body[data-view="home"] .v82-card-date{font-size:10px;margin-top:5px;}
- body[data-view="home"] .v66-highlights .v81-dashboard-card .v80-card-media{height:285px!important;}
- body[data-view="home"] .v82-card-tags{padding:12px 18px 13px!important;gap:6px;}
- body[data-view="home"] .v82-card-tag{font-size:11.5px;}
+.summary-card-footer {
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid #d2d9d2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
+.summary-card-footer .summary-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: #197454;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.85;
+  white-space: nowrap;
+}
+.summary-card-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transition: transform .16s ease, background-color .16s ease;
+}
+@media (hover: hover) {
+  .summary-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px #14321e1a; }
+  .summary-card:hover .summary-card-arrow { transform: translate(2px, -2px); background: #edf7ed; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .summary-card, .summary-card-arrow { transition: none; }
+  .summary-card:hover, .summary-card:hover .summary-card-arrow { transform: none; }
+}
+
 /* Final mobile brand override: older page-specific selectors had higher specificity. */
 @media(max-width:740px){
  html body header#globalHeader.v37-header.v38-floating-nav .v37-header-inner .v37-brand.brand,

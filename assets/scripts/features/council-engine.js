@@ -143,15 +143,15 @@
     const image = photo ? `<img src="${esc(photo.path)}" alt="" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async">` : '';
     const heading = onPickup ? 'h3' : 'h2';
     return `
-      <li class="g-bill v73-bill council-result-card">
+      <li class="g-bill v73-bill council-result-card summary-card">
         <div class="council-photo-frame"><span aria-hidden="true">写真を表示できません</span>${image}</div>
-        <div class="council-card-content">
-          <${heading}><a class="council-result-link" href="${articleRoute(session, item.id)}">${esc(item.title)}</a></${heading}>
+        <div class="council-card-content summary-card-copy">
+          <${heading} class="summary-card-title"><a class="council-result-link summary-card-link" href="${articleRoute(session, item.id)}">${esc(item.title)}</a></${heading}>
           ${meta(item, session, onPickup)}
-          <p class="v73-bill-lead">${esc(item.lead)}</p>${tags(item, session)}
-          ${photo ? `<p class="council-photo-credit"><a href="case-photo-sources.html#photo-${esc(photoId)}"
+          <p class="v73-bill-lead summary-card-lead">${esc(item.lead)}</p>${tags(item, session)}
+          ${photo ? `<p class="council-photo-credit summary-card-credit"><a href="case-photo-sources.html#photo-${esc(photoId)}"
             aria-label="写真はイメージです。写真の出典を見る">写真はイメージです</a></p>` : ''}
-          <div class="g-billbottom">${billVotePills(item, session)}<b aria-hidden="true">詳しく見る ↗</b></div>
+          <div class="g-billbottom summary-card-footer">${billVotePills(item, session)}<span class="summary-card-action" aria-hidden="true">詳しく見る <span class="summary-card-arrow">↗</span></span></div>
         </div>
       </li>`;
   }

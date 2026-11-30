@@ -7,18 +7,51 @@ const nfmt=(v,d=1)=>Number(v).toLocaleString('ja-JP',{maximumFractionDigits:d});
 const colors=['#24795f','#77ad9c','#b5c9a4','#d5b684','#a0bdca','#bd9caa','#8aaea4','#b6b6cd','#d8aa8b','#a7b19e','#b9c9a0'];
 function randomIndex(max){if(globalThis.crypto?.getRandomValues){const range=new Uint32Array(1);crypto.getRandomValues(range);return range[0]%max}return Math.floor(Math.random()*max)}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const k=randomIndex(i+1);[a[k],a[i]]=[a[i],a[k]]}return a}
-const TEGANUMA_FALLBACK={src:'https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20Tega.JPG?width=960',alt:'手賀沼の景観'};
-const photo=(src,alt,credit)=>{
- const usingFallback=!src;
- const actualSrc=src||TEGANUMA_FALLBACK.src;
- const actualAlt=usingFallback?TEGANUMA_FALLBACK.alt:(alt||'資料写真');
- const actualCredit=usingFallback?'':(credit||'参考写真');
- const fallbackSrc=escape(TEGANUMA_FALLBACK.src);
- const fallbackAlt=escape(TEGANUMA_FALLBACK.alt);
- return `<figure class="v66-photo ${usingFallback?'is-fallback-photo':''}"><img src="${escape(actualSrc)}" alt="${escape(actualAlt)}" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.fallbackApplied){this.dataset.fallbackApplied='1';this.src='${fallbackSrc}';this.alt='${fallbackAlt}';var cap=this.parentElement.querySelector('figcaption');if(cap){cap.textContent='';cap.hidden=true;}this.parentElement.classList.add('is-fallback-photo');return;}this.style.display='none';this.parentElement.classList.add('is-missing-photo')"><figcaption${actualCredit?'':' hidden'}>${escape(actualCredit)}</figcaption></figure>`
+const TEGANUMA_FALLBACK={
+ src:'https://commons.wikimedia.org/wiki/Special:FilePath/Lake%20Tega.JPG?width=960',
+ alt:'手賀沼の景観',
+ creditId:'photo-file-Lake_Tega.JPG'
 };
-const projectPool=P.map(p=>({category:'市の重点事業を見る',title:p.title,topic:p.topic,region:p.region,summary:p.summary||p.background||'我孫子市が2026年度に取り組む重点事業の内容を、公開資料から見ていきます。',href:`projects.html?project=${p.id}&detail=1#projectGrid`,medium:'photo',art:photo(p.illustration,p.illustrationAlt,'地域・施設の参考写真（事業対象の写真とは限りません）'),fallback:`<div class="v66-text-art"><small>2026年度 / 指定事務事業 ${String(p.id).padStart(2,'0')}</small><strong>${escape(p.topic)}</strong></div>`}));
-const casePool=ST.map(a=>({category:'先行事例を見る',title:a.headline||a.title,location:a.location,caseCategory:a.categoryLabel,summary:a.deck||a.lead||'他のまちの取り組みを手がかりに、我孫子でできることを考えます。',href:`articles/${encodeURIComponent(a.slug)}.html`,medium:'photo',art:photo(a.image,a.photoSubject||a.headline,a.photoCredit||'出典・ライセンスは事例本文に記載'),fallback:`<div class="v66-text-art"><small>先行事例 / ${escape(a.location)}</small><strong>${escape(a.categoryLabel)}</strong></div>`}));
+const creditLink=id=>`case-photo-sources.html#${encodeURIComponent(id)}`;
+function projectPhoto(project){
+ const filename=project.illustration?.match(/^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^?#]+)/)?.[1];
+ if(!filename)return TEGANUMA_FALLBACK;
+ return {
+  src:project.illustration,
+  alt:project.illustrationAlt||'地域・施設の参考写真',
+  creditId:'photo-file-'+decodeURIComponent(filename).replaceAll(' ','_')
+ };
+}
+function mountPhoto(card,photo){
+ const image=card.querySelector('.v66-photo img');
+ const credit=card.querySelector('.summary-card-credit');
+ const creditAnchor=credit.firstElementChild;
+ let usingFallback=photo===TEGANUMA_FALLBACK;
+ function onError(){
+  if(usingFallback){
+   image.hidden=true;
+   credit.hidden=true;
+   return;
+  }
+  usingFallback=true;
+  creditAnchor.href=creditLink(TEGANUMA_FALLBACK.creditId);
+  creditAnchor.setAttribute('aria-label',TEGANUMA_FALLBACK.alt+'の出典・利用条件を見る');
+  image.alt=TEGANUMA_FALLBACK.alt;
+  image.src=TEGANUMA_FALLBACK.src;
+ }
+ image.addEventListener('error',onError);
+}
+const projectPool=P.map(p=>({
+ category:'市の重点事業を見る',title:p.title,topic:p.topic,region:p.region,
+ summary:p.summary||p.background||'我孫子市が2026年度に取り組む重点事業の内容を、公開資料から見ていきます。',
+ href:`projects.html?project=${p.id}&detail=1#projectGrid`,medium:'photo',photo:projectPhoto(p)
+}));
+const casePool=ST.map(a=>({
+ category:'先行事例を見る',title:a.headline||a.title,location:a.location,caseCategory:a.categoryLabel,
+ summary:a.deck||a.lead||'他のまちの取り組みを手がかりに、我孫子でできることを考えます。',
+ href:`articles/${encodeURIComponent(a.slug)}.html`,medium:'photo',
+ photo:a.image?{src:a.image,alt:a.photoSubject||a.headline,creditId:a.photoCreditId||'photo-case-'+a.slug}:TEGANUMA_FALLBACK
+}));
 const issueNames=['人口・世代','地域の仕事','財政と基金','子育て・教育','健康と介護','道路と交通','市民参加','ごみ処理施設','市役所庁舎','手賀沼の環境'];
 const issueIntroductions=[
  '人口の変化と世代ごとの人数を知ると、学校や医療、地域のこれからが見えてきます。',
@@ -32,7 +65,7 @@ const issueIntroductions=[
  '古くなった市役所庁舎をどうするか。建替えや施設の使い方を考えるための材料です。',
  '手賀沼の水質はどう変わってきたのか。測定結果から身近な自然環境を考えます。'
 ];
-const issues=issueNames.map((name,i)=>({category:'我孫子市10の論点',title:name,issueIndex:i,summary:issueIntroductions[i],href:`issues.html?issue=${i+1}#issueContent`,medium:'photo',art:photo('',`手賀沼の景観（${name}のサマリー用代替画像）`,'')}));
+const issues=issueNames.map((name,i)=>({category:'我孫子市10の論点',title:name,issueIndex:i,summary:issueIntroductions[i],href:`issues.html?issue=${i+1}#issueContent`,medium:'photo',photo:TEGANUMA_FALLBACK}));
 const budgetPool=[
  {category:'市のお金',title:'今年の予算、何が変わった？',href:'budget.html#features',medium:'viz',chart:'budget'},
  {category:'市のお金',title:'暮らしのどこに、使われる？',href:'budget.html#everyday',medium:'viz',chart:'spending'},
@@ -102,9 +135,11 @@ function councilViz(item){
    <div class="v81-council-sub">${escape(b.category)} ・ ${escape(b.dateSubmitted.slice(0,7).replace('-','.'))} 提出</div>
  </div>`;
 }
-function cover(item){if(item.medium==='council')return councilViz(item);
-if(item.medium==='viz')return `<div class="v66-graphic" data-v66-graphic="${escape(item.chart)}">${item.series?'<span class="v66-chart-fallback">集計データを表示します</span>':''}</div>`;
- return item.art||item.fallback||photo('','','')}
+function cover(item){
+ if(item.medium==='council')return councilViz(item);
+ if(item.medium==='viz')return `<div class="v66-graphic" data-v66-graphic="${escape(item.chart)}">${item.series?'<span class="v66-chart-fallback">集計データを表示します</span>':''}</div>`;
+ return `<figure class="v66-photo"><img src="${escape(item.photo.src)}" alt="${escape(item.photo.alt)}" referrerpolicy="no-referrer" loading="lazy"></figure>`;
+}
 /* Explicit editorial dates: the year on municipal data is the target year,
  * the case/issue label is the date this summary was edited, not its source date. */
 const issueKeywords=[
@@ -154,7 +189,21 @@ function editorialTags(item){
 }
 function card(item){
  const date=editorialDate(item), tags=editorialTags(item);
- return `<article class="v64-brief v65-brief v66-brief v80-editorial-card ${item.medium==='council'?'v81-council-card':''} ${item.chart==='dashboard'?'v81-dashboard-card':''}"><a class="v64-brief-link" href="${item.href}" aria-label="${escape(item.category)}：${escape(item.title)}の詳細を開く"><div class="v80-card-copy"><div class="v82-card-meta"><span class="v80-category">${escape(item.category)}</span><time class="v82-card-date" title="年度は資料の対象年度、提出日は議案の提出日、それ以外はサマリーの編集基準日です">${escape(date)}</time></div><h3 class="v80-card-title">${escape(item.title)}</h3><p class="v80-card-summary">${escape(item.summary||'公開資料を手がかりに、我孫子のこれからを考えます。')}</p></div><div class="v64-brief-art v65-card-art v80-card-media">${cover(item)}</div><div class="v82-card-tags" aria-label="関連するキーワード">${tags.map(tag=>`<span class="v82-card-tag">${escape(tag)}</span>`).join('')}</div><div class="v80-card-bottom"><span>詳しく見る</span><span class="v80-card-arrow" aria-hidden="true">↗</span></div></a></article>`;
+ const credit=item.photo
+  ? `<p class="summary-card-credit"><a href="${creditLink(item.photo.creditId)}" aria-label="${escape(item.photo.alt)}の出典・利用条件を見る">写真の出典</a></p>` : '';
+ return `<article class="v66-brief v80-editorial-card summary-card ${item.medium==='council'?'v81-council-card':''} ${item.chart==='dashboard'?'v81-dashboard-card':''}">
+  <a class="summary-card-link" href="${escape(item.href)}" aria-label="${escape(item.category)}：${escape(item.title)}の詳細を開く">
+   <div class="v80-card-media">${cover(item)}</div>
+   <h3 class="summary-card-title">${escape(item.title)}</h3>
+  </a>
+  <div class="summary-card-copy">
+   <p class="summary-card-meta"><span class="v80-category summary-card-chip">${escape(item.category)}</span><time title="年度は資料の対象年度、提出日は議案の提出日、それ以外はサマリーの編集基準日です">${escape(date)}</time></p>
+   <p class="summary-card-lead">${escape(item.summary||'公開資料を手がかりに、我孫子のこれからを考えます。')}</p>
+   <div class="summary-card-tags" aria-label="関連するキーワード">${tags.map(tag=>`<span class="v82-card-tag summary-card-chip summary-card-chip--muted">${escape(tag)}</span>`).join('')}</div>
+   ${credit}
+   <div class="v80-card-bottom summary-card-footer"><span class="summary-card-action" aria-hidden="true">詳しく見る <span class="summary-card-arrow">↗</span></span></div>
+  </div>
+ </article>`;
 }
 function miniHead(label,right){return `<div class="v66-minihead"><b>${escape(label)}</b><span>${escape(right||'')}</span></div>`}
 function stacked(el,rows,total,label){const cols=rows.map((r,i)=>r.color||colors[i%colors.length]);const top=rows.reduce((s,r)=>s+r.value,0);el.innerHTML=miniHead(label,'2026年度')+`<div class="v66-stacked-bar">${rows.map((r,i)=>`<span style="width:${r.value/top*100}%;background:${cols[i]}"><b title="${escape(r.name)} ${nfmt(r.value,2)}億円"></b></span>`).join('')}</div><div class="v66-fin-key">${rows.map((r,i)=>`<span><i style="background:${cols[i]}"></i><em>${escape(r.name)}</em><b>${nfmt(r.value/total*100)}%</b></span>`).join('')}</div>`}
@@ -276,8 +325,17 @@ function mount(){
  }
  
  const selected=[...shuffle(projectPool).slice(0,2),...shuffle(budgetPool).slice(0,2),...shuffle(casePool).slice(0,2),...shuffle(issues).slice(0,2),...shuffle(graphPool).slice(0,2),...shuffle(councilPool).slice(0,2)];
- const arranged=shuffle(selected);holder.classList.add('v65-highlights','v64-highlights','v66-highlights');holder.innerHTML=`<div class="v64-brief-inner"><h2 class="v78-pickup-heading"><span>Pick UP</span> 注目のコンテンツ</h2><div class="v64-brief-grid">${arranged.map(card).join('')}</div></div>`;
- holder.querySelectorAll('.v66-brief').forEach((el,i)=>{const item=arranged[i];if(item.medium==='photo'&&!item.art){const a=el.querySelector('.v65-card-art');if(a)a.insertAdjacentHTML('afterbegin',item.fallback||'')}if(item.medium==='viz')renderGraphic(el.querySelector('.v66-graphic'),item)});
+ const arranged=shuffle(selected);
+ holder.classList.add('v65-highlights','v64-highlights','v66-highlights');
+ holder.innerHTML=`<div class="v64-brief-inner">
+  <div class="summary-pickup-head"><h2 class="summary-pickup-title" id="home-pickup-title" lang="en">Pick UP</h2></div>
+  <div class="v64-brief-grid">${arranged.map(card).join('')}</div>
+ </div>`;
+ holder.querySelectorAll('.v66-brief').forEach((el,i)=>{
+  const item=arranged[i];
+  if(item.photo)mountPhoto(el,item.photo);
+  if(item.medium==='viz')renderGraphic(el.querySelector('.v66-graphic'),item);
+ });
  const cells=[...holder.querySelectorAll('.v66-brief')];if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v65-visible','v66-inview');io.unobserve(e.target)}})},{threshold:.12});cells.forEach(el=>io.observe(el))}else cells.forEach(el=>el.classList.add('v65-visible','v66-inview'));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();

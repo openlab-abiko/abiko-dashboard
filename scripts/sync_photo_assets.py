@@ -6,6 +6,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "assets/data/photo-sources.json"
@@ -22,6 +23,10 @@ COVER = re.compile(
 
 def link(url, label):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
+
+
+def commons_title(source):
+    return unquote(urlsplit(source).path).rsplit("File:", 1)[-1].replace("_", " ")
 
 
 def cover(photo, edits):
@@ -55,18 +60,33 @@ def credits_html(data, articles):
         use[key].append(link(f"gikai.html#record/{record}", record))
     rows = []
     for key, photo in data["assets"].items():
+        source = photo["sourceUrl"]
         rows.append(
             f'<li id="photo-{escape(key, quote=True)}"><strong>{escape(photo["caption"])}</strong>'
             f'<br>撮影：{escape(photo["creator"])} ／ {link(photo["licenseUrl"], photo["license"])}'
-            f' ／ {link(photo["sourceUrl"], "写真の出典")} ／ {link(photo["imageUrl"], "原画像")}'
+            f' ／ 原題・出典：{link(source, commons_title(source))} ／ {link(photo["imageUrl"], "原画像")}'
             f'<br>使用先：{"、".join(use[key]) or escape(photo.get("previousUse", "未使用"))}</li>'
         )
     row_html = "\n".join(rows)
+    case_rows = []
+    for slug, article in articles.items():
+        if slug in data["cases"] or not article.get("image"):
+            continue
+        source = article["photoSource"]
+        case_rows.append(
+            f'<li id="photo-case-{escape(slug, quote=True)}"><strong>{escape(article["photoSubject"])}</strong>'
+            f'<br>撮影：{escape(article["photoCreator"])} ／ {link(article["photoLicenseUrl"], article["photoLicense"])}'
+            f' ／ 原題・出典：{link(source, commons_title(source))}'
+            f'<br>表示に合わせてトリミング。使用先：{link(f"articles/{slug}.html", article["title"])}</li>'
+        )
+    case_html = "\n".join(case_rows)
     return (
         f'{START}\n<section aria-labelledby="editorial-photo-title">'
         '<h2 id="editorial-photo-title">市議会と海外事例の写真</h2>'
         f'<p>確認日：{escape(data["verifiedOn"])}。{escape(data["edits"])}</p>\n'
-        f'<ul class="editorial-photo-credits">{row_html}</ul></section>\n{END}'
+        f'<ul class="editorial-photo-credits">{row_html}</ul>\n'
+        '<h3>先行事例の写真（Wikimedia Commonsからの表示）</h3>\n'
+        f'<ul class="editorial-photo-credits">{case_html}</ul></section>\n{END}'
     )
 
 
@@ -83,6 +103,7 @@ def render(data):
         item.update(
             image=photo["path"],
             photoCredit=f'写真：{photo["caption"]} ／ {photo["creator"]} ／ {photo["license"]}',
+            photoCreditId=f"photo-{key}",
             photoCreator=photo["creator"],
             photoLicense=photo["license"],
             photoSource=photo["sourceUrl"],

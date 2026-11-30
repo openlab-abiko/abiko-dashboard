@@ -58,6 +58,23 @@ def chip_metrics(chips):
     })""")
 
 
+def text_metrics(card, selectors):
+    return card.evaluate("""(card, selectors) => selectors.map(selector => {
+      const style = getComputedStyle(card.querySelector(selector));
+      return [style.fontFamily, style.fontSize, style.fontWeight, style.lineHeight];
+    })""", selectors)
+
+
+def card_hover(card):
+    page = card.page
+    page.emulate_media(reduced_motion="no-preference")
+    card.hover()
+    expect(card).to_have_css("transform", "matrix(1, 0, 0, 1, 0, -3)")
+    expect(card.locator(".summary-card-arrow")).to_have_css("transform", "matrix(1, 0, 0, 1, 2, -2)")
+    page.mouse.move(0, 0)
+    page.emulate_media(reduced_motion="reduce")
+
+
 def exercise_home_cards(browser, origin, viewport):
     width, height = viewport
     page = page_for(browser, origin, width, height)
@@ -79,16 +96,49 @@ def exercise_home_cards(browser, origin, viewport):
     for frame in cards.locator(".v80-card-media:has(.v66-photo)").all():
         box = frame.bounding_box()
         assert abs(box["width"] / box["height"] - 16 / 9) < 0.02, box
+    for target in (toshima.locator(".v80-card-media"), toshima.locator("img")):
+        expect(target).to_have_css("border-bottom-left-radius", "0px")
+        expect(target).to_have_css("border-bottom-right-radius", "0px")
     expect(toshima.locator("img")).to_have_css("object-fit", "cover")
     expect(cards.locator(".v80-category").first).to_have_css("border-radius", "999px")
     expect(cards.locator(".v82-card-tag").first).to_have_css("border-radius", "999px")
-    aligned_card_links(page.locator(".v64-brief-grid"), ".v80-card-bottom", {1440: 3, 768: 2, 390: 1}[width])
+    columns = {1440: 3, 768: 2, 390: 1}[width]
+    grid = page.locator(".v64-brief-grid")
+    grid_columns(grid, columns)
+    aligned_card_links(grid, ".v80-card-bottom", columns)
     no_overflow(page)
-    label_size = page.locator(".v78-pickup-heading span").evaluate("el => getComputedStyle(el).fontSize")
+
+    order = [".v80-card-media", ".summary-card-title", ".v80-category", ".summary-card-lead",
+             ".v82-card-tag", ".summary-card-action"]
+    positions = toshima.evaluate("(el, selectors) => selectors.map(s => el.querySelector(s).getBoundingClientRect().top)", order)
+    assert sorted(set(positions)) == positions, positions
+    text_selectors = order[1:] + [".summary-card-credit a"]
+    home_metrics = text_metrics(toshima, text_selectors)
+    pickup_heading = page.locator("#home-pickup-title")
+    expect(pickup_heading).to_have_text("Pick UP")
+    label_size = pickup_heading.evaluate("el => getComputedStyle(el).fontSize")
+    if width == 1440:
+        card_hover(toshima)
+    toshima.locator(".summary-card-link").focus()
+    expect(toshima).to_have_css("outline-width", "2px")
+    credit = toshima.get_by_role("link", name=re.compile("の出典・利用条件を見る"))
+    expect(credit).to_have_text("写真の出典")
+    credit.click()
+    expect(page).to_have_url(root + "case-photo-sources.html#photo-case-toshima-cityhall")
+    expect(page.locator("#photo-case-toshima-cityhall")).to_be_in_viewport()
+    expect(page.locator("#photo-case-toshima-cityhall").get_by_role("link", name=re.compile(r"CC BY"))).to_be_visible()
+
     page.goto(root + "gikai.html")
     expect(page.locator("#council-pickup-title")).to_have_css("font-size", label_size)
+    council = page.locator("#council-pickup-results .summary-card").first
+    expect(council).to_be_visible()
+    council_metrics = text_metrics(council, [".summary-card-title a", ".council-meta .council-chip", ".summary-card-lead",
+                                          ".council-tag-list .council-chip", ".summary-card-action", ".summary-card-credit a"])
+    assert home_metrics == council_metrics, (home_metrics, council_metrics)
+    if width == 1440:
+        card_hover(council)
     page.close()
-    print(f"PASS: {width} × {height}, homepage photo crops and aligned card links.")
+    print(f"PASS: {width} × {height}, shared cards, Pick UP, photo crops, credit links and aligned card links.")
 
 
 def exercise_photos(browser, origin):
@@ -120,7 +170,7 @@ def exercise_photos(browser, origin):
     credit.click()
     expect(page).to_have_url(root + anchor)
     expect(page.locator("#" + anchor.split("#")[1])).to_be_in_viewport()
-    expect(page.locator(".editorial-photo-credits > li")).to_have_count(len(photos["assets"]))
+    expect(page.locator(".editorial-photo-credits").first.locator("li")).to_have_count(len(photos["assets"]))
 
     page.route("**/assets/images/editorial/*.webp", lambda route: route.abort())
     page.goto(root + "gikai.html#records")
