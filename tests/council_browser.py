@@ -75,6 +75,59 @@ def card_hover(card):
     page.emulate_media(reduced_motion="reduce")
 
 
+def exercise_home_pickup(page, width):
+    tabs = page.locator("#home-pickup-tabs")
+    grid = page.locator("#home-pickup-results")
+    status = page.locator(".summary-pickup-status")
+    more = page.get_by_role("button", name="もっと見る", exact=True)
+    categories = ["市の重点事業を見る", "市のお金", "先行事例を見る",
+                  "我孫子市10の論点", "数字で見る我孫子", "市議会を見る"]
+    expect(tabs.get_by_role("button")).to_have_text(["すべて", *categories])
+    expect(tabs.get_by_role("button", pressed=True)).to_have_text("すべて")
+    assert Counter(grid.locator(".v80-category").all_text_contents()) == Counter(dict.fromkeys(categories, 2))
+    expect(more).to_have_css("border-radius", "999px")
+
+    def links():
+        return grid.locator("a.summary-card-link").evaluate_all("links => links.map(link => link.getAttribute('href'))")
+
+    initial = links()
+    more.click()
+    additional = links()
+    assert len(additional) == len(set(additional)) == 24
+    assert additional[:12] == initial
+
+    for category in categories:
+        # Press Enter so the last horizontally scrolled tab is checked with a keyboard too.
+        button = tabs.get_by_role("button", name=category, exact=True)
+        button.focus()
+        button.press("Enter")
+        expect(tabs.get_by_role("button", pressed=True)).to_have_text(category)
+        labels = grid.locator(".v80-category").all_text_contents()
+        assert labels and set(labels) == {category}
+        assert len(links()) == len(set(links())) <= 12
+
+    assert all(href.startswith("gikai.html#bill-") for href in links())
+    while more.is_visible():
+        before = links()
+        more.focus()
+        more.press("Enter")
+        after = links()
+        assert len(before) < len(after) <= len(before) + 12
+        assert after[:len(before)] == before
+        assert len(set(after)) == len(after)
+        expect(grid.locator("a.summary-card-link").nth(len(before))).to_be_focused()
+    expect(more).to_be_hidden()
+
+    tabs.get_by_role("button", name="市のお金", exact=True).click()
+    expect(more).to_be_hidden()
+    tabs.get_by_role("button", name="すべて", exact=True).click()
+    assert links() == initial
+    expect(more).to_be_visible()
+    no_overflow(page)
+    expect(tabs.get_by_role("button", pressed=True)).to_have_css("min-height", "44px" if width == 390 else "41px")
+    expect(status).to_have_text(re.compile(r"^12件 / 全\d+件$"))
+
+
 def exercise_home_cards(browser, origin, viewport):
     width, height = viewport
     page = page_for(browser, origin, width, height)
@@ -128,6 +181,8 @@ def exercise_home_cards(browser, origin, viewport):
     expect(page.locator("#photo-case-toshima-cityhall")).to_be_in_viewport()
     expect(page.locator("#photo-case-toshima-cityhall").get_by_role("link", name=re.compile(r"CC BY"))).to_be_visible()
 
+    page.goto(root + "index.html")
+    exercise_home_pickup(page, width)
     page.goto(root + "gikai.html")
     expect(page.locator("#council-pickup-title")).to_have_css("font-size", label_size)
     council = page.locator("#council-pickup-results .summary-card").first
@@ -138,7 +193,7 @@ def exercise_home_cards(browser, origin, viewport):
     if width == 1440:
         card_hover(council)
     page.close()
-    print(f"PASS: {width} × {height}, shared cards, Pick UP, photo crops, credit links and aligned card links.")
+    print(f"PASS: {width} × {height}, Pick UP categories and pagination, shared cards, photo crops and links.")
 
 
 def exercise_photos(browser, origin):

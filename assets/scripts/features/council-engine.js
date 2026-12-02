@@ -187,7 +187,7 @@
     const order = randomPickupOrder();
     const options = [['', 'すべて'], ...site.themes.map(theme => [theme.id, theme.label])];
     pickupTabs.innerHTML = options.map(([id, label]) =>
-      `<button type="button" class="council-pickup-tab" data-theme="${esc(id)}" aria-pressed="${!id}">${esc(label)}</button>`).join('');
+      `<button type="button" class="summary-pickup-tab" data-theme="${esc(id)}" aria-pressed="${!id}" aria-controls="council-pickup-results">${esc(label)}</button>`).join('');
 
     function show(append) {
       const matching = pickupTheme ? order.filter(({ item }) => item.themes.includes(pickupTheme)) : order;

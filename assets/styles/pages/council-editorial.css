@@ -101,7 +101,6 @@
 .council-edition strong { font-size: 1.06rem; font-variant-numeric: tabular-nums; }
 .council-edition small { font-size: 0.72em; font-weight: 400; margin-inline-start: 3px; }
 
-.council-button,
 .council-text-link {
   display: inline-flex;
   gap: 0.6em;
@@ -112,18 +111,8 @@
   font-weight: 500;
   line-height: 1.45;
   text-decoration: none;
+  color: var(--council-green);
 }
-.council-button {
-  padding: 10px 17px;
-  border: 1px solid var(--council-green);
-  border-radius: var(--abiko-pill-radius);
-  background: var(--council-green);
-  color: #fff;
-  font-family: inherit;
-  cursor: pointer;
-}
-.council-button:hover { background: var(--council-deep); color: #fff; }
-.council-text-link { color: var(--council-green); }
 
 .council-section { padding-block: clamp(32px, 5vw, 63px); }
 .council-section-head {
@@ -145,35 +134,6 @@
 .council-shell :is(.council-section, .council-utility-section) p {
   overflow-wrap: anywhere;
 }
-.council-pickup-tabs {
-  display: flex;
-  gap: 7px;
-  overflow-x: auto;
-  padding: 5px 5px 10px;
-  margin: 0 -5px 12px;
-  scrollbar-width: thin;
-}
-.council-pickup-tab {
-  flex: 0 0 auto;
-  min-height: 41px;
-  padding: 5px 12px;
-  border: 1px solid var(--council-rule);
-  border-radius: var(--abiko-pill-radius);
-  background: #fff;
-  color: var(--council-muted);
-  font: inherit;
-  font-size: 0.86rem;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.council-pickup-tab:hover { border-color: var(--council-green); }
-.council-pickup-tab[aria-pressed="true"] {
-  border-color: var(--council-green);
-  background: var(--council-green);
-  color: #fff;
-}
-#council-pickup-status { margin: 18px 0 7px; text-align: center; }
-.council-pickup-actions { display: flex; justify-content: center; }
 
 .council-photo-frame {
   position: relative;
@@ -832,7 +792,6 @@ p.council-citation { margin: 4px 0 0; color: var(--council-muted); }
   .council-section-nav a { min-height: 34px; font-size: 0.77rem; }
   .council-hero-layout, .council-detail-grid { grid-template-columns: minmax(0, 1fr); }
   .council-hero-layout { padding-block: 27px; }
-  .council-pickup-tab { min-height: 44px; }
   .council-meeting-row, .council-meeting-relationship,
   .council-record-types article, .council-committee-list,
   .council-calendar-list li { grid-template-columns: minmax(0, 1fr); }

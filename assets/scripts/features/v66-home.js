@@ -1,4 +1,4 @@
-/* v81: two fresh editorial picks per each of six sections, reshuffled each load. */
+/* Home Pick UP: two initial cards per category, then browse the remaining cards. */
 (()=>{'use strict';
 if(document.body.dataset.view!=='home')return;
 const D=window.ABIKO_DASHBOARD_DATA||{},P=window.DATA?.projects||[],ST=typeof ABIKO_STORIES!=='undefined'?ABIKO_STORIES:[];
@@ -324,19 +324,76 @@ function mount(){
    hero.insertAdjacentElement('afterend',holder);
  }
  
- const selected=[...shuffle(projectPool).slice(0,2),...shuffle(budgetPool).slice(0,2),...shuffle(casePool).slice(0,2),...shuffle(issues).slice(0,2),...shuffle(graphPool).slice(0,2),...shuffle(councilPool).slice(0,2)];
- const arranged=shuffle(selected);
+ const batchSize=12;
+ const groups=[projectPool,budgetPool,casePool,issues,graphPool,councilPool]
+  .filter(pool=>pool.length).map(shuffle);
+ const firstCards=shuffle(groups.flatMap(group=>group.slice(0,2)));
+ const allCards=firstCards.concat(shuffle(groups.flatMap(group=>group.slice(2))));
+ const categories=new Map([['',allCards],...groups.map(group=>[group[0].category,group])]);
  holder.classList.add('v65-highlights','v64-highlights','v66-highlights');
  holder.innerHTML=`<div class="v64-brief-inner">
   <div class="summary-pickup-head"><h2 class="summary-pickup-title" id="home-pickup-title" lang="en">Pick UP</h2></div>
-  <div class="v64-brief-grid">${arranged.map(card).join('')}</div>
+  <div class="summary-pickup-tabs" id="home-pickup-tabs" role="group" aria-label="Pick UPのカテゴリ">
+   ${Array.from(categories.keys(),category=>`
+    <button type="button" class="summary-pickup-tab" data-category="${escape(category)}"
+            aria-controls="home-pickup-results" aria-pressed="${!category}">${escape(category||'すべて')}</button>`).join('')}
+  </div>
+  <div class="v64-brief-grid" id="home-pickup-results"></div>
+  <p class="summary-pickup-status" role="status"></p>
+  <div class="summary-pickup-actions">
+   <button type="button" class="summary-pickup-more" aria-controls="home-pickup-results" hidden>もっと見る</button>
+  </div>
  </div>`;
- holder.querySelectorAll('.v66-brief').forEach((el,i)=>{
-  const item=arranged[i];
-  if(item.photo)mountPhoto(el,item.photo);
-  if(item.medium==='viz')renderGraphic(el.querySelector('.v66-graphic'),item);
+ const tabs=holder.querySelector('#home-pickup-tabs');
+ const grid=holder.querySelector('#home-pickup-results');
+ const status=holder.querySelector('.summary-pickup-status');
+ const more=holder.querySelector('.summary-pickup-more');
+ const observer='IntersectionObserver' in window ? new IntersectionObserver((entries,io)=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   entry.target.classList.add('v65-visible','v66-inview');
+   io.unobserve(entry.target);
+  }
+ },{threshold:.12}) : null;
+ let active=tabs.querySelector('[aria-pressed="true"]');
+ let matching=allCards;
+ let shown=0;
+
+ function appendCards(){
+  const batch=matching.slice(shown,shown+batchSize);
+  grid.insertAdjacentHTML('beforeend',batch.map(card).join(''));
+  batch.forEach((item,index)=>{
+   const el=grid.children[shown+index];
+   if(item.photo)mountPhoto(el,item.photo);
+   if(item.medium==='viz')renderGraphic(el.querySelector('.v66-graphic'),item);
+   if(observer)observer.observe(el);
+   else el.classList.add('v65-visible','v66-inview');
+  });
+  shown+=batch.length;
+  status.textContent=`${shown}件 / 全${matching.length}件`;
+  more.hidden=shown>=matching.length;
+ }
+
+ tabs.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-category]');
+  if(!button||button===active)return;
+  active.setAttribute('aria-pressed','false');
+  button.setAttribute('aria-pressed','true');
+  active=button;
+  matching=categories.get(button.dataset.category);
+  shown=0;
+  observer?.disconnect();
+  grid.replaceChildren();
+  appendCards();
  });
- const cells=[...holder.querySelectorAll('.v66-brief')];if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v65-visible','v66-inview');io.unobserve(e.target)}})},{threshold:.12});cells.forEach(el=>io.observe(el))}else cells.forEach(el=>el.classList.add('v65-visible','v66-inview'));
+ more.addEventListener('click',event=>{
+  const firstNew=shown;
+  appendCards();
+  if(more.hidden||event.detail===0){
+   grid.children[firstNew]?.querySelector('.summary-card-link').focus({preventScroll:true});
+  }
+ });
+ appendCards();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
