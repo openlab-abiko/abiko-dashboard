@@ -32,6 +32,7 @@ Plain HTML5 pages with non-module JavaScript and ordinary linked stylesheets. No
 - 市議会の会期一覧は `assets/data/council-sessions.json`、記事と出典は会期別 JSON で管理します。そこから生成した `council-data.js` を `council-engine.js` の直前に読み込みます。[画面構成と更新手順](COUNCIL_REDESIGN.md)
 - トップページと市議会のサマリーカードは `assets/styles/overrides/v82.css` の共通スタイルを使います。トップの写真はカードの「写真の出典」から `case-photo-sources.html` の該当するクレジットへリンクします。事例写真の出典は `scripts/sync_photo_assets.py` で更新します。
 - トップの Pick UP は既存のカード候補から6カテゴリを表示します。「すべて」の初回は各カテゴリから2件ずつ選び、カテゴリの切り替えと「もっと見る」では、ページを開いたときに決めた順番で12件ずつ表示します。タブと追加ボタンのスタイルは市議会と共通です。
+- トップの Pick UP が使う `v66-home.js` と `v82.css` の参照には公開版を示す `v` を付け、以前に閲覧したブラウザにも新しい表示が届くようにしています。
 - 統計の主なデータは `dashboard-data.js` と `v65-history.js` にあります。出典台帳の対象や更新手順は [データ管理方針](DATA_POLICY.md) を参照してください。
 
 ## 保守上の課題
