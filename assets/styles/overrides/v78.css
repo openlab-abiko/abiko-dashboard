@@ -131,12 +131,20 @@ body[data-view="home"] .v78-pickup-heading span{font-size:.55em;letter-spacing:.
 }
 /* Anchors should always expose the beginning of the target, never hide it
    beneath the floating global navigation. */
-html{scroll-padding-top:125px}
+html{scroll-padding-top:125px;scroll-behavior:auto}
 :is(.v63-fin-main,.v63-finance-page,.section,.press-article-main) [id],
 body[data-view="projects"] .ref-project-card,
 body[data-view="issues"] .issue-detail,
 body[data-view="dashboard"] .data-card{
  scroll-margin-top:var(--v78-anchor-offset,135px)!important;
+}
+/* Finance's mobile table of contents also stays above the destination. */
+html:has(body.v63-finance-page){scroll-padding-top:calc(var(--v63-nav-height,55px) + 28px)}
+body.v63-finance-page .v63-fin-section[id]{scroll-margin-top:0!important}
+html:has(body[data-view="issues"]){scroll-padding-top:calc(var(--abiko-header-bottom,117px) + 22px)}
+body[data-view="issues"] #issueContent{scroll-margin-top:0!important}
+@media(max-width:760px){
+ html:has(body.v63-finance-page){scroll-padding-top:calc(var(--v63-nav-height,109px) + 64px)}
 }
 /* Unlike the global nav, the footer should show all SIX destinations in one
    uninterrupted row, including on a narrow phone. */

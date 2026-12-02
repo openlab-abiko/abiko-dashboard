@@ -156,7 +156,3 @@ function init(){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(wait,40),{once:true});else setTimeout(wait,40);
 })();
 
-;
-/* ORIGINAL: v62-issues.js */
-(()=>{'use strict';const init=()=>{if(document.body.dataset.view!=='issues')return;const section=document.querySelector('#featurePanels > #issues');const wrap=section?.querySelector(':scope > .wrap');const intro=wrap?.querySelector(':scope > .v38-page-intro');if(!intro||section.querySelector('.civic-unified-hero'))return;const hero=document.createElement('div');hero.className='civic-unified-hero press-hero';const inside=document.createElement('div');inside.className='civic-hero-inner press-wrap';inside.append(intro);hero.append(inside);section.prepend(hero);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
-

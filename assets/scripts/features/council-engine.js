@@ -3,6 +3,7 @@
   'use strict';
 
   const get = id => document.getElementById(id);
+  const reveal = () => document.documentElement.removeAttribute('data-council-route-loading');
   const site = window.ABIKO_COUNCIL;
   if (!site) {
     const message = document.createElement('p');
@@ -10,6 +11,7 @@
     message.setAttribute('role', 'status');
     message.textContent = '議会の記録を読み込めませんでした。ページを再読み込みしてください。';
     get('main').prepend(message);
+    reveal();
     return;
   }
 
@@ -520,12 +522,17 @@
     document.title = (route.view === 'home' ? '市議会を見る' : heading.textContent.trim()) + '｜あびこ、どうなってる？';
     const switched = activeView !== route.view;
     activeView = route.view;
+    if (initial && (!location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward')) {
+      reveal();
+      return;
+    }
     requestAnimationFrame(() => {
+      if (initial) reveal();
       if (route.anchor) {
         target.scrollIntoView({ block: 'start', behavior: 'instant' });
         if (!initial) target.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
       } else {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (window.scrollY !== 0) window.scrollTo({ top: 0, behavior: 'instant' });
         if (!initial && (switched || route.view === 'detail')) heading.focus({ preventScroll: true });
       }
     });
@@ -573,6 +580,5 @@
     showPage(true);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
-  else init();
+  init();
 })();
