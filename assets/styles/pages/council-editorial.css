@@ -14,6 +14,8 @@
 html[data-council-route-loading] .council-shell {
   min-block-size: 100vh;
   min-block-size: 100svh;
+}
+html[data-council-route-loading] :is(.council-shell, .council-shell + footer) {
   visibility: hidden;
 }
 

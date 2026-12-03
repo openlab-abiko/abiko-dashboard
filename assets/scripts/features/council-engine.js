@@ -522,7 +522,9 @@
     document.title = (route.view === 'home' ? '市議会を見る' : heading.textContent.trim()) + '｜あびこ、どうなってる？';
     const switched = activeView !== route.view;
     activeView = route.view;
-    if (initial && (!location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward')) {
+    // A reloaded history entry becomes visible after the browser restores its scroll.
+    if (initial && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+    if (initial && !location.hash) {
       reveal();
       return;
     }

@@ -13,6 +13,7 @@ STRIP = "#globalHeader .v37-mainnav"
 OBSERVE_SCROLL = """
 window.entryOffsets = [];
 addEventListener('scroll', () => {
+  if (document.documentElement.hasAttribute('data-council-route-loading')) return;
   const y = Math.round(scrollY);
   if (window.entryOffsets.at(-1) !== y) window.entryOffsets.push(y);
 });
@@ -106,7 +107,7 @@ if __name__ == "__main__":
         (Path(temp) / "abiko-dashboard").symlink_to(ROOT, target_is_directory=True)
         browser = p.chromium.launch(executable_path=shutil.which("chromium"),
                                     args=["--no-sandbox", "--disable-dev-shm-usage"])
-        page = browser.new_page(viewport={"width": 390, "height": 774}, is_mobile=True, has_touch=True)
+        page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         page.add_init_script(OBSERVE_SCROLL)
         page.set_default_timeout(7000)
 
@@ -115,7 +116,7 @@ if __name__ == "__main__":
             if not url.startswith(origin):
                 route.abort()
                 return
-            if "/v78-focus.js" in url:
+            if "/v78-focus.js" in url or "/council-engine.js" in url:
                 page.wait_for_timeout(360)
             route.continue_()
 
