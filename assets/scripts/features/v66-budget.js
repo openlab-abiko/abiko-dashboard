@@ -50,7 +50,9 @@ bindPieTooltip(budgetHost,'[data-budget-index]',el=>{const item=data.budget[Numb
 function addCounter(el,match){if(!el||el.querySelector('[data-v66-count]'))return;const child=[...el.childNodes].find(x=>x.nodeType===Node.TEXT_NODE && match.test(x.textContent));if(!child)return;
  const text=child.textContent, m=text.match(match);if(!m)return;const value=Number(m[1].replaceAll(',',''));if(!Number.isFinite(value))return;
  const before=document.createTextNode(text.slice(0,m.index)),after=document.createTextNode(text.slice(m.index+m[1].length));const span=document.createElement('span');span.dataset.v66Count=String(value);span.dataset.decimals=String((m[1].split('.')[1]||'').length);span.className='v66-count';span.textContent=m[1];el.insertBefore(before,child);el.insertBefore(span,child);el.insertBefore(after,child);child.remove();}
-addCounter(document.querySelector('.v63-fin-hero-figure strong'),/([\d,]+(?:\.\d+)?)/);
+if (!matchMedia('(max-width:740px)').matches) {
+ addCounter(document.querySelector('.v63-fin-hero-figure strong'),/([\d,]+(?:\.\d+)?)/);
+}
 document.querySelectorAll('.v63-big-number-grid strong,.v63-summary-grid strong,.v63-home-heading strong,.v63-home-row strong,.v63-number-alert strong').forEach(el=>addCounter(el,/([\d,]+(?:\.\d+)?)/));
 addCounter(document.querySelector('#features .v63-fin-lead strong'),/([\d,]+(?:\.\d+)?)/);
 const donutAmount=node('editorDonut')?.querySelector('svg text[font-size="35"]');if(donutAmount)donutAmount.dataset.v66Count='512.3',donutAmount.dataset.decimals='1';

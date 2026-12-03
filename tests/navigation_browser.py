@@ -16,6 +16,17 @@ addEventListener('scroll', () => {
   const y = Math.round(scrollY);
   if (window.entryOffsets.at(-1) !== y) window.entryOffsets.push(y);
 });
+window.entryNavOffsets = [];
+let sampleNav = true;
+addEventListener('load', () => setTimeout(() => { sampleNav = false; }, 600), { once: true });
+requestAnimationFrame(function sample() {
+  const nav = document.querySelector('#globalHeader .v37-mainnav');
+  if (nav?.clientWidth && nav.scrollWidth > nav.clientWidth && getComputedStyle(nav).visibility === 'visible') {
+    const left = Math.round(nav.scrollLeft);
+    if (window.entryNavOffsets.at(-1) !== left) window.entryNavOffsets.push(left);
+  }
+  if (sampleNav) requestAnimationFrame(sample);
+});
 """
 
 
@@ -38,6 +49,17 @@ def exercise(page, root):
     page.goto(root)
     tap_link(page, "compare.html")
     expect(page).to_have_url(root + "compare.html")
+
+    page.goto(root)
+    swipe_offset = page.locator(STRIP).evaluate("el => {el.scrollLeft = 120; return el.scrollLeft;}")
+    assert swipe_offset > 0
+    tap_link(page, "city-dashboard.html")
+    expect(page).to_have_url(root + "city-dashboard.html")
+    page.wait_for_load_state("load")
+    assert_lands_once(page)
+    nav_offsets = page.evaluate("window.entryNavOffsets")
+    assert nav_offsets == [round(swipe_offset)], (page.url, nav_offsets, swipe_offset)
+
     for route in ("compare.html", "issues.html", "gikai.html", "city-dashboard.html"):
         page.goto(root + route)
         assert page.locator(STRIP).evaluate("el => el.scrollLeft") == 0, route
@@ -100,4 +122,4 @@ if __name__ == "__main__":
         page.route("**/*", route_request)
         exercise(page, origin + "abiko-dashboard/")
         browser.close()
-        print("PASS: mobile navigation, direct destinations, detail dialogs and restored history scroll.")
+        print("PASS: stable mobile navigation, direct destinations, detail dialogs and restored history scroll.")

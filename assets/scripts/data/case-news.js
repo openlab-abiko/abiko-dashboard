@@ -15,14 +15,15 @@
  const picked=posts.find(a=>a.slug==='echigo-tsumari')||posts[0];
  const tile=(a,cls='')=>`<article class="press-teaser ${cls}"><a href="${url(a)}" class="press-teaser-media">${picture(a)}</a><div class="press-teaser-copy"><div class="press-kicker">${esc(a.categoryLabel)} <span class="press-location">${esc(a.location)}</span></div><h3><a href="${url(a)}">${esc(a.headline)}</a></h3><p>${esc(a.deck)}</p><span class="press-date">${esc(a.published)} 公開</span>${credit(a)}</div></article>`;
  const feed=a=>`<li><a href="${url(a)}"><time datetime="${esc(a.published)}">${esc(a.published).replace(/-/g,'.')}</time><span>${esc(a.headline)}</span><small>${esc(a.categoryLabel)} ／ ${abroad(a)?'海外':'国内'}</small></a></li>`;
- root.innerHTML=`<div class="press-index">
-  <div class="press-hero" aria-labelledby="pressPageTitle"><div class="press-wrap press-hero-inner"><div class="press-overline">03 / CIVIC CASE JOURNAL</div><h1 id="pressPageTitle">先行事例を見る</h1><p>ほかのまちは、同じような課題にどう向き合ったのか。国内外の政策や市民の実践を、背景・仕組み・難しさまで読み解きます。</p></div></div>
+ const index=root.querySelector(':scope > .press-index');if(!index)return;
+ index.insertAdjacentHTML('beforeend',`
   <div class="press-wrap press-index-content"><nav class="press-tabs" aria-label="事例のカテゴリ" id="pressTabs">${groups.map(([key,label])=>`<button type="button" data-group="${key}" aria-pressed="${key==='all'}">${label}</button>`).join('')}</nav>
    <div class="press-newsgrid"><section class="press-featured" aria-labelledby="pressFeatureTitle"><div class="press-column-heading"><h2 id="pressFeatureTitle">おすすめ事例</h2><span></span></div><div id="pressFeature"></div><div id="pressFeatureMore" class="press-feature-more" aria-label="おすすめの次に読む事例"></div></section>
    <section class="press-center" aria-labelledby="pressMoreTitle"><div class="press-column-heading"><h2 id="pressMoreTitle">そのほかの事例</h2><span id="pressCount"></span></div><div id="pressStories"></div></section>
    <aside class="press-latest" aria-labelledby="pressLatestTitle"><div class="press-column-heading press-latest-heading"><h2 id="pressLatestTitle">すべての新着事例</h2><span></span></div><div class="press-region-tabs" role="group" aria-label="新着事例の掲載地域"><button type="button" class="press-region-tab" data-region="domestic" aria-pressed="true">国内</button><button type="button" class="press-region-tab" data-region="international" aria-pressed="false">海外</button></div><ol class="press-latest-list" id="pressLatest" aria-live="polite"></ol><p class="press-region-count" id="pressRegionCount"></p></aside></div>
   <p class="press-index-note">※ 事例の評価は本サイトによる編集・考察です。制度の現状や実施効果は、各事例に掲げる原資料をご確認ください。写真は再利用条件を確認できたものに限り掲載し、表示に合わせてトリミングする場合があります。</p>
-  </div></div>`;
+  </div>`);
+ root.querySelector(':scope > .wrap')?.remove();
  const groupBtns=[...root.querySelectorAll('[data-group]')];
  const regionBtns=[...root.querySelectorAll('[data-region]')];
  function renderRegion(region){
