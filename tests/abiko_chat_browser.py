@@ -39,6 +39,7 @@ def check_pages(browser, base, reports):
         page.get_by_role("link", name="我孫子のことをAIに聞く").click()
         expect(page).to_have_url(base + ASK)
         expect(page.get_by_role("heading", name="我孫子のことをAIに聞く")).to_be_visible()
+        expect(page.locator("#chat-privacy")).to_contain_text("質問はAIに送信されません。")
         expect(page.get_by_role("button", name="ごみの収集日はどこで確認できますか？")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if reports:
@@ -74,10 +75,13 @@ def check_api_view(browser, base, html, reports):
     page = browser.new_page(viewport={"width": 390, "height": 844})
     block_external(page, base)
     endpoint = base + "chat-api"
-    page.route(base + ASK, lambda route: route.fulfill(
-        content_type="text/html",
-        body=html.replace('name="abiko-chat-endpoint" content=""', f'name="abiko-chat-endpoint" content="{endpoint}"'),
-    ))
+    test_html, count = re.subn(
+        r'(name="abiko-chat-endpoint" content=")[^"]*(")',
+        lambda match: match[1] + endpoint + match[2],
+        html,
+    )
+    assert count == 1
+    page.route(base + ASK, lambda route: route.fulfill(content_type="text/html", body=test_html))
     requests = []
 
     def api(route):

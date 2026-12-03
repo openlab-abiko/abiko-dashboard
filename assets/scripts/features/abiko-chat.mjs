@@ -102,7 +102,12 @@ const suggestions = document.getElementById('chat-suggestions');
 const reset = document.getElementById('chat-reset');
 const progress = document.getElementById('chat-progress');
 const officialSite = 'https://www.city.abiko.chiba.jp/';
-const api = document.querySelector('meta[name="abiko-chat-endpoint"]').content.trim();
+const connection = document.querySelector('meta[name="abiko-chat-endpoint"]');
+const endpoint = connection.content.trim();
+const siteOrigin = connection.dataset.siteOrigin;
+const api = endpoint && (
+  !siteOrigin || location.origin === siteOrigin || new URL(endpoint, location.href).origin === location.origin
+) ? endpoint : '';
 
 let language = 'ja';
 let catalogPromise;

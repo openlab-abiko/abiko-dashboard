@@ -62,15 +62,16 @@ test('Worker sends local sources, validates returned citations and separates quo
     ALLOWED_ORIGINS: origin,
     AI: {
       run: async (model, payload) => {
-        assert.equal(model, '@cf/qwen/qwen3-30b-a3b-fp8');
+        assert.equal(model, '@cf/google/gemma-4-26b-a4b-it');
         const data = JSON.parse(payload.messages[1].content);
         assert.equal(data.language, 'English');
+        assert.equal(payload.chat_template_kwargs.enable_thinking, false);
         assert.ok(data.sources.some(source => source.id === 'moving-in' && source.reviewed.includes('転入届')));
         assert.ok(data.sources.some(source => source.id === 'moving-national'));
-        return { response: JSON.stringify({
+        return { choices: [{ message: { content: JSON.stringify({
           status: 'answer',
-          paragraphs: [{ text: 'File a moving-in notice with Abiko City.', sourceIds: ['moving-in'] }],
-        }) };
+          paragraphs: [{ text: 'File a moving-in notice with Abiko City. [moving-in]', sourceIds: ['moving-in'] }],
+        }) } }] };
       },
     },
   };
@@ -78,8 +79,23 @@ test('Worker sends local sources, validates returned citations and separates quo
   const answer = await response.json();
   assert.equal(answer.status, 'answer');
   assert.deepEqual(answer.sources.map(source => source.id), ['moving-in']);
+  assert.equal(answer.paragraphs[0].text, 'File a moving-in notice with Abiko City.');
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
   assert.ok(network.mock.calls.length > 0 && network.mock.calls.length <= 2);
+
+  env.AI.run = async (_model, payload) => {
+    assert.equal(JSON.parse(payload.messages[1].content).language, 'Nepali');
+    assert.equal(payload.response_format, undefined);
+    assert.match(payload.messages[0].content, /one line of compact JSON/);
+    const content = JSON.stringify({
+      status: 'answer',
+      paragraphs: [{ text: 'फोहोर सङ्कलनको तालिका हेर्नुहोस्।', sourceIds: ['waste-calendar'] }],
+    });
+    return { choices: [{ message: { content } }] };
+  };
+  const nepali = await worker.fetch(post('अबिकोमा फोहोर सङ्कलनको तालिका कहाँ हेर्न सकिन्छ?', 'ne'), env).then(r => r.json());
+  assert.equal(nepali.status, 'answer');
+  assert.equal(nepali.paragraphs[0].text, 'फोहोर सङ्कलनको तालिका हेर्नुहोस्।');
 
   env.AI.run = async () => ({ response: { status: 'answer', paragraphs: [{ text: 'Unsupported', sourceIds: ['invented'] }] } });
   assert.equal((await worker.fetch(post('市議会の傍聴'), env).then(r => r.json())).status, 'insufficient');

@@ -37,8 +37,8 @@ npx wrangler@4.170.0 login
 npx wrangler@4.170.0 deploy --config workers/abiko-chat/wrangler.toml
 ```
 
-生成された Worker URL の末尾に `/ask` を付け、[ask.html](../ask.html) の `abiko-chat-endpoint` メタタグに入力します。配信元を変える場合は [wrangler.toml](../workers/abiko-chat/wrangler.toml) の `ALLOWED_ORIGINS` も更新します。AI接続の認証は Worker のバインディングで行われます。ブラウザにAPIキーを配布する設定はありません。
+生成された Worker URL の末尾に `/ask` を付け、[ask.html](../ask.html) の `abiko-chat-endpoint` メタタグに入力します。配信元を変える場合はメタタグの `data-site-origin` と [wrangler.toml](../workers/abiko-chat/wrangler.toml) の `ALLOWED_ORIGINS` を更新します。ローカル起動では関連資料を検索できます。AI接続の認証は Worker のバインディングで行われます。ブラウザにAPIキーを配布する設定はありません。
 
-初回は本番マージ前に、4言語の実際のAI回答で、出典・数字・日付と原資料の対応を確認します。利用量は Cloudflare ダッシュボードで確認できます。Workers Free のデイリー枠を使い切った場合、翌リセットの日本時間9時までAI回答が停止し、引き続き資料を案内します。Cloudflareの混雑や一時的な通信障害には別の表示を使います。[Cloudflareの料金と上限](https://developers.cloudflare.com/workers-ai/platform/pricing/) [Workers AIのエラーコード](https://developers.cloudflare.com/workers-ai/platform/errors/)
+現在のモデルは Gemma 4 26B A4B です。モデルや資料検索を変更した場合は、本番マージ前に4言語のAI回答で出典・数字・日付と原資料の対応を確認します。利用量は Cloudflare ダッシュボードで確認できます。Workers Free のデイリー枠を使い切った場合、翌リセットの日本時間9時までAI回答が停止し、引き続き資料を案内します。Cloudflareの混雑や一時的な通信障害には別の表示を使います。[Cloudflareの料金と上限](https://developers.cloudflare.com/workers-ai/platform/pricing/) [Workers AIのエラーコード](https://developers.cloudflare.com/workers-ai/platform/errors/)
 
 質問に氏名・住所などの個人情報を含めないよう画面に案内します。アプリ側は会話を永続保存せず、質問を Cloudflare に送って回答を生成します。 [Cloudflareのデータの取り扱い](https://developers.cloudflare.com/workers-ai/platform/data-usage/)
