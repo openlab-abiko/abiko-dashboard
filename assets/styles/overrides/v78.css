@@ -55,9 +55,9 @@ footer.footer.v45-footer .v45-footer-copyright{color:#b8d2c1;display:block;margi
 /* On phones, keep the centered brand and right hamburger, and put all six
    page links in a separate horizontally scrollable strip. */
 @media(max-width:740px){
- html[data-nav-pending] body header#globalHeader.v37-header.v38-floating-nav .v37-mainnav,
- html[data-nav-pending] body header#globalHeader.v37-header.v38-floating-nav .v37-mainnav a.v37-nav-item{
-  visibility:hidden!important;
+ /* The logo and links enter together, including when HTML arrives in chunks. */
+ :is(html[data-nav-pending] body #globalHeader, #globalHeader:not(:has(+ #global-header-ready))){
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
  }
  body header#globalHeader.v37-header.v38-floating-nav :is(.v37-brand, .v37-mainnav, a.v37-nav-item){
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif!important;
@@ -72,7 +72,7 @@ footer.footer.v45-footer .v45-footer-copyright{color:#b8d2c1;display:block;margi
  }
  body header#globalHeader.v37-header.v38-floating-nav .v37-header-inner.topinner{
   position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-  grid-template-rows:minmax(44px,auto) auto!important;grid-template-areas:'brand' 'nav'!important;
+  grid-template-rows:minmax(44px,auto) minmax(40px,auto)!important;grid-template-areas:'brand' 'nav'!important;
   row-gap:4px!important;column-gap:0!important;justify-items:center!important;
   align-items:center!important;justify-content:stretch!important;min-height:0!important;
   box-sizing:border-box!important;gap:4px 0!important;padding:5px 0 7px!important;

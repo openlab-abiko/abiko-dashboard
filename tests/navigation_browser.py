@@ -18,13 +18,22 @@ addEventListener('scroll', () => {
   if (window.entryOffsets.at(-1) !== y) window.entryOffsets.push(y);
 });
 window.entryNavOffsets = [];
+window.entryHeaderFrames = [];
 let sampleNav = true;
 addEventListener('load', () => setTimeout(() => { sampleNav = false; }, 600), { once: true });
 requestAnimationFrame(function sample() {
-  const nav = document.querySelector('#globalHeader .v37-mainnav');
-  if (nav?.clientWidth && nav.scrollWidth > nav.clientWidth && getComputedStyle(nav).visibility === 'visible') {
-    const left = Math.round(nav.scrollLeft);
-    if (window.entryNavOffsets.at(-1) !== left) window.entryNavOffsets.push(left);
+  const header = document.getElementById('globalHeader');
+  if (header && getComputedStyle(header).visibility === 'visible' && Number(getComputedStyle(header).opacity) > 0) {
+    const bounds = header.getBoundingClientRect();
+    const brand = header.querySelector('.v37-brand')?.getBoundingClientRect();
+    const nav = header.querySelector('.v37-mainnav');
+    const frame = [Math.round(bounds.top), Math.round(bounds.height), Math.round(brand?.top ?? -1),
+      nav?.querySelectorAll('a').length ?? 0];
+    if (String(window.entryHeaderFrames.at(-1)) !== String(frame)) window.entryHeaderFrames.push(frame);
+    if (nav?.clientWidth && nav.scrollWidth > nav.clientWidth && getComputedStyle(nav).visibility === 'visible') {
+      const left = Math.round(nav.scrollLeft);
+      if (window.entryNavOffsets.at(-1) !== left) window.entryNavOffsets.push(left);
+    }
   }
   if (sampleNav) requestAnimationFrame(sample);
 });
@@ -66,6 +75,8 @@ def exercise(page, root):
         assert page.locator(STRIP).evaluate("el => el.scrollLeft") == 0, route
         assert_lands_once(page)
         assert page.evaluate("window.scrollY") == 0, route
+        header_frames = page.evaluate("window.entryHeaderFrames")
+        assert len(header_frames) == 1 and header_frames[0][-1] == 6, (route, header_frames)
     # The row remains scrollable by the user on a narrow screen.
     assert page.locator(STRIP).evaluate("el => {el.scrollLeft = el.scrollWidth; return el.scrollLeft;}") > 0
 
@@ -113,7 +124,8 @@ if __name__ == "__main__":
         statistics_url = origin + "abiko-dashboard/city-dashboard.html"
         delay_url = origin + "abiko-dashboard/tests/navigation-delay.js"
         statistics_html = (ROOT / "city-dashboard.html").read_text(encoding="utf-8").replace(
-            "</header>", '<script src="tests/navigation-delay.js"></script></header>', 1
+            '</a><nav aria-label="メインナビゲーション"',
+            '</a><script src="tests/navigation-delay.js"></script><nav aria-label="メインナビゲーション"', 1
         )
 
         def route_request(route):
@@ -121,7 +133,7 @@ if __name__ == "__main__":
             if not url.startswith(origin):
                 route.abort()
                 return
-            # Hold the parser at the end of the header so it can paint first.
+            # The logo is parsed first and the link row arrives half a second later.
             if url == statistics_url:
                 route.fulfill(content_type="text/html; charset=utf-8", body=statistics_html)
                 return
