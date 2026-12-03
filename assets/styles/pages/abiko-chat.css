@@ -107,7 +107,7 @@
 
 .chat-composer {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: .7rem;
   padding: .7rem;
   border: 1px solid var(--chat-line);

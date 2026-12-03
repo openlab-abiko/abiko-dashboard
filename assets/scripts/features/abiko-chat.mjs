@@ -208,8 +208,9 @@ function addReply(result) {
     reply.append(externalLink(officialSite, messages.visit + ' ↗', 'chat-official-link'));
   }
   history.append(reply);
-  const lowerEdge = reply.getBoundingClientRect().bottom;
-  if (lowerEdge > window.innerHeight - 96) reply.scrollIntoView({ block: 'start' });
+  const replyBelowView = reply.getBoundingClientRect().bottom > window.innerHeight - 96;
+  const formNearMenu = form.getBoundingClientRect().bottom > window.innerHeight - 60;
+  if (replyBelowView || formNearMenu) reply.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
 async function searchLocally(text) {

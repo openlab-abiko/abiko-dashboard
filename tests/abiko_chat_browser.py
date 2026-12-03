@@ -97,6 +97,11 @@ def check_api_view(browser, base, html, reports):
     page.get_by_role("button", name="ごみの収集日はどこで確認できますか？").click()
     expect(page.get_by_role("heading", name="出典")).to_be_visible()
     expect(page.get_by_role("link", name="出典 1 " + SOURCE["title"])).to_have_attribute("href", SOURCE["url"])
+    send = page.get_by_role("button", name="送信")
+    expect(send).to_be_enabled()
+    button = send.bounding_box()
+    menu = page.locator("#menuToggle").bounding_box()
+    assert button["y"] + button["height"] <= menu["y"], "The floating menu must leave the chat submit control clear"
     if reports:
         page.screenshot(path=reports / "abiko-chat-answer-example.png", animations="disabled", full_page=True)
     question = page.get_by_role("textbox", name="質問を入力")
