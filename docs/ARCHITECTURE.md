@@ -1,10 +1,11 @@
 # Architecture / 現在の構造
 
 ## Runtime
-Plain HTML5 pages with non-module JavaScript and ordinary linked stylesheets. No runtime bundler, framework, build step, or backend was added. HTTP static hosting is sufficient. This is a deliberate preservation measure for v0.82.
+Plain HTML5 pages with non-module JavaScript and ordinary linked stylesheets. The dashboard is served by static HTTP hosting. The optional chatbot inference endpoint runs separately on Cloudflare Workers; it does not change how GitHub Pages serves the site. This is a deliberate preservation measure for v0.82.
 
 ## Entry points
 - `index.html`: homepage, summaries and primary navigation
+- `ask.html`: multilingual chat and source lookup. [Source and deployment guide](ABIKO_CHAT.md)
 - `projects.html`: specified municipal projects
 - `city-dashboard.html`: statistics
 - `issues.html`: ten issues

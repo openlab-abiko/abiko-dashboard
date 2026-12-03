@@ -15,7 +15,7 @@
       || !matchMedia('(max-width: 740px)').matches) return;
 
   const site = new URL('../../../', document.currentScript.src);
-  const pages = /^(?:|index\.html|projects\.html|budget\.html|compare\.html|issues\.html|gikai\.html|city-dashboard\.html|case-photo-sources\.html|articles\/[a-z\d-]+\.html)$/;
+  const pages = /^(?:|index\.html|ask\.html|projects\.html|budget\.html|compare\.html|issues\.html|gikai\.html|city-dashboard\.html|case-photo-sources\.html|articles\/[a-z\d-]+\.html)$/;
   const isSitePage = url => url.origin === site.origin && url.pathname.startsWith(site.pathname)
     && pages.test(url.pathname.slice(site.pathname.length));
   const samePage = (a, b) => a.origin === b.origin && a.pathname === b.pathname && a.search === b.search;

@@ -8,7 +8,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "scripts" / "pages-files.txt"
-ASSET_TYPES = {".css", ".js", ".json", ".webp", ".png", ".jpg", ".jpeg", ".svg", ".woff", ".woff2", ".ico"}
+ASSET_TYPES = {".css", ".js", ".mjs", ".json", ".webp", ".png", ".jpg", ".jpeg", ".svg", ".woff", ".woff2", ".ico"}
 
 
 def public_files():
