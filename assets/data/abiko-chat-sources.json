@@ -1,0 +1,974 @@
+{
+  "checkedOn": "2026-12-03",
+  "topics": [
+    {
+      "id": "waste",
+      "label": "ごみ・資源",
+      "keywords": [
+        "ごみ",
+        "ゴミ",
+        "収集日",
+        "分別",
+        "資源ごみ",
+        "クリーンカレンダー",
+        "garbage",
+        "rubbish",
+        "trash",
+        "recycling",
+        "waste collection",
+        "垃圾",
+        "垃圾分类",
+        "垃圾回收",
+        "收集日",
+        "फोहोर",
+        "फोहर",
+        "सङ्कलन",
+        "पुनर्चक्रण"
+      ],
+      "sources": [
+        {
+          "id": "waste-calendar",
+          "publisher": "city",
+          "title": "ごみの収集日（収集カレンダー）",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/gomi_shigen/wakekata/shushubi/index.html",
+          "note": "収集日は地区ごとの「あびこクリーンカレンダー」で確認する。地区やごみの種類によって日が異なる。"
+        },
+        {
+          "id": "waste-sorting",
+          "publisher": "city",
+          "title": "一般家庭から出るごみの分別や排出基準等",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/gomi_shigen/wakekata/dasikata/kateinogomi.html",
+          "note": "市が家庭ごみの種類別に分別方法・出す際の基準を案内。収集日については地区別カレンダーを参照する。"
+        },
+        {
+          "id": "waste-guide",
+          "publisher": "city",
+          "title": "ごみと資源の分け方出し方PDF版",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/gomi_shigen/wakekata/dasikata/wakekatadasikata.html",
+          "note": "品目ごとの出し方をPDFで確認できる。市の集積所で回収できない品目もある。"
+        }
+      ]
+    },
+    {
+      "id": "bulky-waste",
+      "label": "粗大ごみ",
+      "keywords": [
+        "粗大ごみ",
+        "粗大ゴミ",
+        "大型ごみ",
+        "家具を捨て",
+        "ソファを捨て",
+        "bulky waste",
+        "large trash",
+        "dispose of furniture",
+        "大件垃圾",
+        "家具怎么扔",
+        "ठूलो फोहोर",
+        "ठूला सामान",
+        "फर्निचर फाल्न"
+      ],
+      "sources": [
+        {
+          "id": "waste-bulky",
+          "publisher": "city",
+          "title": "粗大ごみ（有料・予約制）",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/gomi_shigen/wakekata/dasikata/sodai.html",
+          "note": "粗大ごみの収集は有料で予約が必要。収集のほかクリーンセンターへの持ち込みの案内もある。品目・料金・予約方法は公式の一覧で確認する。"
+        }
+      ]
+    },
+    {
+      "id": "moving",
+      "label": "引っ越し・住民登録",
+      "keywords": [
+        "引っ越",
+        "引越",
+        "転入",
+        "転居",
+        "転出",
+        "住民登録",
+        "moving",
+        "move to",
+        "move into",
+        "moved",
+        "address change",
+        "register my address",
+        "搬家",
+        "转入",
+        "迁入",
+        "地址变更",
+        "住民登记",
+        "बसाइँ",
+        "बसाई",
+        "ठेगाना परिवर्तन",
+        "दर्ता गर्न"
+      ],
+      "sources": [
+        {
+          "id": "moving-in",
+          "publisher": "city",
+          "title": "市外から引っ越してきたら（転入届）",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/jumin/jyumintouroku/tennyu.html",
+          "note": "市外から我孫子市に住み始めたときに転入届を出す。窓口、本人確認書類、転出証明書や在留カードなど、条件ごとに必要な書類はこのページで確認できる。"
+        },
+        {
+          "id": "moving-in-city",
+          "publisher": "city",
+          "title": "市内で引っ越したときは（転居届）",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/jumin/jyumintouroku/tenkyotodoke.html",
+          "note": "我孫子市内で住所が変わった場合は転居届。学区が変わる場合には就学に関する手続きも案内している。"
+        },
+        {
+          "id": "moving-index",
+          "publisher": "city",
+          "title": "引越し",
+          "url": "https://www.city.abiko.chiba.jp/kurashi_benri/hikkoshi/index.html",
+          "note": "我孫子市の転入・転出・転居や、引っ越しに伴う生活上の手続きの案内。"
+        },
+        {
+          "id": "moving-national",
+          "publisher": "national",
+          "title": "引越し手続オンラインサービス",
+          "url": "https://www.digital.go.jp/policies/moving_onestop_service",
+          "note": "デジタル庁がマイナポータルによる転出届の提出と転入先への来庁予定の連絡を案内。転入届自体の手続きは転入先自治体で行う。"
+        }
+      ]
+    },
+    {
+      "id": "certificates",
+      "label": "住民票・証明書",
+      "keywords": [
+        "住民票",
+        "戸籍",
+        "印鑑登録",
+        "コンビニ交付",
+        "証明書",
+        "residence certificate",
+        "resident record",
+        "family register",
+        "seal registration",
+        "my number card",
+        "居民票",
+        "住民票",
+        "户籍",
+        "证明书",
+        "便利店开具",
+        "निवासी प्रमाणपत्र",
+        "जुमिनह्यो",
+        "प्रमाणपत्र",
+        "माई नम्बर"
+      ],
+      "sources": [
+        {
+          "id": "certificate-issue",
+          "publisher": "city",
+          "title": "住民票、戸籍、印鑑登録証明書等の各種証明書の発行",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/jumin/shomeisho/kakushu_hakko.html",
+          "note": "市の窓口で扱う証明書の種類や交付方法、必要な本人確認書類などを案内している。"
+        },
+        {
+          "id": "certificate-convenience",
+          "publisher": "city",
+          "title": "コンビニ交付サービスのよくある質問",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/mynumber/konbini_qanda.html",
+          "note": "マイナンバーカードを利用するコンビニ交付の対象証明書、利用方法や条件を確認できる。"
+        }
+      ]
+    },
+    {
+      "id": "city-hall",
+      "label": "市役所・窓口",
+      "keywords": [
+        "市役所",
+        "市民課",
+        "開庁",
+        "窓口時間",
+        "行政サービスセンター",
+        "city hall",
+        "municipal office",
+        "service center",
+        "opening hours",
+        "市政府",
+        "市役所",
+        "办公时间",
+        "服务中心",
+        "नगरपालिका कार्यालय",
+        "नगर कार्यालय",
+        "खुल्ने समय"
+      ],
+      "sources": [
+        {
+          "id": "city-hall-main",
+          "publisher": "city",
+          "title": "市役所本庁舎案内",
+          "url": "https://www.city.abiko.chiba.jp/shisei/shiyakusho/honchosha.html",
+          "note": "市役所本庁舎は我孫子市我孫子1858番地。所在地、庁舎案内図、我孫子駅南口からのバス経路が掲載されている。"
+        },
+        {
+          "id": "city-hall-hours",
+          "publisher": "city",
+          "title": "市役所窓口の開庁時間（受付時間）の変更に関するお知らせ",
+          "url": "https://www.city.abiko.chiba.jp/shisei/shinososhiki/madogutikaityoujikan.html",
+          "note": "市役所の窓口受付時間の試行運用に関する案内。実施期間と窓口ごとの例外を公式ページで確認する。"
+        },
+        {
+          "id": "city-service-centers",
+          "publisher": "city",
+          "title": "行政サービスセンターのご案内",
+          "url": "https://www.city.abiko.chiba.jp/shisei/shiyakusho/gyosei_center.html",
+          "note": "市内の行政サービスセンターの場所、各センターの取扱業務と開庁日を掲載。手続きによって利用できる窓口が異なる。"
+        }
+      ]
+    },
+    {
+      "id": "child-allowance",
+      "label": "児童手当・子育て給付",
+      "keywords": [
+        "児童手当",
+        "子育て給付",
+        "子どもの手当",
+        "child allowance",
+        "child benefit",
+        "child support payment",
+        "儿童津贴",
+        "儿童补贴",
+        "育儿补贴",
+        "बाल भत्ता",
+        "बालबालिकाको भत्ता",
+        "बाल सहायता"
+      ],
+      "sources": [
+        {
+          "id": "allowance-city",
+          "publisher": "city",
+          "title": "児童手当",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/children/josei_kyufu/specialbenefits/h26jidou.html",
+          "note": "我孫子市の児童手当について、支給対象、月額、申請書類、請求窓口を市が案内。出生や転入をした際は申請の要否と期限を確認する。"
+        },
+        {
+          "id": "allowance-portal",
+          "publisher": "national",
+          "title": "児童手当の手続き",
+          "url": "https://myna.go.jp/childcare-parenting/child-allowance",
+          "note": "マイナポータルが出生や転入などの状況別に必要となる児童手当の手続きを説明。オンライン申請の対象は各自治体の案内を確認する。"
+        }
+      ]
+    },
+    {
+      "id": "childcare",
+      "label": "保育・子育て",
+      "keywords": [
+        "保育",
+        "子育て",
+        "こども園",
+        "入園",
+        "nursery",
+        "daycare",
+        "day care",
+        "childcare",
+        "kindergarten",
+        "托儿",
+        "幼儿园",
+        "托育",
+        "保育园",
+        "बाल हेरचाह",
+        "नर्सरी",
+        "बाल उद्यान",
+        "शिशु स्याहार"
+      ],
+      "sources": [
+        {
+          "id": "childcare-facilities",
+          "publisher": "city",
+          "title": "保育施設（保育園・幼保連携型認定こども園・小規模保育施設）",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/children/preschool/nursery/index.html",
+          "note": "市内の保育施設の一覧、年度別の入園申込み、空き状況、市外在住者・転入予定者向けの案内がある。"
+        },
+        {
+          "id": "nursery-vacancies",
+          "publisher": "city",
+          "title": "令和8年度の保育施設の空き状況",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/children/preschool/nursery/vacancy/hoikuen_aki.html",
+          "note": "令和8年5月から令和9年3月入園分の保育施設の空き状況を掲載。確認するときは対象の入園月に注意する。"
+        },
+        {
+          "id": "childcare-nearby",
+          "publisher": "city",
+          "title": "保育園等の地域子育て支援",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/children/odekake/koritsuhoikuen2.html",
+          "note": "市内の保育施設による地域の子育て支援、乳幼児と保護者が利用できる相談などを案内している。"
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "label": "学校・転校",
+      "keywords": [
+        "小学校",
+        "中学校",
+        "学区",
+        "転校",
+        "就学",
+        "入学",
+        "学校",
+        "school enrollment",
+        "school district",
+        "school transfer",
+        "elementary school",
+        "小学",
+        "中学",
+        "学区",
+        "转学",
+        "入学",
+        "विद्यालय",
+        "स्कुल",
+        "भर्ना",
+        "विद्यालय परिवर्तन"
+      ],
+      "sources": [
+        {
+          "id": "school-transfer",
+          "publisher": "city",
+          "title": "小・中学校の転校手続き",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/gakko_houkago/shogaku_chugaku/nyugaku_tsugaku/tenkou.html",
+          "note": "市外からの転入、市内での転居、市外への転出など、状況ごとに公立小中学校の転校手続きを案内している。"
+        },
+        {
+          "id": "school-zones",
+          "publisher": "city",
+          "title": "就学指定校について（学区外・区域外就学について）",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/gakko_houkago/shogaku_chugaku/nyugaku_tsugaku/shiteikou.html",
+          "note": "市立学校の指定や、学区外・区域外への就学を希望する場合の手続きと基準がある。"
+        }
+      ]
+    },
+    {
+      "id": "health-insurance",
+      "label": "国民健康保険",
+      "keywords": [
+        "国民健康保険",
+        "国保",
+        "健康保険",
+        "national health insurance",
+        "health insurance",
+        "国民健康保险",
+        "健康保险",
+        "राष्ट्रिय स्वास्थ्य बीमा",
+        "स्वास्थ्य बीमा"
+      ],
+      "sources": [
+        {
+          "id": "insurance-procedures",
+          "publisher": "city",
+          "title": "国民健康保険の届出・申請",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/kokuho/kokuho_kanyu/kokuho_todokede.html",
+          "note": "転入・転出や勤務先の健康保険の加入・脱退などに伴う市の国民健康保険の届出と必要な書類を掲載。"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "label": "保健・医療相談",
+      "keywords": [
+        "保健センター",
+        "健康診査",
+        "乳児健診",
+        "予防接種",
+        "病院",
+        "救急相談",
+        "7119",
+        "hospital",
+        "clinic",
+        "health center",
+        "health check",
+        "emergency medical advice",
+        "医院",
+        "体检",
+        "疫苗",
+        "急救咨询",
+        "अस्पताल",
+        "स्वास्थ्य केन्द्र",
+        "स्वास्थ्य जाँच",
+        "खोप",
+        "आपतकालीन चिकित्सा"
+      ],
+      "sources": [
+        {
+          "id": "health-center",
+          "publisher": "city",
+          "title": "保健センターのご案内",
+          "url": "https://www.city.abiko.chiba.jp/kenko/kenkou/hoken_center/hokenncentergoannnai.html",
+          "note": "我孫子市の保健センターの所在地、連絡先と健康づくり支援に関する窓口。"
+        },
+        {
+          "id": "infant-check",
+          "publisher": "city",
+          "title": "乳児健康診査",
+          "url": "https://www.city.abiko.chiba.jp/kenko/kenkou/kodomo/nyuuyouji/nyuuji.html",
+          "note": "我孫子市の乳児健康診査の助成に関する対象や受診方法を確認できる。"
+        },
+        {
+          "id": "chiba-emergency-advice",
+          "publisher": "prefecture",
+          "title": "救急安心電話相談について",
+          "url": "https://www.pref.chiba.lg.jp/iryou/soudan/ansindenwasoudan.html",
+          "note": "千葉県では救急車を呼ぶべきか、今すぐ受診すべきか迷った場合に #7119 を案内。子どもの急病については #8000 の案内がある。緊急時の通報受付ではない。"
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "label": "介護・高齢者支援",
+      "keywords": [
+        "介護",
+        "要介護",
+        "認定調査",
+        "高齢者",
+        "long-term care",
+        "elder care",
+        "care insurance",
+        "elderly care",
+        "护理保险",
+        "长期护理",
+        "老年人照护",
+        "वृद्ध हेरचाह",
+        "दीर्घकालीन स्याहार",
+        "हेरचाह बीमा"
+      ],
+      "sources": [
+        {
+          "id": "care-steps",
+          "publisher": "city",
+          "title": "要介護認定の申請から介護サービス開始までの流れ",
+          "url": "https://www.city.abiko.chiba.jp/kenko/kaigoihoken/seido/nagare.html",
+          "note": "我孫子市が要介護・要支援認定の申請、認定調査と審査、結果通知、サービス利用までの手順を案内している。"
+        },
+        {
+          "id": "care-forms",
+          "publisher": "city",
+          "title": "介護保険 各種申請様式（市民向け）",
+          "url": "https://www.city.abiko.chiba.jp/kenko/kaigoihoken/shimin.html",
+          "note": "我孫子市民向けの介護保険の各申請書と提出の案内。"
+        }
+      ]
+    },
+    {
+      "id": "disaster",
+      "label": "防災・避難",
+      "keywords": [
+        "防災",
+        "避難",
+        "ハザード",
+        "洪水",
+        "浸水",
+        "地震",
+        "台風",
+        "災害",
+        "大雨",
+        "disaster",
+        "hazard",
+        "evacuation",
+        "flood",
+        "earthquake",
+        "typhoon",
+        "避难",
+        "洪水",
+        "灾害",
+        "地震",
+        "台风",
+        "避難",
+        "बाढी",
+        "विपद्",
+        "विपद",
+        "आश्रय",
+        "भूकम्प",
+        "जोखिम नक्सा",
+        "सुरक्षित स्थान"
+      ],
+      "sources": [
+        {
+          "id": "city-hazards",
+          "publisher": "city",
+          "title": "防災情報・ハザードマップ",
+          "url": "https://www.city.abiko.chiba.jp/anshin/bousai/bousai_info/index.html",
+          "note": "我孫子市のハザードマップ、浸水等への備え、水位・災害関連情報への入口。"
+        },
+        {
+          "id": "city-shelters",
+          "publisher": "city",
+          "title": "指定緊急避難場所・指定避難所・指定福祉避難所",
+          "url": "https://www.city.abiko.chiba.jp/anshin/bousai/hinan/hinanbashohinannjo.html",
+          "note": "我孫子市が指定する避難先を種類別に確認できる。指定されていることと災害時に現に開設されていることを区別する。"
+        },
+        {
+          "id": "national-hazard-map",
+          "publisher": "national",
+          "title": "ハザードマップポータルサイト",
+          "url": "https://disaportal.gsi.go.jp/",
+          "note": "国のポータルで洪水・土砂災害などの想定リスクを地図で確認できる。想定リスクと現在の避難情報は別に確認する。"
+        }
+      ]
+    },
+    {
+      "id": "council",
+      "label": "市議会",
+      "keywords": [
+        "議会",
+        "議案",
+        "議員",
+        "傍聴",
+        "本会議",
+        "一般質問",
+        "定例会",
+        "city council",
+        "council meeting",
+        "assembly meeting",
+        "observe a meeting",
+        "市议会",
+        "议案",
+        "旁听",
+        "议员",
+        "नगर सभा",
+        "नगरसभा",
+        "नगर परिषद्",
+        "सभा बैठक",
+        "बैठक हेर्न",
+        "9月議会",
+        "9月定例会",
+        "12月議会",
+        "12月定例会"
+      ],
+      "sources": [
+        {
+          "id": "council-index",
+          "publisher": "city",
+          "title": "我孫子市議会",
+          "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/index.html",
+          "note": "定例会・臨時会の資料、会期日程、議案と採決結果、会議録や中継への案内を掲載。"
+        },
+        {
+          "id": "council-observe",
+          "publisher": "city",
+          "title": "傍聴案内",
+          "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/bochoannai.html",
+          "note": "本会議や委員会の傍聴手続きと受付を案内。開会予定や傍聴に関する条件は対象会議の公式発表を確認する。"
+        },
+        {
+          "id": "council-dec",
+          "publisher": "city",
+          "title": "令和8年第4回定例会（12月議会）",
+          "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai4kai12gatsu/index.html",
+          "note": "2026年12月議会の会期日程、議案、一般質問などの一次資料の入口。将来の日付や審議の結果は掲載資料の範囲で扱う。"
+        },
+        {
+          "id": "council-sept",
+          "publisher": "city",
+          "title": "令和8年第3回定例会（9月議会）",
+          "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/index.html",
+          "note": "2026年9月定例会の議案、請願・陳情、議決結果、一般質問や会議録などの一次資料。"
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "label": "市の予算・決算",
+      "keywords": [
+        "予算",
+        "決算",
+        "財政",
+        "市のお金",
+        "歳出",
+        "歳入",
+        "budget",
+        "municipal finance",
+        "city spending",
+        "financial statement",
+        "财政",
+        "市预算",
+        "市の予算",
+        "决算",
+        "नगर बजेट",
+        "बजेट",
+        "नगरको खर्च"
+      ],
+      "sources": [
+        {
+          "id": "budget-overview",
+          "publisher": "city",
+          "title": "令和8（2026）年度当初予算",
+          "url": "https://www.city.abiko.chiba.jp/shisei/zaisei/tousho_gaiyou/R8tousyo_gaiyou.html",
+          "note": "我孫子市の2026年度当初予算の概要。一般会計等の内訳や主な事業を対象年度と会計区分を確認して参照する。"
+        },
+        {
+          "id": "budget-document",
+          "publisher": "city",
+          "title": "令和8（2026）年度当初予算書",
+          "url": "https://www.city.abiko.chiba.jp/shisei/zaisei/yosansho/R8yosan.html",
+          "note": "2026年度の当初予算書を会計別に掲載。当初予算と補正予算、実際の決算は区別する。"
+        },
+        {
+          "id": "budget-supplement",
+          "publisher": "city",
+          "title": "令和8（2026）年度補正予算書",
+          "url": "https://www.city.abiko.chiba.jp/shisei/zaisei/yosansho/R8hoseiyosannsyo.html",
+          "note": "2026年度の補正予算書。会計や補正の回ごとの原資料を確認できる。"
+        }
+      ]
+    },
+    {
+      "id": "population",
+      "label": "人口・統計",
+      "keywords": [
+        "人口",
+        "世帯",
+        "統計",
+        "オープンデータ",
+        "population",
+        "households",
+        "statistics",
+        "open data",
+        "人口",
+        "户数",
+        "统计数据",
+        "जनसङ्ख्या",
+        "जनसंख्या",
+        "तथ्याङ्क",
+        "घरधुरी"
+      ],
+      "sources": [
+        {
+          "id": "population-2026",
+          "publisher": "city",
+          "title": "令和8年度 人口と世帯",
+          "url": "https://www.city.abiko.chiba.jp/shisei/toukeijoho/toukei/jinoku_setai/abk2026jinkosetai.html",
+          "note": "住民基本台帳に基づく我孫子市の人口・世帯数を月ごとに掲載。人数を示す場合は集計時点も示す。"
+        },
+        {
+          "id": "open-data",
+          "publisher": "city",
+          "title": "我孫子市のオープンデータ",
+          "url": "https://www.city.abiko.chiba.jp/shisei/opendata/opendata.html",
+          "note": "我孫子市が公開するデータの一覧と利用条件。"
+        }
+      ]
+    },
+    {
+      "id": "transit",
+      "label": "公共交通・駅",
+      "keywords": [
+        "あびバス",
+        "アビバス",
+        "路線バス",
+        "時刻表",
+        "公共交通",
+        "我孫子駅",
+        "天王台駅",
+        "湖北駅",
+        "布佐駅",
+        "abibus",
+        "bus timetable",
+        "abiko station",
+        "train station",
+        "public transit",
+        "公交",
+        "时刻表",
+        "我孙子站",
+        "公共交通",
+        "बस समयतालिका",
+        "अबिको स्टेशन",
+        "रेल स्टेशन",
+        "सार्वजनिक यातायात"
+      ],
+      "sources": [
+        {
+          "id": "abibus",
+          "publisher": "city",
+          "title": "あびバス",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/kotsu_douro/shinai/abibus/index.html",
+          "note": "市のコミュニティバス「あびバス」のルート別の時刻表・案内を確認できる。運行ルートと利用日を確認する。"
+        },
+        {
+          "id": "public-transit-plan",
+          "publisher": "city",
+          "title": "我孫子市地域公共交通計画",
+          "url": "https://www.city.abiko.chiba.jp/shisei/keikauhoushin/toshikiban/koutsuukeikaku.html",
+          "note": "我孫子市の公共交通の計画と関連資料。運行中のルートや当日の運行状況とは区別する。"
+        },
+        {
+          "id": "jr-abiko",
+          "publisher": "partner",
+          "title": "駅の情報（我孫子駅）",
+          "url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=72",
+          "note": "JR東日本が我孫子駅の時刻表への案内、構内図と駅設備を掲載。"
+        }
+      ]
+    },
+    {
+      "id": "parks",
+      "label": "公園・手賀沼",
+      "keywords": [
+        "手賀沼",
+        "公園",
+        "散歩",
+        "観光",
+        "teganuma",
+        "park",
+        "sightseeing",
+        "手贺沼",
+        "公园",
+        "观光",
+        "टेगानुमा",
+        "तेगानुमा",
+        "पार्क",
+        "पर्यटन"
+      ],
+      "sources": [
+        {
+          "id": "teganuma-park",
+          "publisher": "city",
+          "title": "手賀沼公園",
+          "url": "https://www.city.abiko.chiba.jp/event/shizennonaka/kouenryokuchi/park/citypark/teganuma.html",
+          "note": "我孫子市の手賀沼公園の所在地、交通案内、利用できる施設などを掲載。"
+        },
+        {
+          "id": "teganuma-promenade",
+          "publisher": "city",
+          "title": "手賀沼と手賀沼遊歩道",
+          "url": "https://www.city.abiko.chiba.jp/event/shizennonaka/kouenryokuchi/park/citypark/teganumayuuhodo.html",
+          "note": "我孫子市が手賀沼周辺の遊歩道と利用案内を掲載。"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "label": "水道",
+      "keywords": [
+        "水道",
+        "断水",
+        "水道料金",
+        "water supply",
+        "water bill",
+        "water outage",
+        "自来水",
+        "水费",
+        "停水",
+        "खानेपानी",
+        "पानीको बिल",
+        "पानी बन्द"
+      ],
+      "sources": [
+        {
+          "id": "water-service",
+          "publisher": "city",
+          "title": "お客様センターの取扱業務について",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/suidou/josuidou/tetsuduki_ryokin/okyakusamacenter.html",
+          "note": "我孫子市の水道のお客様センターが、水道使用の開始・中止や料金に関する窓口と手続きを案内。"
+        }
+      ]
+    },
+    {
+      "id": "foreign-residents",
+      "label": "外国人相談・日本語教室",
+      "keywords": [
+        "外国人相談",
+        "外国人",
+        "日本語教室",
+        "在留",
+        "多言語",
+        "ネパール語",
+        "外国語",
+        "foreign resident",
+        "foreigner",
+        "japanese classes",
+        "language assistance",
+        "visa",
+        "外国人咨询",
+        "日语教室",
+        "日语课",
+        "签证",
+        "多语言",
+        "विदेशी",
+        "विदेशी नागरिक",
+        "जापानी भाषा",
+        "नेपाली भाषामा",
+        "परामर्श",
+        "भिसा",
+        "in nepali",
+        "nepali language",
+        "尼泊尔语",
+        "ネパール語相談",
+        "नेपाली भाषा",
+        "英語で相談",
+        "中国語で相談"
+      ],
+      "sources": [
+        {
+          "id": "abiko-language-help",
+          "publisher": "city",
+          "title": "「外国人のための日本語教室」・「外国人相談」",
+          "url": "https://www.city.abiko.chiba.jp/shisei/heiwakokusaika/kokusai/nihongokyoshitsu.html",
+          "note": "我孫子市国際交流協会の協力で実施する日本語教室と外国人相談。開催方法、利用条件、相談に使える言語は各案内で確認する。"
+        },
+        {
+          "id": "chiba-language-help",
+          "publisher": "prefecture",
+          "title": "外国人相談",
+          "url": "https://www.pref.chiba.lg.jp/kokusai/soudan/gaikokujin/telephone.html",
+          "note": "千葉県が案内する県内在住の外国人向け生活相談。相談内容、対応言語、時間と利用方法は最新の一覧を確認する。"
+        },
+        {
+          "id": "immigration-portal",
+          "publisher": "national",
+          "title": "外国人生活支援ポータルサイト",
+          "url": "https://www.moj.go.jp/isa/support/portal/",
+          "note": "出入国在留管理庁の生活・就労に関する多言語案内。英語、中国語、ネパール語などで利用できる。"
+        },
+        {
+          "id": "chiba-language-classes",
+          "publisher": "partner",
+          "title": "市町村別の日本語教室",
+          "url": "https://www.mcic.or.jp/support_for_foreigners/japanese_class/japanese_class_name/",
+          "note": "千葉県国際交流センターが各市町村の日本語教室を案内。場所や日程は教室ごとの情報を確認する。"
+        }
+      ]
+    },
+    {
+      "id": "school-meals",
+      "label": "学校給食",
+      "keywords": [
+        "学校給食",
+        "給食",
+        "給食費",
+        "給食無償",
+        "lunch fee",
+        "school lunch",
+        "school meals",
+        "学校午餐",
+        "校餐",
+        "餐费",
+        "विद्यालयको खाना",
+        "विद्यालय खाना",
+        "स्कुलको खाना",
+        "खाजा शुल्क"
+      ],
+      "sources": [
+        {
+          "id": "school-meal-fees",
+          "publisher": "city",
+          "title": "学校給食費について",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/gakko_houkago/shogaku_chugaku/kyushoku/gakkou_kyusyoku.html",
+          "note": "我孫子市立小・中学校の学校給食費、納付、年度や対象別の取り扱いを案内。金額や支援制度は対象の年度・学年を確認する。"
+        },
+        {
+          "id": "school-meal-subsidy",
+          "publisher": "city",
+          "title": "学校給食費の補助制度",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/gakko_houkago/shogaku_chugaku/kyushoku/kyushokuhojyoseido.html",
+          "note": "我孫子市の学校給食費に関する補助制度の対象や申請方法を掲載。"
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "label": "市税",
+      "keywords": [
+        "市税",
+        "住民税",
+        "市民税",
+        "納税",
+        "所得の申告",
+        "municipal tax",
+        "city tax",
+        "resident tax",
+        "residence tax",
+        "local tax",
+        "住民税",
+        "居民税",
+        "市税",
+        "申报所得",
+        "नगर कर",
+        "निवासी कर",
+        "स्थानीय कर"
+      ],
+      "sources": [
+        {
+          "id": "city-tax-payment",
+          "publisher": "city",
+          "title": "市税はどうやって納めるのですか？",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/faq/zei_hoken/zeikinn/nouzei_kouza/osameru.html",
+          "note": "我孫子市の市税の納め方と利用できる方法を案内。納付書や税目で利用条件を確認する。"
+        },
+        {
+          "id": "city-tax-filing",
+          "publisher": "city",
+          "title": "所得の申告について",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/zeikin/shikenminzei/shotoku_shinkoku.html",
+          "note": "市民税・県民税等に関する我孫子市の所得申告の案内。該当する年分、申告が必要な人、提出方法を確認できる。"
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "label": "市民図書館",
+      "keywords": [
+        "図書館",
+        "アビスタ",
+        "図書カード",
+        "library",
+        "library card",
+        "图书馆",
+        "借书证",
+        "पुस्तकालय",
+        "पुस्तकालय कार्ड"
+      ],
+      "sources": [
+        {
+          "id": "library-city",
+          "publisher": "city",
+          "title": "市民図書館",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/library/index.html",
+          "note": "市民図書館の各館の案内とお知らせ。臨時の休館や手続きの変更などは新着の案内を確認する。"
+        },
+        {
+          "id": "library-guide",
+          "publisher": "city",
+          "title": "利用・サービス案内",
+          "url": "https://www.library.city.abiko.chiba.jp/guide/",
+          "note": "我孫子市民図書館の利用登録、貸出、返却などの案内。"
+        }
+      ]
+    },
+    {
+      "id": "disability",
+      "label": "障害福祉",
+      "keywords": [
+        "障害福祉",
+        "障がい",
+        "障害者",
+        "手帳",
+        "disability services",
+        "disability support",
+        "残障服务",
+        "残疾人",
+        "अपाङ्गता",
+        "अपांगता"
+      ],
+      "sources": [
+        {
+          "id": "disability-guide",
+          "publisher": "city",
+          "title": "障害福祉のしおり",
+          "url": "https://www.city.abiko.chiba.jp/kenko/shogaishafukushi/r7shiori.html",
+          "note": "我孫子市の障害福祉に関する制度、手続き、相談先をまとめた市の案内。"
+        },
+        {
+          "id": "disability-services",
+          "publisher": "city",
+          "title": "障害福祉サービス",
+          "url": "https://www.city.abiko.chiba.jp/kenko/shogaishafukushi/josei_service/service/syougaihukusisa-bisu.html",
+          "note": "我孫子市における障害福祉サービスの内容と利用の案内。"
+        }
+      ]
+    }
+  ]
+}
