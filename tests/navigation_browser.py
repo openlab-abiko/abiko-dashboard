@@ -110,11 +110,24 @@ if __name__ == "__main__":
         page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         page.add_init_script(OBSERVE_SCROLL)
         page.set_default_timeout(7000)
+        statistics_url = origin + "abiko-dashboard/city-dashboard.html"
+        delay_url = origin + "abiko-dashboard/tests/navigation-delay.js"
+        statistics_html = (ROOT / "city-dashboard.html").read_text(encoding="utf-8").replace(
+            "</header>", '<script src="tests/navigation-delay.js"></script></header>', 1
+        )
 
         def route_request(route):
             url = route.request.url
             if not url.startswith(origin):
                 route.abort()
+                return
+            # Hold the parser at the end of the header so it can paint first.
+            if url == statistics_url:
+                route.fulfill(content_type="text/html; charset=utf-8", body=statistics_html)
+                return
+            if url == delay_url:
+                page.wait_for_timeout(500)
+                route.fulfill(content_type="text/javascript", body="")
                 return
             if "/v78-focus.js" in url or "/council-engine.js" in url:
                 page.wait_for_timeout(360)

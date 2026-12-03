@@ -55,7 +55,10 @@ footer.footer.v45-footer .v45-footer-copyright{color:#b8d2c1;display:block;margi
 /* On phones, keep the centered brand and right hamburger, and put all six
    page links in a separate horizontally scrollable strip. */
 @media(max-width:740px){
- html[data-nav-pending] #globalHeader .v37-mainnav{visibility:hidden}
+ html[data-nav-pending] body header#globalHeader.v37-header.v38-floating-nav .v37-mainnav,
+ html[data-nav-pending] body header#globalHeader.v37-header.v38-floating-nav .v37-mainnav a.v37-nav-item{
+  visibility:hidden!important;
+ }
  body header#globalHeader.v37-header.v38-floating-nav :is(.v37-brand, .v37-mainnav, a.v37-nav-item){
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif!important;
  }
