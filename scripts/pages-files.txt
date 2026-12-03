@@ -40,6 +40,7 @@ assets/images/editorial/water-meters.webp
 assets/images/editorial/workspace-notebook.webp
 assets/js/v34.js
 assets/scripts/core/common-nav-v60.js
+assets/scripts/core/ios-navigation.js
 assets/scripts/core/ui.js
 assets/scripts/core/v37-data-status.js
 assets/scripts/core/v37-page.js
