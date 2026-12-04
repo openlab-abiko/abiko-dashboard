@@ -95,12 +95,17 @@ issues.html
 projects.html
 ask.html
 assets/data/abiko-chat-sources.json
+assets/data/abiko-chat-official-index.json
 assets/scripts/features/abiko-chat.mjs
 assets/scripts/features/abiko-chat-search.mjs
 assets/scripts/features/abiko-chat-direct.mjs
+assets/scripts/features/abiko-chat-conversation.mjs
+assets/scripts/features/abiko-chat-index.mjs
+assets/scripts/features/numapyon-3d.mjs
 assets/styles/pages/abiko-chat.css
 assets/data/abiko-chat-council.json
 assets/images/chat/numapyon.webp
+assets/images/chat/numapyon-3d.webp
 assets/scripts/core/abiko-chat-launcher.js
 assets/scripts/features/abiko-chat-language.mjs
 assets/scripts/features/abiko-chat-ruby.mjs

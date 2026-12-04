@@ -50,10 +50,12 @@ def check_pages(browser, base, reports):
         expect(page.get_by_role("link", name="チャットを閉じる")).to_be_visible()
         expect(page.get_by_role("heading", name=CHAT_TITLE, exact=True)).to_be_visible()
         expect(page.locator(".chat-brand")).to_have_text("ぬまぴょんAI")
-        avatar = page.locator(".chat-welcome-avatar")
+        avatar = page.locator(".chat-welcome-avatar img")
         expect(avatar).to_be_visible()
         assert avatar.evaluate("(image) => image.naturalWidth > 0")
         assert avatar.bounding_box()["width"] >= 88
+        assert "numapyon-3d.webp" in avatar.get_attribute("src")
+        expect(page.locator(".chat-avatar canvas")).to_have_count(0)
         expect(page.locator("#chat-scroll #chat-notice")).to_have_text(
             "24 時間いつでも、日本語以外の言語でもご相談いただけます。AI の回答には誤りが含まれる場合があります。個人情報は入力しないでください。"
         )
@@ -137,6 +139,8 @@ def check_api_view(browser, base, html, reports):
         data = route.request.post_data_json
         requests.append(data)
         if len(requests) == 1:
+            expect(page.locator("#chat-progress .chat-waiting-text")).to_have_text("資料を探してるヌマ…")
+            expect(page.locator("#chat-progress [data-avatar-live] canvas")).to_be_visible()
             route.fulfill(json={
                 "status": "answer", "topic": "waste",
                 "paragraphs": [{"text": "収集日は、お住まいの地区のクリーンカレンダーで確認できます。", "sourceIds": [SOURCE["id"]]}],
@@ -147,6 +151,7 @@ def check_api_view(browser, base, html, reports):
 
     page.route(endpoint, api)
     page.goto(base + ASK)
+    expect(page.locator(".chat-welcome-avatar[data-avatar-live] canvas")).to_be_visible()
     expect(page.locator("#chat-title-rotation")).to_have_text(TRANSLATED_TITLES["en"], timeout=4500)
     question = page.get_by_role("textbox", name="質問を入力")
     expect(question).to_have_attribute("placeholder", "児童手当の申請は？", timeout=4500)
@@ -165,6 +170,7 @@ def check_api_view(browser, base, html, reports):
     expect(page.locator(".chat-source-label")).to_have_text("出典しゅってん")
     expect(page.locator(".chat-question-turn .chat-speaker")).to_have_text("あなた")
     expect(page.locator(".chat-reply .chat-speaker")).to_have_text("ぬまぴょん")
+    expect(page.locator("#chat-progress")).to_be_hidden()
     avatar = page.locator(".chat-speaker img")
     expect(avatar).to_have_js_property("complete", True)
     assert avatar.evaluate("(image) => image.naturalWidth > 0")
@@ -191,7 +197,8 @@ def check_api_view(browser, base, html, reports):
         expect(latest).to_contain_text(re.compile(r"2099年1月1日\s*9:00（日本時間）"))
         expect(latest).to_contain_text("寄付で応援してもらえたら、有料枠も")
     assert len(requests) == 2, "The browser should stop asking the API while the daily quota is exhausted"
-    assert requests[1]["previousTopic"] == "waste"
+    assert requests[1]["turns"][-1]["topic"] == "waste"
+    assert requests[1]["turns"][-1]["status"] == "answer"
     expect(page.get_by_role("link", name=SOURCE["title"], exact=True).last).to_be_visible()
     catalog = json.loads((ROOT / "assets/data/abiko-chat-sources.json").read_text(encoding="utf-8"))
     population = next(topic for topic in catalog["topics"] if topic["id"] == "population")["sources"][0]
@@ -215,6 +222,45 @@ def check_api_view(browser, base, html, reports):
         expect(latest.locator(".chat-answer-text")).to_be_in_viewport(ratio=0.5)
     expect(page.locator(f'.chat-source-title[href="{population["url"]}"]')).to_be_visible()
     assert len(requests) == 2, "Confirmed answers and the character profile should not request generation"
+    page.close()
+
+
+def check_recent_conversation(browser, base, html):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+    block_external(page, base)
+    endpoint = base + "chat-conversation-api"
+    test_html = re.sub(r'(name="abiko-chat-endpoint" content=")[^"]*(")', rf'\g<1>{endpoint}\2', html)
+    page.route(base + ASK, lambda route: route.fulfill(content_type="text/html", body=test_html))
+    requests = []
+
+    def api(route):
+        requests.append(route.request.post_data_json)
+        route.fulfill(status=503, json={"status": "unavailable", "topic": "teganuma-water-quality", "reason": "capacity"})
+
+    page.route(endpoint, api)
+    page.goto(base + ASK)
+    question = page.get_by_role("textbox", name="質問を入力")
+    question.fill("手賀沼って今どうなの？")
+    page.get_by_role("button", name="聞いてみる").click()
+    latest = page.locator(".chat-reply").last
+    expect(latest).to_contain_text("散歩や公園")
+    send = page.get_by_role("button", name="送信")
+    for text, expected in [
+        ("水質のほう。最近どう？", "AIから返事を受け取れなかった"),
+        ("何で接続できないの？", "AIが混み合って"),
+        ("会話になってないよ。り", "手賀沼の話に戻るヌマ"),
+    ]:
+        question.fill(text)
+        send.click()
+        expect(latest).to_contain_text(expected)
+    assert len(requests) == 1
+    assert requests[0]["turns"][0]["topic"] == "teganuma"
+    assert "散歩や公園" in requests[0]["turns"][0]["reply"]
+    page.locator("#chat-reset").click()
+    question.fill("職員採用の募集は？")
+    page.get_by_role("button", name="聞いてみる").click()
+    expect(latest).to_contain_text("受け取れなかった")
+    assert requests[1]["turns"] == []
     page.close()
 
 
@@ -341,10 +387,13 @@ def main():
             check=True,
         )
         html = (output / "ask.html").read_text(encoding="utf-8")
-        browser = playwright.chromium.launch(executable_path=shutil.which("chromium"))
+        browser = playwright.chromium.launch(executable_path=shutil.which("chromium"), args=[
+            "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+        ])
         with server(directory) as base:
             check_pages(browser, base, args.screenshots)
             check_api_view(browser, base, html, args.screenshots)
+            check_recent_conversation(browser, base, html)
             check_overlay(browser, base, args.screenshots)
         browser.close()
     print("PASS: Pages preview, 4 widths, rotating examples, grouped controls, keyboard viewport, 4 languages, text preferences and quota.")

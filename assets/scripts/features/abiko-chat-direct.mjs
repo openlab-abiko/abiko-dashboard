@@ -14,6 +14,9 @@ const populationQuestions = [
   /^(?:(?:अबिको|आबिको|अबीको)(?: नगर)?(?:को|मा) )?(?:हालको )?जनस(?:ङ्|ं)ख्या(?: कति(?: छ| हो)?)?$/u,
 ];
 const certificateQuestion = /^(?:(?:我孫子市?|市)(?:で|の))?住民票(?:の写し)?(?:は|って)?(?:どこ(?:で|に)?|どちらで)(?:取(?:れる|れますか|る)|もらえ(?:る|ますか)|請求できますか)?$/u;
+const householdQuestion = /^(?:(?:我孫子市?の?|市内の|今の))?(?:世帯数(?:は|を教えて)?|何世帯(?:ある|いる|ですか)?)$|^(?:how many households(?: are there)?(?: in abiko)?|我[孙孫]子市有多少户|अबिकोमा कति घरधुरी छन्)$/iu;
+const libraryLoanQuestion = /^(?:(?:我孫子(?:市)?(?:民)?の?)?図書館(?:では|の)?(?:本|図書)?(?:は|を)?何冊(?:まで)?借り(?:られる|られますか)|how many books can i borrow(?: at the library)?|图书馆可以借几本书|पुस्तकालयबाट कति किताब लिन सकिन्छ)$/iu;
+const childPopulationQuestion = /^(?:how many children (?:live|are there)(?: in abiko)?|(?:what is the )?child population(?: of abiko)?|我[孙孫]子市(?:有)?多少(?:儿童|孩子)|अबिकोमा कति बालबालिका छन्)$/iu;
 
 const profiles = {
   ja: 'ぼくは、手賀沼のヨシのかげにすむなまず、ぬまぴょんだヌマ。ある晩、岸辺で釣り人が語る平将門の物語を聞いて、我孫子の昔と今を調べるのが好きになったヌマ。かぶとに見える頭のひれが目印で、今は市の資料を集めて、みんなの「どうなってる？」に答えているヌマ。',
@@ -30,9 +33,11 @@ export function directAnswerTopic(question) {
   const name = text.match(numapyon);
   if (addressesYou.test(text) || asksWhoYouAre.test(text) || (name && identity.test(text.replace(numapyon, '').trim()))) return 'numapyon';
   const query = name?.index === 0 ? text.slice(name[0].length).replace(/^[\s、,:]+/u, '') : text;
-  if (childCount.test(query)) return 'child-population';
+  if (childCount.test(query) || childPopulationQuestion.test(query)) return 'child-population';
   const band = query.match(ageBand);
   if (band) return band[1] ? 'under-15-population' : 'under-18-population';
+  if (householdQuestion.test(query)) return 'households';
+  if (libraryLoanQuestion.test(query)) return 'library-loans';
   if (populationQuestions.some(pattern => pattern.test(query)) || /^(?:我孫子市(?:には|に))?何人(?:が)?住んで(?:る|いる)(?:の|んですか)?$/u.test(query)) return 'population';
   if (certificateQuestion.test(query)) return 'certificates';
 }
@@ -50,7 +55,7 @@ export function directAnswer(topic, language, catalog, simpleJapanese = false) {
   if (topic === 'numapyon') {
     return answer(topic, simpleJapanese && language === 'ja' ? simpleProfile : profiles[language], [], language === 'ja' ? profileReadings : undefined);
   }
-  if (['child-population', 'under-15-population', 'under-18-population'].includes(topic) && language === 'ja') {
+  if (['child-population', 'under-15-population', 'under-18-population'].includes(topic)) {
     const source = catalog?.topics.find(entry => entry.id === 'population')?.sources.find(entry => entry.ageCounts);
     if (!isTrustedSource(source)) return;
     const { edition, asOf, under15, under18 } = source.ageCounts;
@@ -58,26 +63,38 @@ export function directAnswer(topic, language, catalog, simpleJapanese = false) {
     if (dates.some(day => Number.isNaN(day.getTime())) ||
         !Number.isSafeInteger(under15) || !Number.isSafeInteger(under18) || under15 <= 0 || under18 < under15) return;
     const [published, counted] = dates.map(day =>
-      new Intl.DateTimeFormat('ja', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(day));
+      new Intl.DateTimeFormat(language, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(day));
+    const { id, title, url, publisher, checkedOn } = source;
+    if (language !== 'ja') {
+      const format = new Intl.NumberFormat(language);
+      const first = format.format(under18);
+      const second = format.format(under15);
+      const localized = {
+        en: `Abiko’s resident register counted ${first} residents under 18 and ${second} residents aged 0–14 on ${counted}. The figures are from the ${published} edition.`,
+        'zh-CN': `我孙子市的住民基本台账显示，截至${counted}，未满18岁有${first}人，0至14岁有${second}人。数据为${published}期。`,
+        ne: `${counted} को अबिको नगरको निवासी दर्तामा १८ वर्षमुनिका ${first} जना र ० देखि १४ वर्षसम्मका ${second} जना थिए। यी तथ्याङ्क ${published} को संस्करणका हुन्।`,
+      };
+      return answer('population', localized[language], [{ id, title, url, publisher, checkedOn }]);
+    }
     const younger = `0〜14歳は${under15.toLocaleString('ja')}人だヌマ。`;
     const children = `18歳未満（0〜17歳）は${under18.toLocaleString('ja')}人だヌマ。`;
     const text = `我孫子市の${published}分（${counted}集計）では、${topic === 'under-15-population' ? younger : children}`;
     const comparison = topic === 'child-population' ? `統計でいう年少人口の${younger}` : '';
-    const { id, title, url, publisher, checkedOn } = source;
     return answer('population', text + comparison, [{ id, title, url, publisher, checkedOn }], [
       ...populationReadings, { word: '年少人口', reading: 'ねんしょうじんこう' }, { word: '集計', reading: 'しゅうけい' },
     ]);
   }
 
-  const sources = catalog?.topics.find(entry => entry.id === topic)?.sources ?? [];
-  if (topic === 'population') {
+  const sources = catalog?.topics.find(entry => entry.id === (topic === 'households' ? 'population' : topic === 'library-loans' ? 'library' : topic))?.sources ?? [];
+  if (topic === 'population' || topic === 'households') {
     const source = sources.find(entry => entry.residentRegister);
     if (!isTrustedSource(source)) return;
-    const { asOf, population } = source.residentRegister;
+    const { asOf, population, households } = source.residentRegister;
+    const value = topic === 'population' ? population : households;
     const day = new Date(asOf + 'T00:00:00Z');
-    if (!Number.isSafeInteger(population) || population <= 0 || Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== asOf) return;
+    if (!Number.isSafeInteger(value) || value <= 0 || Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== asOf) return;
     const date = new Intl.DateTimeFormat(language, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(day);
-    const count = new Intl.NumberFormat(language).format(population);
+    const count = new Intl.NumberFormat(language).format(value);
     const phrasing = {
       ja: simpleJapanese
         ? `我孫子市の人口は、${date}の住民基本台帳（市に住む人の記録）で${count}人だヌマ。`
@@ -86,8 +103,27 @@ export function directAnswer(topic, language, catalog, simpleJapanese = false) {
       'zh-CN': `截至${date}，我孙子市的住民基本台账登记人口为${count}人。`,
       ne: `${date} मा अबिको नगरको आधारभूत निवासी दर्तामा ${count} जना बासिन्दा दर्ता थिए।`,
     };
+    const householdPhrasing = {
+      ja: `我孫子市は、${date}現在の住民基本台帳で${count}世帯だヌマ。`,
+      en: `Abiko City had ${count} registered households as of ${date}.`,
+      'zh-CN': `截至${date}，我孙子市的住民基本台账登记户数为${count}户。`,
+      ne: `${date} को निवासी दर्ताअनुसार अबिको नगरमा ${count} घरधुरी थिए।`,
+    };
     const { id, title, url, publisher, checkedOn } = source;
-    return answer(topic, phrasing[language], [{ id, title, url, publisher, checkedOn }], language === 'ja' ? populationReadings : undefined);
+    return answer('population', (topic === 'population' ? phrasing : householdPhrasing)[language], [{ id, title, url, publisher, checkedOn }], language === 'ja' ? populationReadings : undefined);
+  }
+
+  if (topic === 'library-loans') {
+    const source = sources.find(entry => entry.id === 'library-guide');
+    if (!isTrustedSource(source) || !source.note.includes('10冊まで') || !source.note.includes('2週間まで')) return;
+    const localized = {
+      ja: '我孫子市民図書館では、利用カードや利用者バーコード1つにつき、図書・雑誌を合わせて10冊まで、2週間まで借りられるヌマ。',
+      en: 'At Abiko City Library, you can borrow up to 10 books and magazines in total for up to two weeks per library card or patron barcode.',
+      'zh-CN': '我孙子市民图书馆每张借书证或每个读者条形码，图书和杂志合计最多可借10册，借期最长为两周。',
+      ne: 'अबिको नगर पुस्तकालयमा एउटा पुस्तकालय कार्ड वा पाठक बारकोडबाट जम्मा १० वटासम्म पुस्तक र पत्रिका दुई हप्तासम्म लैजान सकिन्छ।',
+    };
+    const { id, title, url, publisher, checkedOn } = source;
+    return answer('library', localized[language], [{ id, title, url, publisher, checkedOn }]);
   }
 
   if (topic === 'certificates' && language === 'ja') {

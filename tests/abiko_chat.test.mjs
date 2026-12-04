@@ -1,8 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import catalog from '../assets/data/abiko-chat-sources.json' with { type: 'json' };
+import cityIndex from '../assets/data/abiko-chat-official-index.json' with { type: 'json' };
+import topicVectors from '../assets/data/abiko-chat-topic-vectors.json' with { type: 'json' };
 import { directAnswerTopic } from '../assets/scripts/features/abiko-chat-direct.mjs';
 import { findSources, isTrustedSource, languages } from '../assets/scripts/features/abiko-chat-search.mjs';
+import { findIndexedSources } from '../assets/scripts/features/abiko-chat-index.mjs';
 import { detectQuestionLanguage, withNumaEnding } from '../assets/scripts/features/abiko-chat-language.mjs';
 import worker from '../workers/abiko-chat/worker.mjs';
 
@@ -157,20 +160,21 @@ test('API permits configured origins and skips inference for outside scope and i
   assert.equal((await worker.fetch(post('我孫子のごみ'), { ...env, CHAT_RATE_LIMIT: { limit: () => ({ success: false }) } })).status, 429);
 });
 
-test('unmatched and broad wording uses AI to select only relevant catalog evidence', async context => {
+test('unmatched wording uses embeddings and one answer generation', async context => {
   context.mock.method(globalThis, 'fetch', async () => new Response('', { status: 503 }));
   for (const [question, topic, source] of [
     ['近所で本をタダで借りたい', 'library', 'library-guide'],
     ['世帯ごとで、古いマットレスを手放すところは？', 'bulky-waste', 'waste-bulky'],
     ['小さい子がいるけど診察代が出ると助かる', 'child-allowance', 'child-medical-aid'],
   ]) {
-    const run = context.mock.fn(async (_model, payload) => {
+    const run = context.mock.fn(async (model, payload) => {
+      if (model === topicVectors.model) {
+        assert.deepEqual(payload.text, [question]);
+        return { data: [Array.from(Int8Array.from(atob(topicVectors.topics[topic][1]), character => character.charCodeAt(0)))] };
+      }
+      assert.equal(model, '@cf/qwen/qwen3.8-27b');
       const input = JSON.parse(payload.messages[1].content);
       assert.equal(input.question, question);
-      if (input.directory) {
-        assert.ok(input.directory.some(entry => entry.id === topic));
-        return { response: { kind: 'sources', topics: [topic, 'unlisted-source'] } };
-      }
       assert.ok(input.sources.some(entry => entry.id === source), JSON.stringify(input.sources));
       assert.ok(!input.sources.some(entry => entry.id === 'population-2026'));
       return { response: { status: 'answer', paragraphs: [{ text: '市が案内する制度ですヌマ。', sourceIds: [source] }] } };
@@ -218,7 +222,8 @@ test('Worker sends local sources, validates returned citations and handles tempo
         assert.equal(model, '@cf/qwen/qwen3.8-27b');
         const data = JSON.parse(payload.messages[1].content);
         assert.equal(data.language, 'English');
-        assert.equal(payload.reasoning_effort, 'low');
+        assert.equal(payload.reasoning_effort, null);
+        assert.equal(payload.chat_template_kwargs.enable_thinking, false);
         assert.ok(data.sources.some(source => source.id === 'moving-in' && source.reviewed.includes('転入届')));
         assert.ok(data.sources.some(source => source.id === 'moving-national'));
         return { choices: [{ message: { content: JSON.stringify({
@@ -368,4 +373,66 @@ test('daily quota pauses generation until 09:00 Japan time and keeps direct answ
   assert.equal(resumed.status, 200);
   assert.equal((await resumed.json()).status, 'answer');
   assert.equal(available.mock.callCount(), 1);
+});
+
+test('official city index retrieves a topic outside the curated catalog', async () => {
+  assert.ok(cityIndex.pages.length > 1000);
+  assert.equal(new Set(cityIndex.pages.map(([path]) => path)).size, cityIndex.pages.length);
+  assert.equal(findIndexedSources(cityIndex, 'どうしたらいいかな').length, 0);
+  const sources = findIndexedSources(cityIndex, '耐震改修の補助はある？');
+  assert.match(sources[0].title, /木造住宅耐震改修工事助成制度/u);
+  assert.ok(sources.every(isTrustedSource));
+  const response = await worker.fetch(post('耐震改修の補助はある？'), { ALLOWED_ORIGINS: origin });
+  const result = await response.json();
+  assert.equal(result.status, 'unavailable');
+  assert.equal(result.topic, 'city-index');
+  assert.equal(result.sources[0].url, sources[0].url);
+});
+
+test('brief follow-ups resolve the lake topic and carry only recent conversation', async context => {
+  context.mock.method(globalThis, 'fetch', async () => new Response('', { status: 503 }));
+  const env = { ALLOWED_ORIGINS: origin, AI: { run: () => assert.fail('Local dialogue does not use inference') } };
+  const broad = await worker.fetch(post('手賀沼って今どうなの？'), env).then(r => r.json());
+  assert.equal(broad.topic, 'teganuma');
+  assert.match(broad.paragraphs[0].text, /水の様子.*散歩や公園/u);
+  const turns = [{ question: '手賀沼って今どうなの？', topic: 'parks', status: 'unavailable', reason: 'capacity' }];
+  for (const [question, pattern] of [
+    ['何で接続できないの？', /混み合って.*手賀沼/u],
+    ['会話になってないよ。り', /手賀沼.*水質/u],
+    ['ありがとう！', /うれしいヌマ/u],
+  ]) {
+    const answer = await worker.fetch(post(question, 'ja', { turns }), env).then(r => r.json());
+    assert.match(answer.paragraphs[0].text, pattern);
+    assert.equal(answer.keepContext, true);
+  }
+  turns[0] = { question: '手賀沼って今どうなの？', topic: 'teganuma', status: 'answer', reply: broad.paragraphs[0].text };
+  const generate = context.mock.fn((model, payload) => {
+    assert.equal(model, '@cf/qwen/qwen3.8-27b');
+    const input = JSON.parse(payload.messages[1].content);
+    assert.equal(input.recentConversation[0].question, turns[0].question);
+    assert.equal(input.recentConversation[0].reply, turns[0].reply);
+    assert.ok(input.sources.some(source => source.id === 'teganuma-cod-results'));
+    return { response: { status: 'answer', paragraphs: [{ text: '2025年度のCOD年平均値は10 mg/Lだヌマ。', sourceIds: ['teganuma-cod-results'] }] } };
+  });
+  const water = await worker.fetch(post('水質のほう。最近どう？', 'ja', { turns }), { ...env, AI: { run: generate } }).then(r => r.json());
+  assert.equal(water.topic, 'teganuma-water-quality');
+  assert.equal(water.status, 'answer');
+  assert.equal(generate.mock.callCount(), 1);
+  assert.equal((await worker.fetch(post('本は何冊？', 'ja', { turns: [{ ...turns[0], reply: 'あ'.repeat(141) }] }), env)).status, 400);
+});
+
+test('verified household, child and library counts are served without AI in supported languages', async () => {
+  const env = { ALLOWED_ORIGINS: origin, AI: { run: () => assert.fail('Use verified data') } };
+  for (const [question, language, expected] of [
+    ['世帯数は？', 'ja', 'population'],
+    ['How many children live in Abiko?', 'en', 'population'],
+    ['我孙子市有多少儿童？', 'zh-CN', 'population'],
+    ['अबिकोमा कति बालबालिका छन्?', 'ne', 'population'],
+    ['図書館の本は何冊まで借りられる？', 'ja', 'library'],
+  ]) {
+    const result = await worker.fetch(post(question, language), env).then(r => r.json());
+    assert.equal(result.direct, true, question);
+    assert.equal(result.topic, expected);
+    assert.ok(result.sources.every(isTrustedSource));
+  }
 });

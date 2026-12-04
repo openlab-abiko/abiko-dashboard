@@ -1,0 +1,50 @@
+name: Check Abiko City source links
+
+on:
+  schedule:
+    - cron: '43 18 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: abiko-chat-source-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Recheck official link directories
+        id: index
+        run: |
+          python3 scripts/sync_abiko_chat_index.py --output "$RUNNER_TEMP/abiko-chat-official-index.json"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          def entries(file):
+              return {row[0]: row[1:] for row in json.loads(file.read_text())['pages']}
+
+          old = entries(Path('assets/data/abiko-chat-official-index.json'))
+          new = entries(Path(os.environ['RUNNER_TEMP']) / 'abiko-chat-official-index.json')
+          added = len(new.keys() - old.keys())
+          removed = len(old.keys() - new.keys())
+          updated = sum(old[path] != new[path] for path in old.keys() & new.keys())
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              print(f'Official link index: {len(new)} links. Added {added}, removed {removed}, updated {updated}.', file=summary)
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              print(f'changed={str(bool(added or removed or updated)).lower()}', file=output)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.index.outputs.changed == 'true'
+        with:
+          name: abiko-chat-source-index-candidate
+          path: ${{ runner.temp }}/abiko-chat-official-index.json
+          retention-days: 14

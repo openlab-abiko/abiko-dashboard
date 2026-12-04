@@ -1,6 +1,8 @@
 import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261204-9';
 import { detectQuestionLanguage, withNumaEnding } from './abiko-chat-language.mjs?v=20261204-9';
-import { directAnswer, directAnswerTopic } from './abiko-chat-direct.mjs?v=20261204-9';
+import { directAnswer, directAnswerTopic } from './abiko-chat-direct.mjs?v=20261204-10';
+import { continuationText, conversationReply, hasContinuation } from './abiko-chat-conversation.mjs?v=20261204-10';
+import { findIndexedSources } from './abiko-chat-index.mjs?v=20261204-10';
 import { writeWithRuby } from './abiko-chat-ruby.mjs';
 
 const japaneseTitle = ['我孫子のことを', 'ぬまぴょんAIに聞く'];
@@ -14,13 +16,13 @@ const copy = {
     ask: '聞いてみる', send: '送信', examples: '質問の例', reset: '新しい相談',
     suggestions: ['ごみの収集日はどこで確認できますか？', '我孫子市に引っ越すときの手続きは？', '確定申告が必要なのはどんな人ですか？', 'ネパール語で生活の相談ができる場所は？'],
     notice: '24 時間いつでも、日本語以外の言語でもご相談いただけます。AI の回答には誤りが含まれる場合があります。個人情報は入力しないでください。',
-    loading: '資料を確認しているヌマ…', reader: 'あなた',
+    loading: '資料を探してるヌマ…', reader: 'あなた',
     sources: '出典', related: '関連資料',
     sourceMode: '質問に関連する資料はこちらだヌマ。',
     clarify: '我孫子で知りたいことを、もう少し具体的に教えてヌマ。手続きや施設の名前などがわかると、公的な資料を探せるヌマ。',
     out_of_scope: '我孫子市に関することを案内するヌマ。市内での暮らしや市政について聞いてヌマ。',
-    insufficient: '確認できた資料だけでは答えがわからなかったヌマ。関連資料や公式サイトを確認してヌマ。',
-    unavailable: '今はAI回答に接続できないヌマ。関連資料や公式サイトを確認してヌマ。',
+    insufficient: '資料を探したけど、この質問の答えまでは確認できなかったヌマ。確認に使える公式資料を案内するヌマ。',
+    unavailable: '今はAIから返事を受け取れなかったヌマ。手元の公式資料なら案内できるヌマ。',
     quota: '今日のAIの無料利用枠を使い切ったヌマ。{reset}（日本時間）にAIの回答を再開するヌマ。人口などの確認済みの情報や関連資料は引き続き案内できるヌマ。',
     quotaReset: '次の午前9時',
     quotaSupport: 'いまは実験的に無料枠で運営しているヌマ。寄付で応援してもらえたら、有料枠も使えるようになるかもしれないヌマ。',
@@ -135,8 +137,7 @@ const api = endpoint && (
 let language = 'ja';
 let catalogRequest;
 let searchData;
-let previousTopic;
-let previousQuestion;
+const recentTurns = [];
 let previousLanguage;
 let quotaUntil = 0;
 let pending;
@@ -145,7 +146,10 @@ let exampleTimer;
 let exampleIndex = 0;
 const registeredText = new WeakMap();
 const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
-const avatar = new URL('../../images/chat/numapyon.webp?v=20261204-4', import.meta.url).href;
+const avatar = new URL('../../images/chat/numapyon-3d.webp?v=20261204-10', import.meta.url).href;
+let avatarModule;
+let avatarRequest;
+let avatarVersion = 0;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -213,6 +217,22 @@ function refreshQuestionExample() {
 function refreshWelcomeMotion() {
   refreshTitle();
   refreshQuestionExample();
+  refreshAvatarMotion();
+}
+
+function refreshAvatarMotion() {
+  const version = ++avatarVersion;
+  const active = !reduceMotion.matches && !document.hidden;
+  const target = active && (!welcome.hidden ? welcome : progress.hidden ? null : progress)?.querySelector?.('[data-chat-avatar]');
+  if (!target) {
+    avatarModule?.showAvatar();
+    return;
+  }
+  const stage = welcome.hidden ? 'thinking' : 'welcome';
+  avatarRequest ??= import('./numapyon-3d.mjs?v=20261204-10').then(module => { avatarModule = module; }).catch(() => {});
+  avatarRequest.then(() => {
+    if (version === avatarVersion) avatarModule?.showAvatar(target, stage);
+  });
 }
 
 function translate() {
@@ -267,7 +287,25 @@ function showPending(value, lang = language) {
   updateSend();
   suggestions.querySelectorAll('button').forEach(button => { button.disabled = value; });
   progress.lang = lang;
-  write(progress, value ? copy[lang].loading : '', lang);
+  progress.hidden = !value;
+  progress.replaceChildren();
+  if (value) {
+    const label = copy[lang].loading;
+    const bubble = element('div', 'chat-reply-body');
+    const accessible = element('span', 'chat-visually-hidden', label);
+    const waving = element('span', 'chat-waiting-text');
+    waving.setAttribute('aria-hidden', 'true');
+    const letters = segmenter ? [...segmenter.segment(label)].map(part => part.segment) : [...label];
+    waving.replaceChildren(...letters.map((letter, index) => {
+      const span = element('span', 'chat-waiting-letter', letter);
+      span.style.setProperty('--chat-wave-delay', `${index * 66}ms`);
+      return span;
+    }));
+    bubble.append(accessible, waving);
+    progress.append(numapyonSpeaker('p'), bubble);
+    if (isNearEnd()) scrollAfter();
+  }
+  refreshAvatarMotion();
 }
 
 function scrollAfter() {
@@ -344,23 +382,30 @@ async function reveal(node, text, duration, signal) {
   });
 }
 
+function numapyonSpeaker(tag) {
+  const speaker = element(tag, 'chat-speaker');
+  const frame = element('span', 'chat-avatar chat-speaker-avatar');
+  frame.dataset.chatAvatar = '';
+  frame.setAttribute('aria-hidden', 'true');
+  const image = document.createElement('img');
+  image.src = avatar;
+  image.width = image.height = 54;
+  image.alt = '';
+  const name = element('span', '', 'ぬまぴょん');
+  name.lang = 'ja';
+  frame.append(image);
+  speaker.append(frame, name);
+  return speaker;
+}
+
 async function addReply(result, lang, signal) {
   const messages = copy[lang];
   const followReply = isNearEnd();
   const animate = result.status === 'answer' && !result.direct && !reduceMotion.matches && !document.hidden;
   const turn = element('article', 'chat-reply');
   turn.lang = lang;
-  const speaker = element('h2', 'chat-speaker');
-  const image = document.createElement('img');
-  image.src = avatar;
-  image.width = 54;
-  image.height = 54;
-  image.alt = '';
-  const name = element('span', '', 'ぬまぴょん');
-  name.lang = 'ja';
-  speaker.append(image, name);
   const reply = element('div', 'chat-reply-body');
-  turn.append(speaker, reply);
+  turn.append(numapyonSpeaker('h2'), reply);
   history.append(turn);
   if (animate && followReply) scrollAfter();
   const sources = Array.isArray(result.sources) ? result.sources.filter(isTrustedSource) : [];
@@ -407,6 +452,11 @@ async function addReply(result, lang, signal) {
   }
 
   const follow = animate ? isNearEnd() : followReply;
+  if (typeof result.followUp === 'string' && result.followUp.length <= 160) {
+    const prompt = element('p', 'chat-answer-text');
+    write(prompt, result.followUp, lang);
+    reply.append(prompt);
+  }
   if (sources.length) reply.append(sourceList(sources, messages, result.status === 'answer', lang));
   if (['insufficient', 'unavailable', 'quota'].includes(result.status)) {
     reply.append(externalLink(officialSite, messages.visit + ' ↗', 'chat-official-link'));
@@ -434,14 +484,22 @@ async function searchLocally(text) {
     searchData = Promise.all([
       loadCatalog(),
       loadJson('assets/data/abiko-chat-council.json?v=20261204-3').catch(() => null),
+      loadJson('assets/data/abiko-chat-official-index.json?v=20261204-10').catch(() => null),
     ]).catch(error => { searchData = undefined; throw error; });
   }
-  const [catalog, council] = await searchData;
-  const match = findSources(catalog, text, previousTopic, council);
-  return { ...match, sources: match.sources.map(source => ({ ...source, checkedOn: source.checkedOn ?? catalog.checkedOn })) };
+  const [catalog, council, index] = await searchData;
+  const previous = recentTurns.at(-1);
+  const query = continuationText(text, previous);
+  const match = findSources(catalog, query, previous?.topic, council);
+  if (match.status === 'out_of_scope') return match;
+  const indexed = match.status === 'clarify' || match.needsRouting ? findIndexedSources(index, query) : [];
+  const sources = [...indexed, ...match.sources].filter(isTrustedSource).slice(0, 6);
+  return { ...match, status: sources.length ? 'sources' : 'clarify', topic: match.topic ?? (indexed.length ? 'city-index' : undefined), sources };
 }
 
 async function ask(text, lang, signal) {
+  const conversation = conversationReply(text, lang, recentTurns.at(-1));
+  if (conversation) return conversation;
   const topic = directAnswerTopic(text);
   if (topic) {
     const catalog = topic === 'numapyon' ? undefined : await loadCatalog().catch(() => null);
@@ -454,13 +512,14 @@ async function ask(text, lang, signal) {
     const related = await searchLocally(text).catch(() => ({}));
     return { ...related, status: 'quota', resetAt: new Date(quotaUntil).toISOString() };
   }
+  let reason;
   try {
     const response = await fetch(api, {
       method: 'POST',
       credentials: 'omit',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        question: text, language: lang, previousTopic, previousQuestion,
+        question: text, language: lang, turns: recentTurns,
         simpleJapanese: lang === 'ja' && simple.checked, furigana: lang === 'ja' && ruby.checked,
       }),
       signal: AbortSignal.any([signal, AbortSignal.timeout(55000)]),
@@ -468,10 +527,23 @@ async function ask(text, lang, signal) {
     const result = await response.json();
     if (result.status === 'quota') quotaUntil = Date.parse(result.resetAt) || 0;
     if (result.status === 'answer' || Object.hasOwn(copy[lang], result.status)) return result;
-  } catch {
+  } catch (error) {
     if (signal.aborted) return;
+    if (error.name === 'TimeoutError') reason = 'timeout';
   }
-  return { ...await searchLocally(text), status: 'unavailable' };
+  return { ...await searchLocally(text).catch(() => ({})), status: 'unavailable', reason };
+}
+
+function rememberTurn(text, result) {
+  if (result.keepContext) return;
+  const previous = recentTurns.at(-1);
+  recentTurns.push({
+    question: text.slice(0, 140),
+    topic: result.topic ?? (hasContinuation(text, previous) ? previous?.topic : undefined),
+    status: result.status, reason: result.reason, resetAt: result.resetAt,
+    reply: result.followUp?.slice(0, 140) ?? result.paragraphs?.[0]?.text?.slice(0, 140),
+  });
+  if (recentTurns.length > 2) recentTurns.shift();
 }
 
 selector.addEventListener('change', () => {
@@ -523,14 +595,16 @@ form.addEventListener('submit', async event => {
   try {
     const result = await ask(text, lang, controller.signal);
     if (controller.signal.aborted) return;
-    if (result.topic) {
-      previousQuestion = text.slice(0, 160);
-      previousTopic = result.topic;
-    }
-    progress.textContent = '';
+    rememberTurn(text, result);
+    showPending(false);
     await addReply(result, lang, controller.signal);
   } catch {
-    if (!controller.signal.aborted) await addReply({ status: 'unavailable' }, lang, controller.signal);
+    if (!controller.signal.aborted) {
+      const unavailable = { status: 'unavailable' };
+      rememberTurn(text, unavailable);
+      showPending(false);
+      await addReply(unavailable, lang, controller.signal);
+    }
   } finally {
     if (pending === controller) {
       pending = undefined;
@@ -543,7 +617,8 @@ reset.addEventListener('click', () => {
   pending?.abort();
   pending = undefined;
   history.replaceChildren();
-  previousTopic = previousQuestion = previousLanguage = undefined;
+  recentTurns.length = 0;
+  previousLanguage = undefined;
   question.value = '';
   exampleIndex = 0;
   setStage('welcome');

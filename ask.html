@@ -19,14 +19,14 @@
   <link rel="stylesheet" href="assets/styles/overrides/v80.css">
   <link rel="stylesheet" href="assets/styles/overrides/v81.css">
   <link rel="stylesheet" href="assets/styles/overrides/v82.css?v=62d67307a852">
-  <link rel="stylesheet" href="assets/styles/pages/abiko-chat.css?v=20261204-4">
+  <link rel="stylesheet" href="assets/styles/pages/abiko-chat.css?v=20261204-10">
   <script defer src="assets/scripts/core/v37-page.js"></script>
   <script defer src="assets/scripts/core/v39-controls.js"></script>
   <script defer src="assets/scripts/core/ui.js"></script>
   <script defer src="assets/scripts/core/common-nav-v60.js"></script>
   <script defer src="assets/scripts/core/v79-nav.js"></script>
   <script defer src="assets/scripts/core/ios-navigation.js?v=18c4bc01a237"></script>
-  <script type="module" src="assets/scripts/features/abiko-chat.mjs?v=20261204-9"></script>
+  <script type="module" src="assets/scripts/features/abiko-chat.mjs?v=20261204-10"></script>
 </head>
 <body data-view="abiko-chat">
 <script src="assets/scripts/core/v78-focus.js?v=a7e27f4b8bb2"></script>
@@ -66,7 +66,7 @@
     <div class="chat-welcome chat-width" id="chat-welcome">
       <div class="chat-welcome-content">
         <header class="chat-intro">
-          <img class="chat-welcome-avatar" src="assets/images/chat/numapyon.webp?v=20261204-4" width="116" height="116" alt="">
+          <span class="chat-welcome-avatar chat-avatar" data-chat-avatar aria-hidden="true"><img src="assets/images/chat/numapyon-3d.webp?v=20261204-10" width="116" height="116" alt=""></span>
           <h1>
             <span class="chat-sr-only" data-chat-copy="title">我孫子のことをぬまぴょんAIに聞く</span>
             <span aria-hidden="true" id="chat-title-rotation" class="chat-title-rotation"><span>我孫子のことを</span><span>ぬまぴょんAIに聞く</span></span>
@@ -94,7 +94,7 @@
     </div>
     <div class="chat-thread chat-width" id="chat-thread" hidden>
       <div class="chat-history" id="chat-history" role="log" aria-live="polite" aria-relevant="additions"></div>
-      <p class="chat-progress" id="chat-progress" role="status"></p>
+      <div class="chat-progress" id="chat-progress" role="status" hidden></div>
     </div>
   </div>
   <div class="chat-follow-up" id="chat-follow-up" hidden></div>
