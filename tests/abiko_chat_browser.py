@@ -16,6 +16,8 @@ from visual_regression import server
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "abiko-dashboard/"
 ASK = PREFIX + "ask.html"
+CHAT_TITLE = "我孫子のことをぬまぴょんAIに聞く"
+SHORT_TITLE = "ぬまぴょんに聞く"
 SOURCE = {
     "id": "waste-calendar",
     "publisher": "city",
@@ -38,12 +40,26 @@ def check_pages(browser, base, reports):
         page.goto(base + ASK)
         expect(page.get_by_label("Language", exact=True)).to_be_visible()
         expect(page.get_by_role("link", name="チャットを閉じる")).to_be_visible()
-        expect(page.get_by_role("heading", name="我孫子のことをAIに聞く")).to_be_visible()
-        expect(page.locator("#chat-notice")).to_have_text(
+        expect(page.get_by_role("heading", name=CHAT_TITLE, exact=True)).to_be_visible()
+        expect(page.locator(".chat-brand")).to_have_text("ぬまぴょんAI")
+        avatar = page.locator(".chat-welcome-avatar")
+        expect(avatar).to_be_visible()
+        assert avatar.evaluate("(image) => image.naturalWidth > 0")
+        assert avatar.bounding_box()["width"] >= 88
+        expect(page.locator("#chat-scroll #chat-notice")).to_have_text(
             "24 時間いつでも、日本語以外の言語でもご相談いただけます。AI の回答には誤りが含まれる場合があります。個人情報は入力しないでください。"
         )
         expect(page.locator("#chat-privacy")).to_have_count(0)
         expect(page.locator("#chat-suggestions")).not_to_contain_text("海津")
+        question = page.get_by_role("textbox", name="質問を入力")
+        expect(question).to_have_attribute("placeholder", "住民票はどこで取る？")
+        assert question.evaluate("""(input) => {
+            const style = getComputedStyle(input);
+            const top = parseFloat(style.paddingTop);
+            const bottom = parseFloat(style.paddingBottom);
+            return Math.abs(top - bottom) < 1
+                && Math.abs(input.clientHeight - parseFloat(style.lineHeight) - top - bottom) < 1;
+        }""")
         expect(page.get_by_role("button", name="聞いてみる")).to_be_disabled()
         expect(page.get_by_role("button", name="送信")).to_have_count(0)
         assert page.locator(".chat-intro").bounding_box()["y"] < page.locator("#chat-form").bounding_box()["y"]
@@ -120,16 +136,19 @@ def check_api_view(browser, base, html, reports):
     page.route(endpoint, api)
     page.goto(base + ASK)
     expect(page.locator("#chat-title-rotation")).to_have_text("Ask AI about Abiko", timeout=4500)
+    question = page.get_by_role("textbox", name="質問を入力")
+    expect(question).to_have_attribute("placeholder", "児童手当の申請は？", timeout=4500)
     page.get_by_role("button", name="特大", exact=True).click()
     expect(page.get_by_role("button", name="特大", exact=True)).to_have_attribute("aria-pressed", "true")
     expect(page.locator("#abiko-chat")).to_have_attribute("data-text-size", "largest")
     page.locator("#chat-simple").check()
     page.locator("#chat-ruby").check()
-    before = page.locator("#chat-form").bounding_box()["y"]
     page.locator(".chat-suggestion").first.click()
     expect(page.locator(".chat-reply[aria-busy=true]")).to_be_visible()
-    pinned = page.locator("#chat-form").bounding_box()["y"]
-    assert pinned > before + 65
+    composer = page.locator("#chat-follow-up #chat-form")
+    box = composer.bounding_box()
+    pinned = box["y"]
+    assert 0 <= 844 - pinned - box["height"] <= 20, box
     assert page.locator(".chat-answer-text").inner_text() != "収集日は、お住まいの地区のクリーンカレンダーで確認できます。"
     expect(page.locator(".chat-source-label")).to_have_text("出典しゅってん")
     expect(page.locator(".chat-question-turn .chat-speaker")).to_have_text("あなた")
@@ -152,7 +171,6 @@ def check_api_view(browser, base, html, reports):
     expect(page.locator(".chat-answer-text")).to_contain_text("できるヌマ。")
     if reports:
         page.screenshot(path=reports / "abiko-chat-answer-example.png", animations="disabled", full_page=True)
-    question = page.get_by_role("textbox", name="質問を入力")
     for text in ["いつまで？", "ごみの分別は？"]:
         question.fill(text)
         page.get_by_role("button", name="送信").click()
@@ -168,38 +186,57 @@ def check_overlay(browser, base, reports):
     for width in (320, 390, 768, 1440):
         page = browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce", user_agent=user_agent)
         block_external(page, base)
-        url = base + PREFIX + "gikai.html"
+        url = base + PREFIX + "index.html"
         page.goto(url)
-        launcher = page.get_by_role("link", name="我孫子のことをAIに聞く", exact=True)
-        expect(launcher).to_be_visible()
-        full_width = launcher.bounding_box()["width"]
-        if width == 390:
-            pos = launcher.bounding_box()
-            assert abs(pos["x"] + pos["width"] / 2 - width / 2) < 2
+        bar = page.locator(".v39-fab-group.abiko-action-bar")
+        full_launcher = bar.get_by_role("link", name=CHAT_TITLE, exact=True)
+        expect(full_launcher).to_be_visible()
+        full_width = full_launcher.bounding_box()["width"]
+        back_to_top = bar.locator("#v39BackToTop")
+        menu = bar.locator("#menuToggle")
+        expect(back_to_top).not_to_be_visible()
+        assert full_launcher.bounding_box()["height"] == menu.bounding_box()["height"]
         page.evaluate("window.scrollTo({top: 500, behavior: 'instant'})")
-        expect(launcher).to_have_class(re.compile("is-compact"))
-        assert launcher.bounding_box()["width"] < full_width
-        back_to_top = page.locator("#v39BackToTop")
+        launcher = bar.get_by_role("link", name=SHORT_TITLE, exact=True)
+        expect(launcher).to_be_visible()
         expect(back_to_top).to_be_visible()
-        page.wait_for_function("""() => {
-            const chat = document.querySelector('.abiko-chat-float').getBoundingClientRect();
-            const top = document.querySelector('#v39BackToTop').getBoundingClientRect();
-            return chat.right <= top.left - 8;
-        }""", timeout=3000)
+        chat_box, top_box, menu_box = [control.bounding_box() for control in (launcher, back_to_top, menu)]
+        assert chat_box["width"] < full_width
+        assert chat_box["x"] >= 0 and menu_box["x"] + menu_box["width"] <= width
+        for first, second in [(chat_box, top_box), (top_box, menu_box)]:
+            assert abs(first["width"] - second["width"]) < 1, (first, second)
+            assert abs(first["height"] - second["height"]) < 1, (first, second)
+            assert abs(first["y"] - second["y"]) < 1, (first, second)
+            assert abs(first["x"] + first["width"] - second["x"]) < 1, (first, second)
+        if reports:
+            bar.screenshot(path=reports / f"abiko-action-bar-{width}.png", animations="disabled")
+        if width == 390:
+            menu.click()
+            expect(page.locator("#v79Overlay")).to_be_visible()
+            page.keyboard.press("Escape")
+            expect(page.locator("#v79Overlay")).not_to_be_visible()
+            back_to_top.click()
+            expect(full_launcher).to_be_visible()
+            page.evaluate("window.scrollTo({top: 500, behavior: 'instant'})")
         scroll = page.evaluate("window.scrollY")
         launcher.click()
         expect(page).to_have_url(url)
         frame = page.frame_locator(".abiko-chat-dialog iframe")
-        expect(frame.get_by_role("heading", name="我孫子のことをAIに聞く")).to_be_visible()
+        expect(frame.get_by_role("heading", name=CHAT_TITLE, exact=True)).to_be_visible()
         expect(frame.get_by_label("Language", exact=True)).to_be_visible()
         if width == 390:
             # Model the smaller visual viewport caused by a mobile keyboard.
+            question = frame.get_by_role("textbox", name="質問を入力")
+            question.focus()
             page.evaluate("""() => {
                 Object.defineProperty(visualViewport, 'height', { configurable: true, value: innerHeight - 320 });
                 visualViewport.dispatchEvent(new Event('resize'));
             }""")
-            input_box = frame.get_by_role("textbox", name="質問を入力").bounding_box()
+            expect(question).to_be_in_viewport(ratio=0.99)
+            input_box = question.bounding_box()
             assert input_box["y"] + input_box["height"] <= 524
+            expect(frame.locator("#chat-scroll #chat-notice")).to_have_count(1)
+            assert frame.locator("#chat-scroll").evaluate("(el) => el.scrollHeight > el.clientHeight")
             page.evaluate("""() => {
                 delete visualViewport.height;
                 visualViewport.dispatchEvent(new Event('resize'));
@@ -233,7 +270,7 @@ def main():
             check_api_view(browser, base, html, args.screenshots)
             check_overlay(browser, base, args.screenshots)
         browser.close()
-    print("PASS: Pages preview, 3 viewports, scroll-preserving overlay, 4 languages, text preferences, reveal animation and quota.")
+    print("PASS: Pages preview, 4 widths, rotating examples, grouped controls, keyboard viewport, 4 languages, text preferences and quota.")
 
 
 if __name__ == "__main__":

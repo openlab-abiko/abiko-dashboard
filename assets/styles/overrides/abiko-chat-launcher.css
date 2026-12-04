@@ -1,67 +1,112 @@
-.abiko-chat-float {
-  position: fixed;
-  z-index: 1180;
-  inset-inline-end: calc(var(--chat-controls-inset, 132px) + 14px);
-  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+.v39-fab-group.abiko-action-bar {
+  --abiko-action-width: 106px;
+  --abiko-action-height: 52px;
+  gap: 0 !important;
+  align-items: stretch !important;
+  border: 1px solid #135e47;
+  border-radius: 999px;
+  background: #166f51;
+  box-shadow: 0 6px 19px #102b2045;
+}
+
+body .v39-fab-group.abiko-action-bar > :is(.abiko-chat-float, #v39BackToTop, #menuToggle) {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 258px;
-  height: 54px;
-  padding: 5px 6px 5px 18px;
-  border: 1px solid #72aa97;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 4px 16px #102b2026;
-  color: #16553f;
+  justify-content: center;
+  gap: .28rem;
+  flex: 0 0 auto !important;
+  width: var(--abiko-action-item-width, var(--abiko-action-width)) !important;
+  min-width: 0 !important;
+  height: var(--abiko-action-height) !important;
+  margin: 0 !important;
+  padding: 0 var(--abiko-action-padding, .36rem) !important;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
   text-decoration: none;
   font-family: inherit;
-  line-height: 1.15;
-  font-size: .91rem;
+  line-height: 1.2;
+  font-size: .75rem;
   font-weight: 700;
-  overflow: hidden;
-  transition: width .23s ease, padding .23s ease, background .18s ease;
+  pointer-events: auto;
 }
 
-.abiko-chat-float:hover {
-  background: #f0f8f3;
+body .v39-fab-group.abiko-action-bar > .abiko-chat-float {
+  border-start-start-radius: 999px;
+  border-end-start-radius: 999px;
+  text-align: center;
+}
+
+body .v39-fab-group.abiko-action-bar:not(.is-compact) > .abiko-chat-float {
+  --abiko-action-item-width: min(276px, calc(100vw - var(--abiko-action-width) - 34px - env(safe-area-inset-right, 0px)));
+  --abiko-action-padding: .75rem;
+}
+
+body .v39-fab-group.abiko-action-bar > #menuToggle {
+  border-start-end-radius: 999px;
+  border-end-end-radius: 999px;
+}
+
+.abiko-action-bar > :is(#v39BackToTop, #menuToggle)::before {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 23%;
+  width: 1px;
+  background: #ffffff45;
+  content: '';
+}
+
+body .v39-fab-group.abiko-action-bar > :is(.abiko-chat-float, #v39BackToTop, #menuToggle):is(:hover, [aria-expanded="true"]) {
+  background: #ffffff1c !important;
   text-decoration: none;
 }
 
-.abiko-chat-float:focus-visible {
-  outline: 3px solid #237659;
-  outline-offset: 3px;
+.abiko-action-bar > :is(.abiko-chat-float, #v39BackToTop, #menuToggle):focus-visible {
+  outline: 2px solid #ddf8e7;
+  outline-offset: -3px;
 }
 
 .abiko-chat-float-label {
   min-width: 0;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-  transition: opacity .15s ease;
+  text-wrap: balance;
 }
 
 .abiko-chat-float-icon {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   flex: none;
-  display: grid;
-  place-items: center;
+  padding: 2px;
   border-radius: 50%;
-  background: #daf0e5;
+  background: #e8f3df;
+  object-fit: contain;
 }
 
-.abiko-chat-float.is-compact {
-  width: 50px;
-  height: 50px;
-  gap: 0;
-  padding-inline: 4px;
+.abiko-chat-float-short,
+.abiko-action-bar.is-compact .abiko-chat-float-label { display: none; }
+
+.abiko-action-bar.is-compact .abiko-chat-float-short {
+  display: block;
+  white-space: nowrap;
+  font-size: .69rem;
 }
 
-.abiko-chat-float.is-compact .abiko-chat-float-label {
-  width: 0;
-  opacity: 0;
+.abiko-action-bar.is-compact .abiko-chat-float-icon {
+  width: 23px;
+  height: 23px;
+  padding: 1px;
+}
+
+body .v39-fab-group.abiko-action-bar.is-compact > :is(.abiko-chat-float, #v39BackToTop, #menuToggle) {
+  flex-direction: column;
+  gap: .11rem;
+}
+
+@media (max-width: 570px) {
+  .v39-fab-group.abiko-action-bar { --abiko-action-width: 84px; --abiko-action-height: 55px; }
+  .abiko-action-bar.is-compact .abiko-chat-float-short { font-size: .64rem; }
 }
 
 .abiko-chat-dialog-open {
@@ -98,39 +143,11 @@
 }
 
 @media (max-width: 740px) {
-  .abiko-chat-float {
-    inset-inline: 50% auto;
-    translate: -50% 0;
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    width: min(290px, max(46px, calc(100% - 2 * (var(--chat-controls-inset, 78px) + 12px))));
-    height: 52px;
-    padding-inline-start: 12px;
-    font-size: clamp(.75rem, 3.55vw, .91rem);
-  }
-
-  .abiko-chat-float-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .abiko-chat-float.is-compact {
-    inset-inline-start: min(50%, calc(100% - var(--chat-controls-inset, 140px) - 35px));
-    width: 46px;
-    height: 46px;
-  }
-
   .abiko-chat-dialog {
     width: 100%;
     inset: auto 0 var(--chat-viewport-bottom, 0px);
     height: calc(var(--chat-visible-height, 100dvh) - max(8px, env(safe-area-inset-top, 0px)));
     border: 0;
     border-radius: 18px 18px 0 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .abiko-chat-float,
-  .abiko-chat-float-label {
-    transition: none;
   }
 }

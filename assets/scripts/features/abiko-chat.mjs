@@ -2,12 +2,14 @@ import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261204
 import { detectQuestionLanguage, withNumaEnding } from './abiko-chat-language.mjs?v=20261204-3';
 import { writeWithRuby } from './abiko-chat-ruby.mjs';
 
+const japaneseTitle = ['我孫子のことを', 'ぬまぴょんAIに聞く'];
 const copy = {
   ja: {
-    title: '我孫子のことをAIに聞く',
+    title: japaneseTitle.join(''),
     intro: '暮らしの手続きや市政について、政府と自治体の公開資料からご案内します。',
     close: 'チャットを閉じる', size: '文字サイズ', normal: '標準', large: '大', largest: '特大', conversation: 'チャットの内容', question: '質問を入力',
     placeholder: '我孫子について知りたいことは？',
+    promptExamples: ['住民票はどこで取る？', '児童手当の申請は？', '市役所は何時まで？', 'あびバスの時刻表は？', '手賀沼の水質は？'],
     ask: '聞いてみる', send: '送信', examples: '質問の例', reset: '新しい相談',
     suggestions: ['ごみの収集日はどこで確認できますか？', '我孫子市に引っ越すときの手続きは？', '確定申告が必要なのはどんな人ですか？', 'ネパール語で生活の相談ができる場所は？'],
     notice: '24 時間いつでも、日本語以外の言語でもご相談いただけます。AI の回答には誤りが含まれる場合があります。個人情報は入力しないでください。',
@@ -29,6 +31,7 @@ const copy = {
     intro: 'Ask about life and local services in Abiko using official government information.',
     close: 'Close chat', size: 'Text size', normal: 'Standard', large: 'Large', largest: 'Extra large', conversation: 'Conversation', question: 'Enter your question',
     placeholder: 'What would you like to know about Abiko?',
+    promptExamples: ['Proof of residence?', 'Child allowance forms?', 'When is city hall open?', 'Bus timetable?'],
     ask: 'Ask', send: 'Send', examples: 'Example questions', reset: 'New chat',
     suggestions: ['Where can I check the garbage collection schedule?', 'What do I need to do when moving to Abiko?', 'How can I attend a city council meeting?', 'Where can I get advice in Nepali?'],
     notice: 'Ask at any time, in Japanese or another supported language. AI answers can contain errors. Please do not enter personal information.',
@@ -50,6 +53,7 @@ const copy = {
     intro: '根据政府和地方政府的公开资料，为您介绍我孙子市的生活手续和市政信息。',
     close: '关闭聊天', size: '字号', normal: '标准', large: '大', largest: '特大', conversation: '聊天内容', question: '输入您的问题',
     placeholder: '您想了解我孙子市的什么？',
+    promptExamples: ['在哪里开居民票？', '怎样申请儿童津贴？', '市政府窗口几点关闭？', '在哪里查看公交时刻表？'],
     ask: '提问', send: '发送', examples: '问题示例', reset: '新对话',
     suggestions: ['在哪里可以查询垃圾收集日？', '搬到我孙子市需要办理什么手续？', '怎样旁听市议会会议？', '哪里可以用尼泊尔语咨询生活问题？'],
     notice: '全天 24 小时可以使用日语或其他支持的语言咨询。AI 的回答可能有误，请勿输入个人信息。',
@@ -71,6 +75,7 @@ const copy = {
     intro: 'सरकार र स्थानीय निकायका सार्वजनिक स्रोतबाट अबिको नगरका सेवा र प्रशासनबारे जानकारी पाउनुहोस्।',
     close: 'च्याट बन्द गर्नुहोस्', size: 'अक्षरको आकार', normal: 'सामान्य', large: 'ठूलो', largest: 'अति ठूलो', conversation: 'कुराकानी', question: 'प्रश्न लेख्नुहोस्',
     placeholder: 'अबिकोबारे के जान्न चाहनुहुन्छ?',
+    promptExamples: ['निवासी प्रमाणपत्र कहाँ?', 'बाल भत्ता कसरी माग्ने?', 'नगर कार्यालयको समय?', 'बसको समयतालिका कहाँ?'],
     ask: 'सोध्नुहोस्', send: 'पठाउनुहोस्', examples: 'उदाहरण प्रश्नहरू', reset: 'नयाँ कुराकानी',
     suggestions: ['फोहोर सङ्कलनको तालिका कहाँ हेर्न सकिन्छ?', 'अबिकोमा बसाइँ सर्दा के गर्नुपर्छ?', 'नगर सभाको बैठक कसरी हेर्न सकिन्छ?', 'नेपाली भाषामा परामर्श कहाँ पाइन्छ?'],
     notice: 'जापानी वा अन्य उपलब्ध भाषामा २४ सै घण्टा सोध्न सक्नुहुन्छ। AI का उत्तरमा गल्ती हुन सक्छ। कृपया व्यक्तिगत जानकारी नलेख्नुहोस्।',
@@ -104,7 +109,6 @@ const welcome = document.getElementById('chat-welcome');
 const welcomeForm = document.getElementById('chat-welcome-form');
 const thread = document.getElementById('chat-thread');
 const followUp = document.getElementById('chat-follow-up');
-const noticeBar = document.getElementById('chat-notice-bar');
 const titleRotation = document.getElementById('chat-title-rotation');
 const suggestions = document.getElementById('chat-suggestions');
 const reset = document.getElementById('chat-reset');
@@ -127,9 +131,11 @@ let previousLanguage;
 let quotaUntil = 0;
 let pending;
 let titleTimer;
+let exampleTimer;
+let exampleIndex = 0;
 const registeredText = new WeakMap();
 const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
-const avatar = new URL('../../images/chat/numapyon.webp', import.meta.url).href;
+const avatar = new URL('../../images/chat/numapyon.webp?v=20261204-4', import.meta.url).href;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -159,7 +165,12 @@ function refreshTitle() {
   const show = () => {
     const lang = langs[index];
     titleRotation.lang = lang;
-    writeWithRuby(titleRotation, copy[lang].title, ruby.checked && lang === 'ja');
+    const lines = lang === 'ja' ? japaneseTitle : [copy[lang].title];
+    titleRotation.replaceChildren(...lines.map(text => {
+      const line = element('span');
+      writeWithRuby(line, text, ruby.checked && lang === 'ja');
+      return line;
+    }));
   };
   show();
   if (reduceMotion.matches || welcome.hidden || document.hidden) return;
@@ -172,6 +183,28 @@ function refreshTitle() {
   }, 3200);
 }
 
+function refreshQuestionExample() {
+  clearInterval(exampleTimer);
+  const messages = copy[language];
+  if (welcome.hidden) {
+    question.placeholder = messages.placeholder;
+    return;
+  }
+
+  const examples = messages.promptExamples;
+  question.placeholder = examples[exampleIndex];
+  if (reduceMotion.matches || document.hidden || question.value || document.activeElement === question) return;
+  exampleTimer = setInterval(() => {
+    exampleIndex = (exampleIndex + 1) % examples.length;
+    question.placeholder = examples[exampleIndex];
+  }, 4200);
+}
+
+function refreshWelcomeMotion() {
+  refreshTitle();
+  refreshQuestionExample();
+}
+
 function translate() {
   const messages = copy[language];
   root.lang = language;
@@ -182,7 +215,7 @@ function translate() {
   });
   closer.setAttribute('aria-label', messages.close);
   scroller.setAttribute('aria-label', messages.conversation);
-  question.placeholder = messages.placeholder;
+  exampleIndex = 0;
   updateSendLabel();
   suggestions.replaceChildren(...messages.suggestions.map(text => {
     const button = element('button', 'chat-suggestion');
@@ -194,7 +227,7 @@ function translate() {
     });
     return button;
   }));
-  refreshTitle();
+  refreshWelcomeMotion();
 }
 
 function updateSendLabel() {
@@ -210,11 +243,13 @@ function setStage(stage) {
   const isWelcome = stage === 'welcome';
   root.dataset.stage = stage;
   (isWelcome ? welcomeForm : followUp).append(form);
-  welcome.hidden = noticeBar.hidden = !isWelcome;
+  welcome.hidden = !isWelcome;
   thread.hidden = followUp.hidden = reset.hidden = isWelcome;
+  question.rows = isWelcome ? 1 : 2;
   if (isWelcome) form.setAttribute('aria-describedby', 'chat-notice');
   else form.removeAttribute('aria-describedby');
   updateSendLabel();
+  refreshQuestionExample();
 }
 
 function showPending(value, lang = language) {
@@ -406,9 +441,16 @@ sizeButtons.forEach(button => {
   });
 });
 ruby.addEventListener('change', updatePreferences);
-reduceMotion.addEventListener('change', refreshTitle);
-document.addEventListener('visibilitychange', refreshTitle);
+reduceMotion.addEventListener('change', refreshWelcomeMotion);
+document.addEventListener('visibilitychange', refreshWelcomeMotion);
 question.addEventListener('input', updateSend);
+question.addEventListener('focus', refreshQuestionExample);
+question.addEventListener('blur', refreshQuestionExample);
+addEventListener('resize', () => {
+  if (!welcome.hidden && document.activeElement === question) {
+    question.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+});
 
 question.addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
@@ -458,6 +500,7 @@ reset.addEventListener('click', () => {
   history.replaceChildren();
   previousTopic = previousQuestion = previousLanguage = undefined;
   question.value = '';
+  exampleIndex = 0;
   setStage('welcome');
   showPending(false);
   refreshTitle();

@@ -206,11 +206,27 @@ html.chat-embedded #globalHeader {
 }
 
 .chat-welcome {
-  margin-block: auto;
-  padding-block: clamp(1.15rem, 5vh, 3.5rem);
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding-block: clamp(1.1rem, 3.8vh, 3rem) max(1.05rem, env(safe-area-inset-bottom, 0px));
 }
 
+.chat-welcome-content { margin-block: auto; }
+
 .chat-intro { text-align: center; }
+
+.chat-welcome-avatar {
+  display: block;
+  width: clamp(88px, 17vw, 116px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 auto .66rem;
+  padding: .22rem;
+  border-radius: 50%;
+  background: #e6f2de;
+  object-fit: contain;
+}
 
 .chat-welcome a { color: #fff; }
 
@@ -222,7 +238,7 @@ html.chat-embedded #globalHeader {
 .chat-intro h1 {
   font: inherit;
   color: #fff;
-  font-size: clamp(1.66rem, 5.1vw, 2.75rem);
+  font-size: clamp(1.85rem, 8.1vw, 3.55rem);
   font-weight: 800;
   line-height: 1.25;
   margin: 0 0 .78rem;
@@ -230,9 +246,11 @@ html.chat-embedded #globalHeader {
 }
 
 .chat-title-rotation {
-  display: grid;
-  min-block-size: 1.38em;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 2.5em;
   align-items: center;
+  justify-content: center;
 }
 
 .chat-intro p {
@@ -482,7 +500,13 @@ html.chat-embedded #globalHeader {
 
 .chat-composer textarea::placeholder { color: var(--chat-muted); }
 
-.chat-welcome .chat-composer textarea { border: 1px solid #a8beb0; }
+.chat-welcome .chat-composer textarea {
+  box-sizing: border-box;
+  height: 52px;
+  min-height: 52px;
+  padding-block: calc((50px - var(--chat-text) * 1.36) / 2);
+  border: 1px solid #a8beb0;
+}
 
 .chat-send {
   display: inline-flex;
@@ -513,18 +537,12 @@ html.chat-embedded #globalHeader {
   cursor: default;
 }
 
-.chat-notice-bar {
-  flex: none;
-  padding-block: .78rem max(.78rem, env(safe-area-inset-bottom, 0px));
-  border-top: 3px solid #75a791;
-  background: #20392f;
-  color: #fff;
-}
-
 .chat-notice {
-  margin-block: 0;
+  margin: clamp(1.25rem, 4vh, 2.5rem) 0 0;
+  color: #dceee5;
   font-size: .76rem;
   line-height: 1.6;
+  text-align: center;
 }
 
 .chat-sr-only {
@@ -547,4 +565,13 @@ html.chat-embedded #globalHeader {
   .chat-preferences { column-gap: .48rem; }
   .chat-size { gap: .25rem; }
   .chat-size button { min-width: 32px; padding-inline: .37rem; }
+}
+
+@media (max-width: 350px) {
+  .abiko-chat:is([data-text-size="large"], [data-text-size="largest"]) .chat-welcome .chat-composer {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .abiko-chat:is([data-text-size="large"], [data-text-size="largest"]) .chat-welcome textarea { flex-basis: 100%; }
 }
