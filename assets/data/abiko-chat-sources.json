@@ -50,6 +50,57 @@
       ]
     },
     {
+      "id": "recycling-center",
+      "label": "リサイクルセンターの整備・事業費",
+      "keywords": [
+        "リサイクルセンター",
+        "新リサイクル施設",
+        "再資源化施設",
+        "recycling center",
+        "recycling centre",
+        "recycling facility",
+        "回收中心",
+        "资源回收设施",
+        "पुनर्चक्रण केन्द्र",
+        "रिसाइकल केन्द्र",
+        "रिसाइकल सेन्टर"
+      ],
+      "sources": [
+        {
+          "id": "recycling-cost-history",
+          "publisher": "city",
+          "title": "リサイクルセンター整備運営事業費（2026年5月25日、PDF）",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/gomi_shigen/shinshisetsu_seibi/recyclingcenter/AbikoRecycleCenter_P.files/AbikoRecycleCenterBudget_R8May.pdf#page=1",
+          "note": "市の比較表の整備費（税込）は2022年度約47.2億円、2025年4月の計画改訂時約97.1億円、2025年12月の平均見積額約133.1億円。市は土木建築費や要求水準を精査し、2026年4月に約117.5億円に再設定した。2025年12月と2026年4月の差は約15.5億円の減。2026年4月時点の20年間の運営費の見込みは91.08億円（税込）で、整備費と別。施設規模も2022年度と見直し後で異なる。いずれも当時の見込み額で契約額ではない。",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "id": "recycling-bid-price",
+          "publisher": "city",
+          "title": "リサイクルセンター整備運営事業の入札公告（予定価格、PDF）",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/gomi_shigen/shinshisetsu_seibi/recyclingcenter/nyuusatsukoukoku.files/Bid_Announcement.pdf#page=3",
+          "note": "公告の予定価格は施設整備費106.851億円、運営費82.8億円、合計189.651億円（いずれも税抜）。落札額・契約額ではない。税抜の予定価格を過去の税込見込みとそのまま比べない。公告時点の入札結果の公表予定は2027年3月下旬。",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "id": "recycling-project",
+          "publisher": "city",
+          "title": "我孫子市リサイクルセンター整備事業に至るまでの経緯",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/gomi_shigen/shinshisetsu_seibi/recyclingcenter/AbikoRecycleCenter_P.html",
+          "note": "粗大ごみ・プラスチックなどの処理施設が老朽化し、故障や維持費の課題がある。市は安定したごみ処理を続けるため、不燃ごみ・粗大ごみ・資源ごみを処理する新施設を整備する方針で、2025年3月に詳細計画を見直した。市は事業の経緯と費用に関する公表資料をまとめている。",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "id": "recycling-tender",
+          "publisher": "city",
+          "title": "我孫子市リサイクルセンター整備運営事業の入札公告・関連資料",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/gomi_shigen/shinshisetsu_seibi/recyclingcenter/nyuusatsukoukoku.html",
+          "note": "我孫子市の公式な入札・質疑回答の掲載ページ。市は設計・建設と運営を合わせて発注し、公告では契約締結を2027年6月、建設完了を2031年2月末と予定している。日程は予定。",
+          "checkedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "bulky-waste",
       "label": "粗大ごみ",
       "keywords": [
@@ -221,29 +272,120 @@
       ]
     },
     {
+      "id": "income-tax",
+      "label": "確定申告・市民税と県民税の申告",
+      "keywords": [
+        "確定申告",
+        "所得税",
+        "所得の申告",
+        "住民税",
+        "市民税",
+        "県民税",
+        "年末調整",
+        "税務署",
+        "kashiwa tax office",
+        "医療費控除",
+        "還付申告",
+        "tax return",
+        "income tax",
+        "resident tax",
+        "tax filing",
+        "e-tax",
+        "所得税申报",
+        "报税",
+        "年末调整",
+        "居民税",
+        "आयकर",
+        "कर विवरण",
+        "कर घोषणा",
+        "निवासी कर"
+      ],
+      "sources": [
+        {
+          "id": "income-tax-city",
+          "publisher": "city",
+          "title": "所得の申告について（我孫子市）",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/zeikin/shikenminzei/shotoku_shinkoku.html",
+          "note": "所得税の確定申告は国の制度で、我孫子市の管轄は柏税務署。市民税・県民税の申告は我孫子市課税課が扱う。所得税の確定申告が不要でも市・県民税の申告が必要な場合があり、市は給与・年金等の状況別に案内している。",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "id": "income-tax-national",
+          "publisher": "national",
+          "title": "給与所得者で確定申告が必要な人（国税庁）",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm",
+          "note": "多くの給与所得者は年末調整で精算される。給与収入が2,000万円を超える、給与を1か所から受け給与・退職所得以外の所得が20万円を超える、給与を複数から受けて一定の条件に該当する場合などは、所得税の確定申告が必要。条件や例外は国税庁の本文で確認する。",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "id": "income-tax-check",
+          "publisher": "national",
+          "title": "確定申告が必要かなどを調べる（国税庁）",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/shinkoku-nagare/shinkoku-nagare.htm",
+          "note": "国税庁が、給与・年金・事業など所得の種類別に所得税の確定申告が必要になる場合を案内している。必要かどうかは所得の種類、年末調整の有無、複数収入、申告の対象年などで異なる。",
+          "checkedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "child-allowance",
       "label": "児童手当・子育て給付",
       "keywords": [
         "児童手当",
         "子育て給付",
         "子どもの手当",
+        "子育て支援",
+        "子育ての助成",
+        "子ども医療費",
+        "児童扶養手当",
+        "妊婦のための支援給付金",
+        "就学援助",
         "child allowance",
         "child benefit",
         "child support payment",
+        "family benefits",
+        "child medical subsidy",
         "儿童津贴",
         "儿童补贴",
         "育儿补贴",
+        "儿童医疗费",
         "बाल भत्ता",
         "बालबालिकाको भत्ता",
         "बाल सहायता"
       ],
+      "hints": ["子ども", "子育て", "児童", "kids", "children", "孩子", "儿童", "बालबालिका", "बच्चा"],
       "sources": [
         {
           "id": "allowance-city",
           "publisher": "city",
           "title": "児童手当",
           "url": "https://www.city.abiko.chiba.jp/kosodate/children/josei_kyufu/specialbenefits/h26jidou.html",
-          "note": "我孫子市の児童手当について、支給対象、月額、申請書類、請求窓口を市が案内。出生や転入をした際は申請の要否と期限を確認する。"
+          "note": "我孫子市の児童手当は高校生年代（18歳到達後の最初の3月31日）までの児童を養育する人が対象。出生や転入時などに申請が必要で、支給額は年齢や第何子かによって異なる。市の案内で支給条件、月額、申請期限を確認できる。",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "id": "child-medical-aid",
+          "publisher": "city",
+          "title": "子ども医療費の助成",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/children/syussanshitara/support_subsidies/kodomoiryohi.html",
+          "note": "我孫子市の住民登録があり健康保険に加入している0歳から18歳到達後の最初の3月31日までの子どもについて、保険診療の医療費の自己負担を助成する。自己負担額、対象外の費用、受給券の手続きは市が案内している。全ての医療費が一律無料になる制度ではない。",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "id": "child-family-aid",
+          "publisher": "city",
+          "title": "家庭への助成・給付（我孫子市）",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/children/josei_kyufu/index.html",
+          "note": "市が、児童手当、妊婦のための支援給付金、児童扶養手当などのひとり親家庭への助成を案内する。制度により子どもの年齢、家庭の状況、申請期限などの条件が異なる。",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "id": "school-expense-aid",
+          "publisher": "city",
+          "title": "就学援助制度（我孫子市）",
+          "url": "https://www.city.abiko.chiba.jp/kosodate/gakko_houkago/shogaku_chugaku/soudan_enjo/shuugakuenjyo.html",
+          "note": "経済的な理由で費用の負担が難しい小中学生の保護者を対象に、市が就学費用の一部を援助する。学用品費などの援助項目と認定条件、申請時期を市のページで確認できる。",
+          "checkedOn": "2026-12-04"
         },
         {
           "id": "allowance-portal",
@@ -259,7 +401,8 @@
       "label": "保育・子育て",
       "keywords": [
         "保育",
-        "子育て",
+        "子育て相談",
+        "子育ての相談",
         "こども園",
         "入園",
         "nursery",
@@ -740,15 +883,78 @@
       ]
     },
     {
+      "id": "teganuma-water-quality",
+      "label": "手賀沼の水質・環境基準",
+      "keywords": [
+        "手賀沼の水質",
+        "手賀沼水質",
+        "水質",
+        "水の汚れ",
+        "水はきれい",
+        "水は汚",
+        "手賀沼で泳",
+        "アオコ",
+        "cod",
+        "water quality",
+        "swim in teganuma",
+        "water pollution",
+        "手贺沼水质",
+        "水质",
+        "湖水污染",
+        "पानीको गुणस्तर",
+        "पानी प्रदूषण"
+      ],
+      "sources": [
+        {
+          "id": "teganuma-cod-results",
+          "publisher": "prefecture",
+          "title": "千葉県・令和7年度の水質測定結果（手賀沼のCOD、PDF）",
+          "url": "https://www.pref.chiba.lg.jp/suiho/press/2026/documents/r7kekka.pdf#page=6",
+          "note": "千葉県の2025年度（令和7年度）確報で、手賀沼のCOD年平均値は10 mg/L。近年の推移は県の資料では上昇傾向。CODは水の有機物による汚れの目安で、飲用・遊泳の安全性をこの数字だけで判断できない。年度を通じた結果であり、今日の水質を示すものではない。",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "id": "teganuma-cod-standard",
+          "publisher": "prefecture",
+          "title": "手賀沼に係る第9期湖沼水質保全計画案（現況値と環境基準、PDF）",
+          "url": "https://www.pref.chiba.lg.jp/suiho/iken/r8/documents/02dai9tega.pdf#page=9",
+          "note": "千葉県の第9期計画案の表2-1によると、2025年度の手賀沼のCODの75％値は10 mg/Lで、環境基準5 mg/L以下を達成していない。基準判定の75％値と参考の年平均値は別の指標。計画案の将来目標を現在の水質と取り違えない。",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "id": "teganuma-monitoring",
+          "publisher": "city",
+          "title": "手賀沼水質情報 よみがえれ手賀沼（我孫子市）",
+          "url": "https://www.city.abiko.chiba.jp/shisei/gaiyou/tega_enkaku/yomigaere.html",
+          "note": "千葉県が手賀沼中央（手賀沼フィッシングセンター沖）で月2回測定するCODについて、我孫子市が測定日ごとの速報値や年平均値の推移を掲載している。最新掲載の測定日と場所は市のページを確認する。",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "id": "teganuma-pref-results",
+          "publisher": "prefecture",
+          "title": "千葉県・公共用水域水質測定結果の速報値",
+          "url": "https://www.pref.chiba.lg.jp/suiho/kasentou/koukyouyousui/sokuhou/index.html",
+          "note": "千葉県が手賀沼中央など地点別の直近の測定結果の速報値を掲載している。速報は測定日と測定項目を確認し、年度の確報やリアルタイム情報と区別する。",
+          "checkedOn": "2026-12-04"
+        }
+      ]
+    },
+    {
       "id": "water",
       "label": "水道",
       "keywords": [
         "水道",
         "断水",
         "水道料金",
+        "水道水の水質",
+        "水道の水質",
         "water supply",
         "water bill",
         "water outage",
+        "tap water quality",
+        "tap water",
+        "drinking water quality",
+        "自来水水质",
         "自来水",
         "水费",
         "停水",
@@ -763,6 +969,14 @@
           "title": "お客様センターの取扱業務について",
           "url": "https://www.city.abiko.chiba.jp/kurashi/suidou/josuidou/tetsuduki_ryokin/okyakusamacenter.html",
           "note": "我孫子市の水道のお客様センターが、水道使用の開始・中止や料金に関する窓口と手続きを案内。"
+        },
+        {
+          "id": "tap-water-tests",
+          "publisher": "city",
+          "title": "水道水の水質検査（我孫子市）",
+          "url": "https://www.city.abiko.chiba.jp/kurashi/suidou/josuidou/shikumi/suishitsu/suishitsukensa.html",
+          "note": "我孫子市水道局が、水道水について年度別の検査結果と検査計画を公表している。PFOS・PFOAの結果は水質検査結果の最終ページに記載。手賀沼の湖水の水質とは異なる検査。",
+          "checkedOn": "2026-12-04"
         }
       ]
     },

@@ -10,18 +10,19 @@ export const maxQuestionLength = 500;
 export const publishers = {
   city: { hosts: ['www.city.abiko.chiba.jp', 'www.library.city.abiko.chiba.jp', 'ssp.kaigiroku.net'] },
   prefecture: { hosts: ['www.pref.chiba.lg.jp'] },
-  national: { hosts: ['www.digital.go.jp', 'myna.go.jp', 'www.moj.go.jp', 'disaportal.gsi.go.jp'] },
+  national: { hosts: ['www.digital.go.jp', 'myna.go.jp', 'www.moj.go.jp', 'disaportal.gsi.go.jp', 'www.nta.go.jp'] },
   partner: { hosts: ['www.mcic.or.jp', 'www.jreast.co.jp'] },
 };
 
-const abiko = /我孫子|我孙子|\babiko\b|अबिको|आबिको|अबीको|湖北台|天王台|東我孫子|新木駅|布佐駅/iu;
+const abiko = /我孫子|我孙子|\babiko\b|अबिको|आबिको|अबीको|湖北台|天王台|東我孫子|新木駅|布佐駅|手[賀贺]沼|\bteganuma\b|柏税務署|\bkashiwa tax office\b/iu;
 const elsewhere = /(?:柏|松戸|流山|取手|印西|船橋|千葉|成田|横浜|大阪|京都|海津|名古屋|福岡|札幌|仙台|川崎|神戸)市|東京都|東京(?:の|で)|大阪(?:の|で)|(?:北京|上海|纽约|大阪|横滨|柏市|大阪市|加德满都)|\b(?:tokyo|osaka|kyoto|kashiwa|matsudo|toride|nagareyama|yokohama|kathmandu|beijing|shanghai|new york)\b|टोकियो|टोक्यो|ओसाका|काठमाडौँ|काठमाडौं|काशिवा/u;
-const followUp = /^(?:それ|その|では|じゃあ|いつ|どこ|いくら|必要な書類|持ち物|期限|料金|市は|答弁|具体的|何と|what (?:about|else|did)|when|where|how (?:much|long)|and|then|哪些材料|需要什么|那|那么|什么时候|在哪里|多少钱|त्यस|त्यो|त्यही|कहिले|कहाँ|कति|के कागजात)/iu;
+const followUp = /^(?:それ|その|これって|では|じゃあ|いつ|どこ|いくら|必要な書類|持ち物|期限|料金|費用|工事費|建設費|内訳|値上がり|増額|進捗|市は|答弁|具体的|何と|what (?:about|else|did)|when|where|how (?:much|long)|and|then|哪些材料|需要什么|那|那么|什么时候|在哪里|多少钱|त्यस|त्यो|त्यही|कहिले|कहाँ|कति|के कागजात)/iu;
 const councilFollowUp = /答弁|どう答え|何と答え|(?:市|市長|教育長|部長)は.{0,24}(?:答え|説明|対応)/u;
-const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+const normalize = value => value.normalize('NFKC').toLowerCase()
+  .replace(/子供|こども/gu, '子ども').replace(/ゴミ/gu, 'ごみ').replace(/\s+/g, ' ').trim();
 const latin = /^[a-z0-9 ]+$/;
 const compact = value => normalize(value).replace(/[\s\p{P}]/gu, '');
-const councilTerms = /市議会|議会|議案|発言|採決|一般質問|定例会|請願|陳情|審議|council|assembly|councilor|议会|议案|नगर\s*सभा/iu;
+const councilTerms = /市議|議会|議員|議案|発言|採決|一般質問|定例会|請願|陳情|審議|council|assembly|议会|议员|议案|नगर\s*सभा/iu;
 const words = value => ' ' + value.replace(/[^a-z\d]+/g, ' ').trim() + ' ';
 const includes = (text, textWords, term) => latin.test(term)
   ? textWords.includes(' ' + term + ' ')
@@ -41,10 +42,12 @@ export function isTrustedSource(source) {
 function councilMatches(council, query, queryWords, previousTopic) {
   if (!council) return {};
   const queryCompact = compact(query);
-  const member = council.members.find(item => item.aliases.some(alias => {
-    const term = compact(alias);
-    return latin.test(term) ? includes(query, queryWords, term) : queryCompact.includes(term);
-  }));
+  const aboutCouncil = councilTerms.test(query);
+  const member = council.members.find(item => queryCompact.includes(compact(item.name))
+    || (aboutCouncil && item.aliases.some(alias => {
+      const term = compact(alias);
+      return latin.test(term) ? includes(query, queryWords, term) : queryCompact.includes(term);
+    })));
   const continued = query.length <= 90 && (followUp.test(query) || councilFollowUp.test(query))
     ? council.members.find(item => item.id === previousTopic)
     : null;
@@ -61,7 +64,7 @@ function councilMatches(council, query, queryWords, previousTopic) {
     };
   }
 
-  if (!councilTerms.test(query)) return {};
+  if (!aboutCouncil) return {};
   const number = queryCompact.match(/(?:議案|請願|陳情|意見書)第?\d+号/u)?.[0];
   const keywords = query.replace(/(?:我孫子市?|市議会|議会|議員|何について|について|一般質問|議案|資料|結果|本会議|採決|定例会)/gu, ' ')
     .match(/[\p{Script=Han}\p{Script=Katakana}]{2,}|\b[a-z]{4,}\b/gu) || [];
@@ -91,8 +94,11 @@ export function findSources(catalog, question, previousTopic, council) {
   }
 
   const matches = catalog.topics.map(topic => {
-    const terms = topic.keywords.map(normalize).filter(term => includes(query, queryWords, term));
-    const score = Math.max(0, ...terms.map(term => Math.min(term.length, 16))) + Math.min(terms.length, 3);
+    const terms = [...new Set(topic.keywords.map(normalize))].filter(term => includes(query, queryWords, term));
+    const hints = topic.hints?.some(word => includes(query, queryWords, normalize(word)));
+    const score = terms.length
+      ? Math.max(...terms.map(term => Math.min(term.length, 16))) + Math.min(terms.length, 3)
+      : Number(Boolean(hints));
     return { topic, terms, score };
   }).filter(match => match.score > 0).sort((a, b) => b.score - a.score);
   const primary = matches[0];
@@ -103,12 +109,12 @@ export function findSources(catalog, question, previousTopic, council) {
     if (relevantCouncil.sources) {
       return { status: 'sources', topic: 'council', sources: relevantCouncil.sources.filter(isTrustedSource) };
     }
-    return { status: abiko.test(query) ? 'insufficient' : 'out_of_scope', sources: [] };
+    return { status: 'clarify', sources: [] };
   }
 
-  const selected = primary?.topic ?? continued;
-  const secondary = matches.find(match => match !== primary && match.score >= Math.max(5, primary.score * 0.7));
-  const terms = primary?.terms ?? [];
+  const selected = continued && primary?.score === 1 ? continued : (primary?.topic ?? continued);
+  const secondary = primary && matches.find(match => match !== primary && match.score >= Math.max(5, primary.score * 0.7));
+  const terms = primary?.topic === selected ? primary.terms : [];
   const rank = source => {
     const title = normalize(source.title);
     const titleWords = words(title);

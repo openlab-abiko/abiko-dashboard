@@ -67,6 +67,15 @@ def check_pages(browser, base, reports):
         page.get_by_role("button", name="送信").click()
         expect(page.get_by_text(re.compile("我孫子市に関することをご案内します"))).to_be_visible()
         assert not page.locator(".chat-source-title").count()
+        if width == 390:
+            page.locator("#chat-reset").click()
+            page.get_by_role("textbox", name="質問を入力").fill("確定申告必要かなあ")
+            page.get_by_role("button", name="送信").click()
+            expect(page.get_by_role("link", name="所得の申告について（我孫子市）")).to_be_visible()
+            page.locator("#chat-reset").click()
+            page.get_by_role("textbox", name="質問を入力").fill("どうしたらいいかな")
+            page.get_by_role("button", name="送信").click()
+            expect(page.get_by_text(re.compile("もう少し具体的に教えてください"))).to_be_visible()
         assert not errors, errors
         page.close()
 

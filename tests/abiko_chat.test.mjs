@@ -15,6 +15,9 @@ const questions = [
   ['en', 'Where can I get advice in Nepali?', 'foreign-residents'],
   ['zh-CN', '哪里可以用尼泊尔语咨询生活问题？', 'foreign-residents'],
   ['ja', '学校給食費はいくら？', 'school-meals'],
+  ['en', 'Do I need to file a tax return?', 'income-tax'],
+  ['zh-CN', '回收中心的建设费是多少？', 'recycling-center'],
+  ['ne', 'आयकर विवरण बुझाउनुपर्छ?', 'income-tax'],
 ];
 
 function post(question, language = 'ja', extra = {}) {
@@ -40,7 +43,7 @@ test('catalog entries are unique, trusted, and cover all four languages', () => 
   }
   assert.equal(findSources(catalog, 'いつまで？', 'moving').topic, 'moving');
   assert.equal(findSources(catalog, '京都市の粗大ごみ', 'moving').status, 'out_of_scope');
-  assert.equal(findSources(catalog, '我孫子市の未登録の施設について').status, 'insufficient');
+  assert.equal(findSources(catalog, '我孫子市の未登録の施設について').status, 'clarify');
 });
 
 test('API permits configured origins and skips inference for outside scope and invalid requests', async () => {
@@ -50,10 +53,35 @@ test('API permits configured origins and skips inference for outside scope and i
   assert.equal((await worker.fetch(post('我孫子のごみ'), { ALLOWED_ORIGINS: 'https://example.com' })).status, 403);
   const env = { ALLOWED_ORIGINS: origin, AI: { run: () => assert.fail('Inference should not run') } };
   assert.equal((await worker.fetch(post('What is the trash schedule in Tokyo?', 'en'), env).then(r => r.json())).status, 'out_of_scope');
+  const unclear = await worker.fetch(post('どうしたらいいかな'), env).then(r => r.json());
+  assert.deepEqual(unclear, { status: 'insufficient', needsDetail: true });
   assert.equal((await worker.fetch(post('市議会について', 'fr'), env)).status, 400);
   assert.equal((await worker.fetch(post('x'.repeat(501)), env)).status, 400);
   assert.equal((await worker.fetch(post('我孫子のごみ', 'ja', { padding: 'x'.repeat(4096) }), env)).status, 400);
   assert.equal((await worker.fetch(post('我孫子のごみ'), { ...env, CHAT_RATE_LIMIT: { limit: () => ({ success: false }) } })).status, 429);
+});
+
+test('everyday questions retrieve the right local and national evidence', () => {
+  const examples = [
+    ['確定申告必要かなあ', 'income-tax', 'income-tax-city', 'income-tax-national'],
+    ['手賀沼の水質大丈夫？', 'teganuma-water-quality', 'teganuma-cod-results', 'teganuma-cod-standard'],
+    ['我孫子市のリサイクルセンターに関する問題について', 'recycling-center', 'recycling-project'],
+    ['リサイクルセンターの建て替えで建築費がどんどん上がってるらしいのよ', 'recycling-center', 'recycling-cost-history', 'recycling-bid-price'],
+    ['子供のことなんかお得なことある？', 'child-allowance', 'allowance-city', 'child-medical-aid'],
+    ['我孫子市の子供関係の助成金補助金を教えて', 'child-allowance', 'allowance-city', 'child-family-aid'],
+    ['水道水の水質は？', 'water', 'tap-water-tests'],
+    ['子どもの保育園に入園したい', 'childcare', 'childcare-facilities'],
+  ];
+  for (const [question, topic, ...ids] of examples) {
+    const answer = findSources(catalog, question);
+    assert.equal(answer.topic, topic, question);
+    assert.ok(ids.every(id => answer.sources.some(source => source.id === id)), question);
+  }
+  const backToProject = findSources(catalog, '工事費はいくらになったの？', 'recycling-center');
+  assert.equal(backToProject.topic, 'recycling-center');
+  assert.ok(backToProject.sources.some(source => source.id === 'recycling-cost-history'));
+  assert.equal(findSources(catalog, '柏税務署で確定申告するの？').topic, 'income-tax');
+  assert.equal(findSources(catalog, '大阪市の子ども医療費').status, 'out_of_scope');
 });
 
 test('Worker sends local sources, validates returned citations and separates quota errors', async context => {
@@ -62,10 +90,10 @@ test('Worker sends local sources, validates returned citations and separates quo
     ALLOWED_ORIGINS: origin,
     AI: {
       run: async (model, payload) => {
-        assert.equal(model, '@cf/google/gemma-4-26b-a4b-it');
+        assert.equal(model, '@cf/qwen/qwen3.8-27b');
         const data = JSON.parse(payload.messages[1].content);
         assert.equal(data.language, 'English');
-        assert.equal(payload.chat_template_kwargs.enable_thinking, false);
+        assert.equal(payload.reasoning_effort, 'low');
         assert.ok(data.sources.some(source => source.id === 'moving-in' && source.reviewed.includes('転入届')));
         assert.ok(data.sources.some(source => source.id === 'moving-national'));
         return { choices: [{ message: { content: JSON.stringify({
@@ -101,6 +129,19 @@ test('Worker sends local sources, validates returned citations and separates quo
   assert.equal((await worker.fetch(post('市議会の傍聴'), env).then(r => r.json())).status, 'insufficient');
   env.AI.run = async () => ({ response: { status: 'answer', paragraphs: [null] } });
   assert.equal((await worker.fetch(post('市議会の傍聴'), env).then(r => r.json())).status, 'insufficient');
+  env.AI.run = async () => ({ response: { status: 'answer', paragraphs: [
+    { text: '児童手当は市が手続きを案内しています。', sourceIds: ['allowance-city'] },
+    { text: '出典が確認できない文章。', sourceIds: ['invented'] },
+  ] } });
+  const supported = await worker.fetch(post('子供のことなんかお得なことある？'), env).then(r => r.json());
+  assert.equal(supported.status, 'answer');
+  assert.equal(supported.paragraphs.length, 1);
+  assert.deepEqual(supported.sources.map(source => source.id), ['allowance-city']);
+  env.AI.run = async () => ({ response: { status: 'out_of_scope', paragraphs: [] } });
+  const misclassified = await worker.fetch(post('確定申告必要かなあ'), env).then(r => r.json());
+  assert.equal(misclassified.needsDetail, true);
+  assert.ok(misclassified.sources.some(source => source.id === 'income-tax-city'));
+
   env.AI.run = async () => { throw new Error('AiError: 3036: Account limited'); };
   const exhausted = await worker.fetch(post('市議会の傍聴'), env);
   const quota = await exhausted.json();
@@ -122,6 +163,7 @@ test('council names and agenda numbers retrieve verified, dated records', async 
   assert.equal(findSources(catalog, '市は何と答えた？', who.topic, council).topic, who.topic);
   assert.equal(findSources(catalog, '火災対策について市は何と答えた？', who.topic, council).topic, who.topic);
   assert.equal(findSources(catalog, '海津市のごみ収集', undefined, council).status, 'out_of_scope');
+  assert.equal(findSources(catalog, '豊島の施設について', undefined, council).status, 'clarify');
   assert.equal(findSources(catalog, '議案第１０号の議決結果', undefined, council).sources[0].recordId, 'bill-10');
   assert.ok(!isTrustedSource({ publisher: 'city', url: 'https://ssp.kaigiroku.net/tenant/another-city/' }));
   const reply = await worker.fetch(post('海津議員の議会発言'), {

@@ -1,4 +1,4 @@
-import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261204';
+import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261204-2';
 
 import { writeWithRuby } from './abiko-chat-ruby.mjs';
 
@@ -15,6 +15,7 @@ const copy = {
     loading: '資料を確認しています…', reader: 'あなた',
     sources: '出典', related: '関連資料',
     sourceMode: '質問に関連する資料はこちらです。',
+    clarify: '我孫子で知りたいことを、もう少し具体的に教えてください。手続きや施設の名前などがわかると、関連する公的な資料を探せます。',
     out_of_scope: '我孫子市に関することをご案内します。市内での暮らしや市政についてお尋ねください。',
     insufficient: '確認できた資料だけでは答えがわかりませんでした。関連資料や公式サイトをご確認ください。',
     unavailable: 'AI回答に一時的に接続できません。関連資料や公式サイトをご確認ください。',
@@ -37,6 +38,7 @@ const copy = {
     loading: 'Checking the sources…', reader: 'You',
     sources: 'Sources', related: 'Related sources',
     sourceMode: 'These sources are related to your question.',
+    clarify: 'What would you like to know about Abiko? A service name, place or a little more context can help me find the right public information.',
     out_of_scope: 'This guide is for Abiko City. Please ask about local services, life in the city or city government.',
     insufficient: 'The available sources did not confirm an answer. Please check the related sources or the city website.',
     unavailable: 'AI answers are temporarily unavailable. You can still check the related sources and city website.',
@@ -59,6 +61,7 @@ const copy = {
     loading: '正在核对资料…', reader: '您',
     sources: '信息来源', related: '相关资料',
     sourceMode: '以下是与您的问题相关的资料。',
+    clarify: '您想了解我孙子市的什么？请提供手续、服务或地点等线索，我可以为您查找相关的公开资料。',
     out_of_scope: '这里只提供与我孙子市有关的信息。欢迎询问当地生活、服务或市政事务。',
     insufficient: '根据现有资料无法确认答案。请查看相关资料或市政府官网。',
     unavailable: 'AI 暂时无法回答。您仍可查看相关资料或市政府官网。',
@@ -81,6 +84,7 @@ const copy = {
     loading: 'स्रोतहरू जाँच्दै…', reader: 'तपाईं',
     sources: 'स्रोतहरू', related: 'सम्बन्धित स्रोतहरू',
     sourceMode: 'यी स्रोतहरू तपाईंको प्रश्नसँग सम्बन्धित छन्।',
+    clarify: 'अबिकोबारे के जान्न चाहनुहुन्छ? सेवा, ठाउँ वा प्रक्रियाको नाम बताउनुभयो भने सम्बन्धित आधिकारिक जानकारी खोज्न सकिन्छ।',
     out_of_scope: 'यहाँ अबिको नगरसम्बन्धी जानकारी दिइन्छ। स्थानीय जीवन, सेवा वा नगर प्रशासनबारे सोध्नुहोस्।',
     insufficient: 'उपलब्ध स्रोतबाट उत्तर पुष्टि गर्न सकिएन। सम्बन्धित स्रोत वा नगरको आधिकारिक वेबसाइट हेर्नुहोस्।',
     unavailable: 'अहिले AI को उत्तर उपलब्ध छैन। सम्बन्धित स्रोत वा नगरको आधिकारिक वेबसाइट हेर्न सक्नुहुन्छ।',
@@ -317,7 +321,7 @@ async function addReply(result, lang, signal) {
     }
     turn.removeAttribute('aria-busy');
   } else {
-    const key = result.status === 'sources' ? 'sourceMode' : result.status;
+    const key = result.status === 'sources' ? 'sourceMode' : result.needsDetail ? 'clarify' : result.status;
     const text = element('p', 'chat-answer-text');
     write(text, messages[key] || messages.unavailable, lang);
     reply.append(text);
@@ -341,7 +345,7 @@ function loadJson(path) {
 async function searchLocally(text) {
   if (!searchData) {
     searchData = Promise.all([
-      loadJson('assets/data/abiko-chat-sources.json'),
+      loadJson('assets/data/abiko-chat-sources.json?v=20261204-2'),
       loadJson('assets/data/abiko-chat-council.json').catch(() => null),
     ]).catch(error => { searchData = undefined; throw error; });
   }
@@ -362,7 +366,7 @@ async function ask(text, lang, signal) {
         question: text, language: lang, previousTopic, previousQuestion,
         simpleJapanese: lang === 'ja' && simple.checked, furigana: lang === 'ja' && ruby.checked,
       }),
-      signal: AbortSignal.any([signal, AbortSignal.timeout(26000)]),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(55000)]),
     });
     const result = await response.json();
     if (result.status === 'quota') quotaUntil = Date.parse(result.resetAt) || 0;
