@@ -39,43 +39,55 @@ def check_pages(browser, base, reports):
         expect(page.get_by_label("Language", exact=True)).to_be_visible()
         expect(page.get_by_role("link", name="チャットを閉じる")).to_be_visible()
         expect(page.get_by_role("heading", name="我孫子のことをAIに聞く")).to_be_visible()
-        expect(page.locator("#chat-privacy")).to_contain_text("質問はAIに送信されません。")
+        expect(page.locator("#chat-notice")).to_have_text(
+            "24 時間いつでも、日本語以外の言語でもご相談いただけます。AI の回答には誤りが含まれる場合があります。個人情報は入力しないでください。"
+        )
+        expect(page.locator("#chat-privacy")).to_have_count(0)
+        expect(page.locator("#chat-suggestions")).not_to_contain_text("海津")
+        expect(page.get_by_role("button", name="聞いてみる")).to_be_disabled()
+        expect(page.get_by_role("button", name="送信")).to_have_count(0)
+        assert page.locator(".chat-intro").bounding_box()["y"] < page.locator("#chat-form").bounding_box()["y"]
+        assert page.locator("#chat-form").bounding_box()["y"] < page.locator(".chat-examples").bounding_box()["y"]
         expect(page.get_by_role("button", name="ごみの収集日はどこで確認できますか？")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if reports:
             page.screenshot(path=reports / f"abiko-chat-{width}.png", animations="disabled")
         page.get_by_role("button", name="ごみの収集日はどこで確認できますか？").click()
+        expect(page.locator("#abiko-chat")).to_have_attribute("data-stage", "conversation")
         expect(page.get_by_role("link", name=SOURCE["title"], exact=True)).to_have_attribute("href", SOURCE["url"])
-        expect(page.get_by_text("質問に関連する資料はこちらです。")).to_be_visible()
+        expect(page.get_by_text("質問に関連する資料はこちらだヌマ。")).to_be_visible()
+        expect(page.locator("#chat-notice")).not_to_be_visible()
         page.locator("#chat-reset").click()
         expect(page.locator("#chat-history")).to_be_empty()
+        expect(page.locator("#abiko-chat")).to_have_attribute("data-stage", "welcome")
 
         for language, sample, response in [
             ("en", "What do I need to do when moving to Abiko?", "These sources are related to your question."),
             ("zh-CN", "怎样旁听市议会会议？", "以下是与您的问题相关的资料。"),
             ("ne", "फोहोर सङ्कलनको तालिका कहाँ हेर्न सकिन्छ?", "यी स्रोतहरू तपाईंको प्रश्नसँग सम्बन्धित छन्।"),
         ]:
-            page.locator("#chat-language").select_option(language)
-            expect(page.locator("main")).to_have_attribute("lang", language)
-            page.get_by_role("button", name=sample).click()
+            page.get_by_role("textbox", name="質問を入力").fill(sample)
+            page.get_by_role("button", name="聞いてみる").click()
             expect(page.get_by_text(response)).to_be_visible()
+            expect(page.locator(".chat-reply")).to_have_attribute("lang", language)
+            expect(page.locator("#chat-language")).to_have_value("ja")
             assert page.locator(".chat-source-title").count() > 0
             page.locator("#chat-reset").click()
 
         page.locator("#chat-language").select_option("ja")
         page.get_by_role("textbox", name="質問を入力").fill("大阪市のごみの収集日は？")
-        page.get_by_role("button", name="送信").click()
-        expect(page.get_by_text(re.compile("我孫子市に関することをご案内します"))).to_be_visible()
+        page.get_by_role("button", name="聞いてみる").click()
+        expect(page.get_by_text(re.compile("我孫子市に関することを案内するヌマ"))).to_be_visible()
         assert not page.locator(".chat-source-title").count()
         if width == 390:
             page.locator("#chat-reset").click()
             page.get_by_role("textbox", name="質問を入力").fill("確定申告必要かなあ")
-            page.get_by_role("button", name="送信").click()
+            page.get_by_role("button", name="聞いてみる").click()
             expect(page.get_by_role("link", name="所得の申告について（我孫子市）")).to_be_visible()
             page.locator("#chat-reset").click()
             page.get_by_role("textbox", name="質問を入力").fill("どうしたらいいかな")
-            page.get_by_role("button", name="送信").click()
-            expect(page.get_by_text(re.compile("もう少し具体的に教えてください"))).to_be_visible()
+            page.get_by_role("button", name="聞いてみる").click()
+            expect(page.get_by_text(re.compile("もう少し具体的に教えてヌマ"))).to_be_visible()
         assert not errors, errors
         page.close()
 
@@ -100,7 +112,7 @@ def check_api_view(browser, base, html, reports):
             route.fulfill(json={
                 "status": "answer", "topic": "waste",
                 "paragraphs": [{"text": "収集日は、お住まいの地区のクリーンカレンダーで確認できます。", "sourceIds": [SOURCE["id"]]}],
-                "sources": [SOURCE],
+                "sources": [SOURCE, {**SOURCE, "id": "unofficial", "url": "https://www.jreast.co.jp/"}],
             })
         else:
             route.fulfill(status=429, json={"status": "quota", "sources": [SOURCE], "resetAt": "2099-01-01T00:00:00Z"})
@@ -108,34 +120,43 @@ def check_api_view(browser, base, html, reports):
     page.route(endpoint, api)
     page.goto(base + ASK)
     expect(page.locator("#chat-title-rotation")).to_have_text("Ask AI about Abiko", timeout=4500)
-    page.locator("#chat-size").select_option("largest")
+    page.get_by_role("button", name="特大", exact=True).click()
+    expect(page.get_by_role("button", name="特大", exact=True)).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#abiko-chat")).to_have_attribute("data-text-size", "largest")
     page.locator("#chat-simple").check()
     page.locator("#chat-ruby").check()
     before = page.locator("#chat-form").bounding_box()["y"]
     page.locator(".chat-suggestion").first.click()
     expect(page.locator(".chat-reply[aria-busy=true]")).to_be_visible()
+    pinned = page.locator("#chat-form").bounding_box()["y"]
+    assert pinned > before + 65
     assert page.locator(".chat-answer-text").inner_text() != "収集日は、お住まいの地区のクリーンカレンダーで確認できます。"
     expect(page.locator(".chat-source-label")).to_have_text("出典しゅってん")
     expect(page.locator(".chat-question-turn .chat-speaker")).to_have_text("あなた")
     expect(page.locator(".chat-reply .chat-speaker")).to_have_text("ぬまぴょん")
-    assert page.locator(".chat-speaker img").evaluate("(image) => image.complete && image.naturalWidth > 0")
+    avatar = page.locator(".chat-speaker img")
+    expect(avatar).to_have_js_property("complete", True)
+    assert avatar.evaluate("(image) => image.naturalWidth > 0")
+    assert avatar.bounding_box()["width"] >= 52, avatar.bounding_box()
     assert page.locator(".chat-answer-text rt").count() > 0
     assert page.locator(".chat-source-list").evaluate("(row) => getComputedStyle(row).flexWrap") == "nowrap"
-    assert abs(page.locator("#chat-form").bounding_box()["y"] - before) < 2
+    assert abs(page.locator("#chat-form").bounding_box()["y"] - pinned) < 2
+    expect(page.locator(".chat-source-title[href*='jreast.co.jp']")).to_have_count(0)
     assert requests[0]["simpleJapanese"] and requests[0]["furigana"]
     expect(page.get_by_role("link", name="出典 1 " + SOURCE["title"])).to_have_attribute("href", SOURCE["url"])
     send = page.get_by_role("button", name="送信")
-    expect(send).to_be_enabled()
+    expect(send).to_be_disabled()
     page.locator("#chat-ruby").uncheck()
     expect(page.locator(".chat-answer-text rt")).to_have_count(0)
     expect(page.get_by_role("link", name="出典 1 " + SOURCE["title"])).to_be_visible()
+    expect(page.locator(".chat-answer-text")).to_contain_text("できるヌマ。")
     if reports:
         page.screenshot(path=reports / "abiko-chat-answer-example.png", animations="disabled", full_page=True)
     question = page.get_by_role("textbox", name="質問を入力")
     for text in ["いつまで？", "ごみの分別は？"]:
         question.fill(text)
         page.get_by_role("button", name="送信").click()
-        expect(page.get_by_text(re.compile("無料利用枠に達しました")).last).to_be_visible()
+        expect(page.get_by_text(re.compile("無料利用枠に達したヌマ")).last).to_be_visible()
     assert len(requests) == 2, "The browser should stop asking the API while the daily quota is exhausted"
     assert requests[1]["previousTopic"] == "waste"
     expect(page.get_by_role("link", name=SOURCE["title"], exact=True).last).to_be_visible()
@@ -144,7 +165,7 @@ def check_api_view(browser, base, html, reports):
 
 def check_overlay(browser, base, reports):
     user_agent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/137.0 Mobile/15E148 Safari/604.1"
-    for width in (390, 1440):
+    for width in (320, 390, 768, 1440):
         page = browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce", user_agent=user_agent)
         block_external(page, base)
         url = base + PREFIX + "gikai.html"
@@ -158,6 +179,13 @@ def check_overlay(browser, base, reports):
         page.evaluate("window.scrollTo({top: 500, behavior: 'instant'})")
         expect(launcher).to_have_class(re.compile("is-compact"))
         assert launcher.bounding_box()["width"] < full_width
+        back_to_top = page.locator("#v39BackToTop")
+        expect(back_to_top).to_be_visible()
+        page.wait_for_function("""() => {
+            const chat = document.querySelector('.abiko-chat-float').getBoundingClientRect();
+            const top = document.querySelector('#v39BackToTop').getBoundingClientRect();
+            return chat.right <= top.left - 8;
+        }""", timeout=3000)
         scroll = page.evaluate("window.scrollY")
         launcher.click()
         expect(page).to_have_url(url)
@@ -176,8 +204,8 @@ def check_overlay(browser, base, reports):
                 delete visualViewport.height;
                 visualViewport.dispatchEvent(new Event('resize'));
             }""")
-        frame.get_by_role("button", name="海津議員の議会発言").click()
-        expect(frame.locator(".chat-source-title").first).to_have_text(re.compile("海津にいな"))
+        frame.get_by_role("button", name="ごみの収集日はどこで確認できますか？").click()
+        expect(frame.get_by_role("link", name=SOURCE["title"], exact=True)).to_be_visible()
         if reports:
             page.screenshot(path=reports / f"abiko-chat-dialog-{width}.png", animations="disabled")
         frame.get_by_role("link", name="チャットを閉じる").click()

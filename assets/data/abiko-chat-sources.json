@@ -838,11 +838,12 @@
           "note": "我孫子市の公共交通の計画と関連資料。運行中のルートや当日の運行状況とは区別する。"
         },
         {
-          "id": "jr-abiko",
-          "publisher": "partner",
-          "title": "駅の情報（我孫子駅）",
-          "url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=72",
-          "note": "JR東日本が我孫子駅の時刻表への案内、構内図と駅設備を掲載。"
+          "id": "abiko-rail-access",
+          "publisher": "city",
+          "title": "我孫子市の位置およびアクセス",
+          "url": "https://www.city.abiko.chiba.jp/shisei/gaiyou/access.html",
+          "note": "我孫子市がJR我孫子駅への鉄道アクセスを案内。東京方面からはJR常磐線、成田空港方面からはJR成田線を利用できる。所要時間は市の案内に掲載された目安。",
+          "checkedOn": "2026-12-04"
         }
       ]
     },
@@ -1028,7 +1029,8 @@
           "publisher": "prefecture",
           "title": "外国人相談",
           "url": "https://www.pref.chiba.lg.jp/kokusai/soudan/gaikokujin/telephone.html",
-          "note": "千葉県が案内する県内在住の外国人向け生活相談。相談内容、対応言語、時間と利用方法は最新の一覧を確認する。"
+          "note": "千葉県が案内する県内在住の外国人向け生活相談。英語、中国語、ネパール語などに対応する。相談内容、受付時間と利用方法は県の案内で確認する。",
+          "checkedOn": "2026-12-04"
         },
         {
           "id": "immigration-portal",
@@ -1038,11 +1040,12 @@
           "note": "出入国在留管理庁の生活・就労に関する多言語案内。英語、中国語、ネパール語などで利用できる。"
         },
         {
-          "id": "chiba-language-classes",
-          "publisher": "partner",
-          "title": "市町村別の日本語教室",
-          "url": "https://www.mcic.or.jp/support_for_foreigners/japanese_class/japanese_class_name/",
-          "note": "千葉県国際交流センターが各市町村の日本語教室を案内。場所や日程は教室ごとの情報を確認する。"
+          "id": "chiba-resident-guide",
+          "publisher": "prefecture",
+          "title": "外国人住民の日常生活に必要となる情報（千葉県）",
+          "url": "https://www.pref.chiba.lg.jp/kokusai/faq/025.html",
+          "note": "千葉県の外国人向け生活ガイド『ハローちば』の案内。やさしい日本語、英語、中国語、ネパール語などで利用できる。",
+          "checkedOn": "2026-12-04"
         }
       ]
     },

@@ -1,17 +1,16 @@
 export const languages = {
   ja: 'Japanese',
   en: 'English',
-  'zh-CN': 'Simplified Chinese',
+  'zh-CN': 'Chinese',
   ne: 'Nepali',
 };
 
 export const maxQuestionLength = 500;
 
 export const publishers = {
-  city: { hosts: ['www.city.abiko.chiba.jp', 'www.library.city.abiko.chiba.jp', 'ssp.kaigiroku.net'] },
+  city: { hosts: ['www.city.abiko.chiba.jp', 'www.library.city.abiko.chiba.jp'] },
   prefecture: { hosts: ['www.pref.chiba.lg.jp'] },
   national: { hosts: ['www.digital.go.jp', 'myna.go.jp', 'www.moj.go.jp', 'disaportal.gsi.go.jp', 'www.nta.go.jp'] },
-  partner: { hosts: ['www.mcic.or.jp', 'www.jreast.co.jp'] },
 };
 
 const abiko = /我孫子|我孙子|\babiko\b|अबिको|आबिको|अबीको|湖北台|天王台|東我孫子|新木駅|布佐駅|手[賀贺]沼|\bteganuma\b|柏税務署|\bkashiwa tax office\b/iu;
@@ -32,8 +31,7 @@ export function isTrustedSource(source) {
   try {
     const url = new URL(source.url);
     return url.protocol === 'https:' && !url.port && !url.username && !url.password
-      && publishers[source.publisher]?.hosts.includes(url.hostname) === true
-      && (url.hostname !== 'ssp.kaigiroku.net' || url.pathname.startsWith('/tenant/abiko/'));
+      && publishers[source.publisher]?.hosts.includes(url.hostname) === true;
   } catch {
     return false;
   }
@@ -89,7 +87,7 @@ export function findSources(catalog, question, previousTopic, council) {
     return {
       status: 'sources', topic: relevantCouncil.topic,
       sources: relevantCouncil.sources.filter(isTrustedSource),
-      verifiedRecord: relevantCouncil.verifiedRecord,
+      verifiedRecord: isTrustedSource(relevantCouncil.verifiedRecord) ? relevantCouncil.verifiedRecord : undefined,
     };
   }
 

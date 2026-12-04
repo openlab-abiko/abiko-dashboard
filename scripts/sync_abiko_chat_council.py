@@ -40,9 +40,9 @@ MEMBERS = """
 MINUTES = {
     "id": "abiko-minutes-search",
     "publisher": "city",
-    "title": "我孫子市議会 会議録検索",
-    "url": "https://ssp.kaigiroku.net/tenant/abiko/SpTop.html",
-    "note": "我孫子市が案内する会議録検索。発言者、会議の日、キーワードで本会議・委員会の会議録を確認できる。",
+    "title": "我孫子市議会 会議録検索の案内",
+    "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/system.html",
+    "note": "我孫子市の公式ページに、発言者や会議の日で本会議・委員会の会議録を探す方法が掲載されている。",
 }
 DIRECTORY = {
     "id": "abiko-council-members",
@@ -52,23 +52,7 @@ DIRECTORY = {
     "note": "我孫子市議会の公開議員名簿。読み方を含む。",
 }
 SOURCE_KEYS = {"bill": "bills", "petition": "petitions", "report": "reports", "resolution": "opinions"}
-# Published minutes for the September 2026 plenary session (council 1294).
-# Each pair is the day's schedule ID and the member's opening speech ID.
-SEPTEMBER_MINUTES = {
-    "question-1": (3, 8),
-    "question-2": (3, 71),
-    "question-3": (3, 134),
-    "question-4": (4, 8),
-    "question-5": (4, 60),
-    "question-6": (4, 143),
-    "question-7": (4, 285),
-    "question-8": (5, 8),
-    "question-9": (5, 32),
-    "question-10": (5, 99),
-    "question-11": (5, 137),
-    "question-12": (5, 173),
-}
-# The second question and answer appear at speech IDs 159 and 161.
+# Verified in the city's minutes for the September 11, 2026 plenary meeting.
 KAIZU_RECYCLING = (
     "海津議員は、リチウム電池の混入による火災対策と、再資源化施設の作業環境も尋ねました。"
     "市民生活部長は、新しいリサイクルセンターに火災の自動検知システムと消火設備を設ける方針を示しました。"
@@ -107,12 +91,7 @@ def records_for(session, members):
             sources.get(SOURCE_KEYS.get(kind), sources["term"]),
         )
         question = kind == "question"
-        minute = SEPTEMBER_MINUTES.get(record["id"]) if meta["id"] == "2026-09" else None
         url = MINUTES["url"] if question else source["url"]
-        if minute:
-            schedule, speech = minute
-            url = ("https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391"
-                   f"&council_id=1294&schedule_id={schedule}&view_years=2026&minute_id={speech}")
         detail = [f"{meta['name']}、{date}、{number}、{record['status']}。", record["lead"]]
         official = record.get("officialTitle", "")
         if official != record["title"]:
@@ -135,12 +114,13 @@ def records_for(session, members):
             "member": members.get(person),
             "date": date,
             "publisher": "city",
-            "title": f"{date[5:].replace('-', '/')} {person}議員の会議録" if question and person else f"{number} {record['title']}",
+            "title": (f"{date[5:].replace('-', '/')} {person}議員の会議録を探す（我孫子市）"
+                      if question and person else f"{number} {record['title']}"),
             "url": url,
             "note": "\n".join(detail),
             "verifiedAnswer": verified_answer,
             "keywords": f"{record['title']} {official} {number}",
-            "checkedOn": "2026-12-04" if minute else meta["checkedOn"],
+            "checkedOn": "2026-12-04" if question and meta["id"] == "2026-09" else meta["checkedOn"],
         }
 
 

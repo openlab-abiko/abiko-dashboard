@@ -11,6 +11,17 @@
   launcher.innerHTML = '<span class="abiko-chat-float-label">我孫子のことをAIに聞く</span><span class="abiko-chat-float-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5.5 3 .8-3.8A2.5 2.5 0 0 1 4 14z"/><path d="M8 10.5h8M8 13.5h5"/></svg></span>';
   document.body.append(launcher);
 
+  const pageControls = document.querySelector('.v39-fab-group');
+  if (pageControls && typeof ResizeObserver === 'function') {
+    const reserveControls = () => {
+      const edge = document.documentElement.clientWidth - pageControls.getBoundingClientRect().left;
+      launcher.style.setProperty('--chat-controls-inset', `${Math.max(edge, 0)}px`);
+    };
+    new ResizeObserver(reserveControls).observe(pageControls);
+    addEventListener('resize', reserveControls, { passive: true });
+    reserveControls();
+  }
+
   const update = () => launcher.classList.toggle('is-compact', scrollY > 140);
   addEventListener('scroll', update, { passive: true });
   update();

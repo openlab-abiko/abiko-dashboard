@@ -19,72 +19,84 @@
   <link rel="stylesheet" href="assets/styles/overrides/v80.css">
   <link rel="stylesheet" href="assets/styles/overrides/v81.css">
   <link rel="stylesheet" href="assets/styles/overrides/v82.css?v=62d67307a852">
-  <link rel="stylesheet" href="assets/styles/pages/abiko-chat.css?v=20261204">
+  <link rel="stylesheet" href="assets/styles/pages/abiko-chat.css?v=20261204-3">
   <script defer src="assets/scripts/core/v37-page.js"></script>
   <script defer src="assets/scripts/core/v39-controls.js"></script>
   <script defer src="assets/scripts/core/ui.js"></script>
   <script defer src="assets/scripts/core/common-nav-v60.js"></script>
   <script defer src="assets/scripts/core/v79-nav.js"></script>
   <script defer src="assets/scripts/core/ios-navigation.js?v=18c4bc01a237"></script>
-  <script type="module" src="assets/scripts/features/abiko-chat.mjs?v=20261204-2"></script>
+  <script type="module" src="assets/scripts/features/abiko-chat.mjs?v=20261204-3"></script>
 </head>
 <body data-view="abiko-chat">
 <script src="assets/scripts/core/v78-focus.js?v=a7e27f4b8bb2"></script>
 <header class="v37-header v38-floating-nav top" id="globalHeader"><div class="v37-header-inner topinner"><a aria-label="トップへ戻る" class="v37-brand brand" href="index.html">あびこ、どうなってる？<span aria-label="ベータ版" class="brand-beta" title="ベータ版">β</span></a><nav aria-label="メインナビゲーション" class="v37-mainnav nav"><a aria-label="市の重点事業を見る" class="v37-nav-item" href="projects.html">重点事業</a><a aria-label="市のお金" class="v37-nav-item" href="budget.html">市のお金</a><a aria-label="先行事例を見る" class="v37-nav-item" href="compare.html"><span class="nav-label-long">先行事例を見る</span><span class="nav-label-short">先行事例</span></a><a aria-label="10の論点" class="v37-nav-item" href="issues.html">10の論点</a><a aria-label="市議会を見る" class="v37-nav-item" href="gikai.html"><span class="nav-label-long">市議会を見る</span><span class="nav-label-short">市議会</span></a><a aria-label="数字で見る我孫子" class="v37-nav-item" href="city-dashboard.html">数字で見る</a></nav></div></header>
 <div aria-label="ページ操作" class="v39-fab-group" id="global-header-ready"><button aria-label="ページ先頭へ戻る" class="v39-back-top" id="v39BackToTop" title="トップへ" type="button"><span aria-hidden="true" class="v39-top-arrow">↑</span><span class="v39-fab-text">トップへ</span></button><button aria-controls="floatingMenu" aria-expanded="false" aria-label="メニューを開く" class="v37-menu-button nav-menu-button v39-fab-menu-toggle" id="menuToggle" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg><span class="v39-fab-text">メニュー</span></button><nav aria-label="全ページ一覧" class="v37-menu floating-menu v39-fab-panel" hidden="" id="floatingMenu"><div class="v37-menu-kicker">PAGES / ページ一覧</div><a href="index.html">トップへ<span aria-hidden="true">↗</span></a><a href="projects.html">市の重点事業を見る<span aria-hidden="true">↗</span></a><a href="budget.html">市のお金<span aria-hidden="true">↗</span></a><a href="compare.html">先行事例を見る<span aria-hidden="true">↗</span></a><a href="issues.html">10の論点<span aria-hidden="true">↗</span></a><a href="gikai.html">市議会を見る<span aria-hidden="true">↗</span></a><a href="city-dashboard.html">数字で見る我孫子<span aria-hidden="true">↗</span></a><a href="ask.html" aria-current="page">AIに聞く<span aria-hidden="true">↗</span></a><p>非公式・独立した市民プロジェクトの試作版です。</p></nav></div>
-<main class="abiko-chat" id="abiko-chat">
-  <div class="chat-toolbar">
-    <button class="chat-reset" id="chat-reset" type="button"><span aria-hidden="true">＋</span><span data-chat-copy="reset">新しい相談</span></button>
-    <div class="chat-language">
-      <label for="chat-language" lang="en">Language</label>
-      <select id="chat-language">
-        <option value="ja" lang="ja">日本語</option>
-        <option value="en" lang="en">English</option>
-        <option value="zh-CN" lang="zh-CN">简体中文</option>
-        <option value="ne" lang="ne">नेपाली</option>
-      </select>
+<main class="abiko-chat" id="abiko-chat" data-stage="welcome">
+  <header class="chat-settings">
+    <div class="chat-toolbar chat-width">
+      <span class="chat-brand" lang="ja">ぬまぴょん</span>
+      <div class="chat-toolbar-actions">
+        <div class="chat-language">
+          <label for="chat-language" lang="en">Language</label>
+          <select id="chat-language">
+            <option value="ja" lang="ja">日本語</option>
+            <option value="en" lang="en">English</option>
+            <option value="zh-CN" lang="zh-CN">简体中文</option>
+            <option value="ne" lang="ne">नेपाली</option>
+          </select>
+        </div>
+        <button class="chat-reset" id="chat-reset" type="button" data-chat-copy="reset" hidden>新しい相談</button>
+        <a id="chat-close" class="chat-close" href="index.html" aria-label="チャットを閉じる"><span aria-hidden="true">×</span></a>
+      </div>
     </div>
-    <a id="chat-close" class="chat-close" href="index.html" aria-label="チャットを閉じる"><span aria-hidden="true">×</span></a>
-  </div>
-  <div class="chat-preferences">
-    <label class="chat-size"><span data-chat-copy="size">文字サイズ</span>
-      <select id="chat-size">
-        <option value="normal" data-chat-copy="normal">標準</option>
-        <option value="large" data-chat-copy="large">大</option>
-        <option value="largest" data-chat-copy="largest">特大</option>
-      </select>
-    </label>
-    <label class="chat-check" lang="ja"><input id="chat-simple" type="checkbox"><span>やさしい日本語</span></label>
-    <label class="chat-check" lang="ja"><input id="chat-ruby" type="checkbox"><span>ふりがな</span></label>
-  </div>
+    <div class="chat-preferences chat-width">
+      <div class="chat-size" role="group" aria-labelledby="chat-size-label">
+        <span id="chat-size-label" data-chat-copy="size">文字サイズ</span>
+        <button type="button" data-chat-size="normal" data-chat-copy="normal" aria-pressed="true">標準</button>
+        <button type="button" data-chat-size="large" data-chat-copy="large" aria-pressed="false">大</button>
+        <button type="button" data-chat-size="largest" data-chat-copy="largest" aria-pressed="false">特大</button>
+      </div>
+      <label class="chat-check" lang="ja"><input id="chat-simple" type="checkbox"><span>やさしい日本語</span></label>
+      <label class="chat-check" lang="ja"><input id="chat-ruby" type="checkbox"><span>ふりがな</span></label>
+    </div>
+  </header>
 
   <div class="chat-scroll" id="chat-scroll" tabindex="0" role="region" aria-label="チャットの内容">
-    <header class="chat-intro" id="chat-intro">
-      <h1>
-        <span class="chat-sr-only" data-chat-copy="title">我孫子のことをAIに聞く</span>
-        <span aria-hidden="true" id="chat-title-rotation" class="chat-title-rotation">我孫子のことをAIに聞く</span>
-      </h1>
-      <p data-chat-copy="intro">暮らしの手続きや市政について、我孫子市などの公開資料からご案内します。</p>
-    </header>
-    <section class="chat-examples" id="chat-examples" aria-labelledby="chat-examples-label">
-      <h2 id="chat-examples-label" data-chat-copy="examples">質問の例</h2>
-      <div id="chat-suggestions" class="chat-suggestions"></div>
-    </section>
-    <div class="chat-history" id="chat-history" role="log" aria-live="polite" aria-relevant="additions"></div>
-    <p class="chat-progress" id="chat-progress" role="status"></p>
-    <noscript><p>チャットにはJavaScriptが必要です。<a href="https://www.city.abiko.chiba.jp/">我孫子市公式サイト</a>で資料を確認できます。</p></noscript>
-  </div>
-
-  <form class="chat-form" id="chat-form" method="post" aria-describedby="chat-privacy">
-    <div class="chat-composer">
-      <label class="chat-sr-only" for="chat-question" data-chat-copy="question">質問を入力</label>
-      <textarea id="chat-question" maxlength="500" rows="2" required placeholder="我孫子について知りたいことは？"></textarea>
-      <button id="chat-send" class="chat-send" type="submit" disabled>
-        <span data-chat-copy="send">送信</span><span aria-hidden="true">↑</span>
-      </button>
+    <div class="chat-welcome chat-width" id="chat-welcome">
+      <header class="chat-intro">
+        <h1>
+          <span class="chat-sr-only" data-chat-copy="title">我孫子のことをAIに聞く</span>
+          <span aria-hidden="true" id="chat-title-rotation" class="chat-title-rotation">我孫子のことをAIに聞く</span>
+        </h1>
+        <p data-chat-copy="intro">暮らしの手続きや市政について、政府と自治体の公開資料からご案内します。</p>
+      </header>
+      <div id="chat-welcome-form">
+        <form class="chat-form" id="chat-form" method="post" aria-describedby="chat-notice">
+          <div class="chat-composer">
+            <label class="chat-sr-only" for="chat-question" data-chat-copy="question">質問を入力</label>
+            <textarea id="chat-question" maxlength="500" rows="2" required placeholder="我孫子について知りたいことは？"></textarea>
+            <button id="chat-send" class="chat-send" type="submit" disabled>
+              <span id="chat-send-label">聞いてみる</span>
+            </button>
+          </div>
+        </form>
+      </div>
+      <section class="chat-examples" aria-labelledby="chat-examples-label">
+        <h2 id="chat-examples-label" data-chat-copy="examples">質問の例</h2>
+        <div id="chat-suggestions" class="chat-suggestions"></div>
+      </section>
+      <noscript><p>チャットにはJavaScriptが必要です。<a href="https://www.city.abiko.chiba.jp/">我孫子市公式サイト</a>で資料を確認できます。</p></noscript>
     </div>
-    <p id="chat-privacy" class="chat-privacy"></p>
-  </form>
+    <div class="chat-thread chat-width" id="chat-thread" hidden>
+      <div class="chat-history" id="chat-history" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <p class="chat-progress" id="chat-progress" role="status"></p>
+    </div>
+  </div>
+  <div class="chat-follow-up" id="chat-follow-up" hidden></div>
+  <div class="chat-notice-bar" id="chat-notice-bar">
+    <p class="chat-notice chat-width" id="chat-notice" data-chat-copy="notice">24 時間いつでも、日本語以外の言語でもご相談いただけます。AI の回答には誤りが含まれる場合があります。個人情報は入力しないでください。</p>
+  </div>
 </main>
 <footer class="footer v45-footer"><div class="wrap v45-footer-main">
 <div class="v45-footer-about"><span class="v45-footer-kicker"></span><strong>あびこ、どうなってる？</strong><p>公開データを手がかりに、まちを知り、考え、話し合うための非公式の市民プロジェクト。</p></div>

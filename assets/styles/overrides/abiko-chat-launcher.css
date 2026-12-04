@@ -1,7 +1,7 @@
 .abiko-chat-float {
   position: fixed;
   z-index: 1180;
-  inset-inline-end: max(126px, calc(env(safe-area-inset-right, 0px) + 112px));
+  inset-inline-end: calc(var(--chat-controls-inset, 132px) + 14px);
   bottom: calc(22px + env(safe-area-inset-bottom, 0px));
   display: flex;
   align-items: center;
@@ -102,7 +102,7 @@
     inset-inline: 50% auto;
     translate: -50% 0;
     bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    width: min(290px, calc(100vw - 151px));
+    width: min(290px, max(46px, calc(100% - 2 * (var(--chat-controls-inset, 78px) + 12px))));
     height: 52px;
     padding-inline-start: 12px;
     font-size: clamp(.75rem, 3.55vw, .91rem);
@@ -114,6 +114,7 @@
   }
 
   .abiko-chat-float.is-compact {
+    inset-inline-start: min(50%, calc(100% - var(--chat-controls-inset, 140px) - 35px));
     width: 46px;
     height: 46px;
   }

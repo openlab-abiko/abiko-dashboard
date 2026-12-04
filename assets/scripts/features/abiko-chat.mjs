@@ -1,40 +1,37 @@
-import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261204-2';
-
+import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261204-3';
+import { detectQuestionLanguage, withNumaEnding } from './abiko-chat-language.mjs?v=20261204-3';
 import { writeWithRuby } from './abiko-chat-ruby.mjs';
 
 const copy = {
   ja: {
     title: '我孫子のことをAIに聞く',
-    intro: '暮らしの手続きや市政について、我孫子市などの公開資料からご案内します。',
+    intro: '暮らしの手続きや市政について、政府と自治体の公開資料からご案内します。',
     close: 'チャットを閉じる', size: '文字サイズ', normal: '標準', large: '大', largest: '特大', conversation: 'チャットの内容', question: '質問を入力',
     placeholder: '我孫子について知りたいことは？',
-    send: '送信', examples: '質問の例', reset: '新しい相談',
-    suggestions: ['ごみの収集日はどこで確認できますか？', '我孫子市に引っ越すときの手続きは？', '海津議員の議会発言', 'ネパール語で生活の相談ができる場所は？'],
-    privacy: '氏名・住所などの個人情報は入力しないでください。AI回答のため、質問をCloudflareに送信します。',
-    sourcePrivacy: 'この環境では関連資料を検索できます。質問はAIに送信されません。',
-    loading: '資料を確認しています…', reader: 'あなた',
+    ask: '聞いてみる', send: '送信', examples: '質問の例', reset: '新しい相談',
+    suggestions: ['ごみの収集日はどこで確認できますか？', '我孫子市に引っ越すときの手続きは？', '確定申告が必要なのはどんな人ですか？', 'ネパール語で生活の相談ができる場所は？'],
+    notice: '24 時間いつでも、日本語以外の言語でもご相談いただけます。AI の回答には誤りが含まれる場合があります。個人情報は入力しないでください。',
+    loading: '資料を確認しているヌマ…', reader: 'あなた',
     sources: '出典', related: '関連資料',
-    sourceMode: '質問に関連する資料はこちらです。',
-    clarify: '我孫子で知りたいことを、もう少し具体的に教えてください。手続きや施設の名前などがわかると、関連する公的な資料を探せます。',
-    out_of_scope: '我孫子市に関することをご案内します。市内での暮らしや市政についてお尋ねください。',
-    insufficient: '確認できた資料だけでは答えがわかりませんでした。関連資料や公式サイトをご確認ください。',
-    unavailable: 'AI回答に一時的に接続できません。関連資料や公式サイトをご確認ください。',
-    quota: '無料利用枠に達しました。次の午前9時（日本時間）にAI回答を再開します。関連資料は引き続き探せます。',
-    rate: '短時間の質問が上限に達しました。少し時間をおいてからお試しください。',
-    invalid: '500文字以内で質問を入力してください。',
+    sourceMode: '質問に関連する資料はこちらだヌマ。',
+    clarify: '我孫子で知りたいことを、もう少し具体的に教えてヌマ。手続きや施設の名前などがわかると、公的な資料を探せるヌマ。',
+    out_of_scope: '我孫子市に関することを案内するヌマ。市内での暮らしや市政について聞いてヌマ。',
+    insufficient: '確認できた資料だけでは答えがわからなかったヌマ。関連資料や公式サイトを確認してヌマ。',
+    unavailable: '今はAI回答に接続できないヌマ。関連資料や公式サイトを確認してヌマ。',
+    quota: '無料利用枠に達したヌマ。次の午前9時（日本時間）にAI回答を再開するヌマ。関連資料は引き続き探せるヌマ。',
+    rate: '短時間の質問が上限に達したヌマ。少し時間をおいてから試してヌマ。',
+    invalid: '500文字以内で質問を入力してヌマ。',
     visit: '我孫子市公式サイト',
-    checked: '確認日',
-    providers: { city: '我孫子市', prefecture: '千葉県', national: '国の機関', partner: '関連機関・事業者' },
+    providers: { city: '我孫子市', prefecture: '千葉県', national: '国の機関' },
   },
   en: {
     title: 'Ask AI about Abiko',
-    intro: 'Get help with local services and city government using public information from Abiko and other trusted sources.',
+    intro: 'Ask about life and local services in Abiko using official government information.',
     close: 'Close chat', size: 'Text size', normal: 'Standard', large: 'Large', largest: 'Extra large', conversation: 'Conversation', question: 'Enter your question',
     placeholder: 'What would you like to know about Abiko?',
-    send: 'Send', examples: 'Example questions', reset: 'Start a new conversation',
+    ask: 'Ask', send: 'Send', examples: 'Example questions', reset: 'New chat',
     suggestions: ['Where can I check the garbage collection schedule?', 'What do I need to do when moving to Abiko?', 'How can I attend a city council meeting?', 'Where can I get advice in Nepali?'],
-    privacy: 'Please leave out names, addresses and other personal details. Questions are sent to Cloudflare to generate answers.',
-    sourcePrivacy: 'You can search for related sources here. Questions are not sent to AI.',
+    notice: 'Ask at any time, in Japanese or another supported language. AI answers can contain errors. Please do not enter personal information.',
     loading: 'Checking the sources…', reader: 'You',
     sources: 'Sources', related: 'Related sources',
     sourceMode: 'These sources are related to your question.',
@@ -46,18 +43,16 @@ const copy = {
     rate: 'Too many questions in a short time. Please wait a moment and try again.',
     invalid: 'Please enter a question of up to 500 characters.',
     visit: 'Abiko City official website',
-    checked: 'Checked',
-    providers: { city: 'Abiko City', prefecture: 'Chiba Prefecture', national: 'National government', partner: 'Partner organization' },
+    providers: { city: 'Abiko City', prefecture: 'Chiba Prefecture', national: 'National government' },
   },
   'zh-CN': {
     title: '向 AI 了解我孙子市',
-    intro: '根据我孙子市等可信机构的公开资料，为您介绍生活手续和市政信息。',
+    intro: '根据政府和地方政府的公开资料，为您介绍我孙子市的生活手续和市政信息。',
     close: '关闭聊天', size: '字号', normal: '标准', large: '大', largest: '特大', conversation: '聊天内容', question: '输入您的问题',
     placeholder: '您想了解我孙子市的什么？',
-    send: '发送', examples: '问题示例', reset: '开始新对话',
+    ask: '提问', send: '发送', examples: '问题示例', reset: '新对话',
     suggestions: ['在哪里可以查询垃圾收集日？', '搬到我孙子市需要办理什么手续？', '怎样旁听市议会会议？', '哪里可以用尼泊尔语咨询生活问题？'],
-    privacy: '请勿输入姓名、地址等个人信息。您的问题将发送至 Cloudflare，以生成 AI 回答。',
-    sourcePrivacy: '此处可以查找相关资料。您的问题不会发送给 AI。',
+    notice: '全天 24 小时可以使用日语或其他支持的语言咨询。AI 的回答可能有误，请勿输入个人信息。',
     loading: '正在核对资料…', reader: '您',
     sources: '信息来源', related: '相关资料',
     sourceMode: '以下是与您的问题相关的资料。',
@@ -69,18 +64,16 @@ const copy = {
     rate: '短时间内提问次数过多。请稍后再试。',
     invalid: '请输入不超过 500 个字符的问题。',
     visit: '我孙子市官方网站',
-    checked: '核对日期',
-    providers: { city: '我孙子市', prefecture: '千叶县', national: '日本政府机构', partner: '相关机构' },
+    providers: { city: '我孙子市', prefecture: '千叶县', national: '日本政府机构' },
   },
   ne: {
     title: 'अबिकोबारे AI लाई सोध्नुहोस्',
-    intro: 'अबिको नगरका सेवा र नगर प्रशासनबारे सार्वजनिक तथा विश्वसनीय स्रोतबाट जानकारी पाउनुहोस्।',
+    intro: 'सरकार र स्थानीय निकायका सार्वजनिक स्रोतबाट अबिको नगरका सेवा र प्रशासनबारे जानकारी पाउनुहोस्।',
     close: 'च्याट बन्द गर्नुहोस्', size: 'अक्षरको आकार', normal: 'सामान्य', large: 'ठूलो', largest: 'अति ठूलो', conversation: 'कुराकानी', question: 'प्रश्न लेख्नुहोस्',
     placeholder: 'अबिकोबारे के जान्न चाहनुहुन्छ?',
-    send: 'पठाउनुहोस्', examples: 'उदाहरण प्रश्नहरू', reset: 'नयाँ कुराकानी सुरु गर्नुहोस्',
+    ask: 'सोध्नुहोस्', send: 'पठाउनुहोस्', examples: 'उदाहरण प्रश्नहरू', reset: 'नयाँ कुराकानी',
     suggestions: ['फोहोर सङ्कलनको तालिका कहाँ हेर्न सकिन्छ?', 'अबिकोमा बसाइँ सर्दा के गर्नुपर्छ?', 'नगर सभाको बैठक कसरी हेर्न सकिन्छ?', 'नेपाली भाषामा परामर्श कहाँ पाइन्छ?'],
-    privacy: 'नाम, ठेगाना वा अरू व्यक्तिगत जानकारी नलेख्नुहोस्। AI को उत्तर तयार गर्न प्रश्न Cloudflare मा पठाइन्छ।',
-    sourcePrivacy: 'यहाँ सम्बन्धित स्रोत खोज्न सकिन्छ। प्रश्न AI मा पठाइँदैन।',
+    notice: 'जापानी वा अन्य उपलब्ध भाषामा २४ सै घण्टा सोध्न सक्नुहुन्छ। AI का उत्तरमा गल्ती हुन सक्छ। कृपया व्यक्तिगत जानकारी नलेख्नुहोस्।',
     loading: 'स्रोतहरू जाँच्दै…', reader: 'तपाईं',
     sources: 'स्रोतहरू', related: 'सम्बन्धित स्रोतहरू',
     sourceMode: 'यी स्रोतहरू तपाईंको प्रश्नसँग सम्बन्धित छन्।',
@@ -92,8 +85,7 @@ const copy = {
     rate: 'छोटो समयमा धेरै प्रश्न सोधिएका छन्। केही बेर पर्खेर फेरि प्रयास गर्नुहोस्।',
     invalid: 'कृपया ५०० अक्षरसम्मको प्रश्न लेख्नुहोस्।',
     visit: 'अबिको नगरको आधिकारिक वेबसाइट',
-    checked: 'जाँच गरिएको मिति',
-    providers: { city: 'अबिको नगर', prefecture: 'चिबा प्रान्त', national: 'जापान सरकार', partner: 'सम्बन्धित संस्था' },
+    providers: { city: 'अबिको नगर', prefecture: 'चिबा प्रान्त', national: 'जापान सरकार' },
   },
 };
 
@@ -101,20 +93,23 @@ const root = document.getElementById('abiko-chat');
 const form = document.getElementById('chat-form');
 const question = document.getElementById('chat-question');
 const selector = document.getElementById('chat-language');
-const size = document.getElementById('chat-size');
+const sizeButtons = root.querySelectorAll('[data-chat-size]');
 const simple = document.getElementById('chat-simple');
 const ruby = document.getElementById('chat-ruby');
 const send = document.getElementById('chat-send');
+const sendLabel = document.getElementById('chat-send-label');
 const history = document.getElementById('chat-history');
 const scroller = document.getElementById('chat-scroll');
-const intro = document.getElementById('chat-intro');
+const welcome = document.getElementById('chat-welcome');
+const welcomeForm = document.getElementById('chat-welcome-form');
+const thread = document.getElementById('chat-thread');
+const followUp = document.getElementById('chat-follow-up');
+const noticeBar = document.getElementById('chat-notice-bar');
 const titleRotation = document.getElementById('chat-title-rotation');
-const examples = document.getElementById('chat-examples');
 const suggestions = document.getElementById('chat-suggestions');
 const reset = document.getElementById('chat-reset');
 const closer = document.getElementById('chat-close');
 const progress = document.getElementById('chat-progress');
-const privacy = document.getElementById('chat-privacy');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const officialSite = 'https://www.city.abiko.chiba.jp/';
 const connection = document.querySelector('meta[name="abiko-chat-endpoint"]');
@@ -128,6 +123,7 @@ let language = 'ja';
 let searchData;
 let previousTopic;
 let previousQuestion;
+let previousLanguage;
 let quotaUntil = 0;
 let pending;
 let titleTimer;
@@ -149,7 +145,6 @@ function write(node, text, lang, readings = []) {
 }
 
 function updatePreferences() {
-  root.dataset.textSize = size.value;
   root.querySelectorAll('[data-chat-written]').forEach(node => {
     const { text, lang, readings } = registeredText.get(node);
     writeWithRuby(node, text, ruby.checked && lang === 'ja', readings);
@@ -167,7 +162,7 @@ function refreshTitle() {
     writeWithRuby(titleRotation, copy[lang].title, ruby.checked && lang === 'ja');
   };
   show();
-  if (reduceMotion.matches || intro.hidden || document.hidden) return;
+  if (reduceMotion.matches || welcome.hidden || document.hidden) return;
   titleTimer = setInterval(() => {
     index = (index + 1) % langs.length;
     show();
@@ -188,7 +183,7 @@ function translate() {
   closer.setAttribute('aria-label', messages.close);
   scroller.setAttribute('aria-label', messages.conversation);
   question.placeholder = messages.placeholder;
-  write(privacy, api ? messages.privacy : messages.sourcePrivacy, language);
+  updateSendLabel();
   suggestions.replaceChildren(...messages.suggestions.map(text => {
     const button = element('button', 'chat-suggestion');
     write(button, text, language);
@@ -199,14 +194,35 @@ function translate() {
     });
     return button;
   }));
-  simple.disabled = language !== 'ja';
   refreshTitle();
 }
 
-function showPending(value) {
-  send.disabled = selector.disabled = value;
+function updateSendLabel() {
+  const messages = copy[language];
+  write(sendLabel, welcome.hidden ? messages.send : messages.ask, language);
+}
+
+function updateSend() {
+  send.disabled = Boolean(pending) || !question.value.trim();
+}
+
+function setStage(stage) {
+  const isWelcome = stage === 'welcome';
+  root.dataset.stage = stage;
+  (isWelcome ? welcomeForm : followUp).append(form);
+  welcome.hidden = noticeBar.hidden = !isWelcome;
+  thread.hidden = followUp.hidden = reset.hidden = isWelcome;
+  if (isWelcome) form.setAttribute('aria-describedby', 'chat-notice');
+  else form.removeAttribute('aria-describedby');
+  updateSendLabel();
+}
+
+function showPending(value, lang = language) {
+  selector.disabled = value;
+  updateSend();
   suggestions.querySelectorAll('button').forEach(button => { button.disabled = value; });
-  write(progress, value ? copy[language].loading : '', language);
+  progress.lang = lang;
+  write(progress, value ? copy[lang].loading : '', lang);
 }
 
 function scrollAfter() {
@@ -290,8 +306,8 @@ async function addReply(result, lang, signal) {
   const speaker = element('h2', 'chat-speaker');
   const image = document.createElement('img');
   image.src = avatar;
-  image.width = 26;
-  image.height = 26;
+  image.width = 54;
+  image.height = 54;
   image.alt = '';
   const name = element('span', '', 'ぬまぴょん');
   name.lang = 'ja';
@@ -304,12 +320,13 @@ async function addReply(result, lang, signal) {
   if (result.status === 'answer') {
     turn.setAttribute('aria-busy', 'true');
     for (const paragraph of result.paragraphs) {
+      const content = lang === 'ja' ? withNumaEnding(paragraph.text) : paragraph.text;
       const text = element('p', 'chat-answer-text');
       reply.append(text);
-      await reveal(text, paragraph.text, signal);
+      await reveal(text, content, signal);
       if (signal.aborted) return;
       const words = element('span');
-      write(words, paragraph.text, lang, paragraph.readings ?? []);
+      write(words, content, lang, paragraph.readings ?? []);
       text.replaceChildren(words);
       for (const id of new Set(paragraph.sourceIds)) {
         const source = sources.find(document => document.id === id);
@@ -345,8 +362,8 @@ function loadJson(path) {
 async function searchLocally(text) {
   if (!searchData) {
     searchData = Promise.all([
-      loadJson('assets/data/abiko-chat-sources.json?v=20261204-2'),
-      loadJson('assets/data/abiko-chat-council.json').catch(() => null),
+      loadJson('assets/data/abiko-chat-sources.json?v=20261204-3'),
+      loadJson('assets/data/abiko-chat-council.json?v=20261204-3').catch(() => null),
     ]).catch(error => { searchData = undefined; throw error; });
   }
   const [catalog, council] = await searchData;
@@ -379,12 +396,19 @@ async function ask(text, lang, signal) {
 
 selector.addEventListener('change', () => {
   language = Object.hasOwn(copy, selector.value) ? selector.value : 'ja';
+  previousLanguage = undefined;
   translate();
 });
-size.addEventListener('change', updatePreferences);
+sizeButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    root.dataset.textSize = button.dataset.chatSize;
+    sizeButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  });
+});
 ruby.addEventListener('change', updatePreferences);
 reduceMotion.addEventListener('change', refreshTitle);
 document.addEventListener('visibilitychange', refreshTitle);
+question.addEventListener('input', updateSend);
 
 question.addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
@@ -396,14 +420,19 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   const text = question.value.trim();
   if (pending || !text) return;
-  const lang = language;
+  const lang = detectQuestionLanguage(text, previousLanguage ?? language);
+  previousLanguage = lang;
   const controller = new AbortController();
   pending = controller;
-  intro.hidden = examples.hidden = true;
+  if (!welcome.hidden) {
+    const wasEditing = document.activeElement === question;
+    setStage('conversation');
+    (wasEditing ? question : scroller).focus({ preventScroll: true });
+  }
   clearInterval(titleTimer);
   addQuestion(text, lang);
   question.value = '';
-  showPending(true);
+  showPending(true, lang);
   try {
     const result = await ask(text, lang, controller.signal);
     if (controller.signal.aborted) return;
@@ -426,13 +455,13 @@ form.addEventListener('submit', async event => {
 reset.addEventListener('click', () => {
   pending?.abort();
   pending = undefined;
-  showPending(false);
   history.replaceChildren();
-  previousTopic = previousQuestion = undefined;
+  previousTopic = previousQuestion = previousLanguage = undefined;
   question.value = '';
-  intro.hidden = examples.hidden = false;
+  setStage('welcome');
+  showPending(false);
   refreshTitle();
-  question.focus();
+  question.focus({ preventScroll: true });
 });
 
 function closeChat(event) {
@@ -451,5 +480,5 @@ closer.addEventListener('click', closeChat);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && document.documentElement.classList.contains('chat-embedded')) closeChat(event);
 });
-send.disabled = false;
+updateSend();
 translate();
