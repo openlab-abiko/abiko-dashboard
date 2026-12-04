@@ -27,7 +27,7 @@ const copy = {
     providers: { city: '我孫子市', prefecture: '千葉県', national: '国の機関' },
   },
   en: {
-    title: 'Ask AI about Abiko',
+    title: 'Ask Numapyon AI about Abiko',
     intro: 'Ask about life and local services in Abiko using official government information.',
     close: 'Close chat', size: 'Text size', normal: 'Standard', large: 'Large', largest: 'Extra large', conversation: 'Conversation', question: 'Enter your question',
     placeholder: 'What would you like to know about Abiko?',
@@ -49,7 +49,7 @@ const copy = {
     providers: { city: 'Abiko City', prefecture: 'Chiba Prefecture', national: 'National government' },
   },
   'zh-CN': {
-    title: '向 AI 了解我孙子市',
+    title: '向 Numapyon AI 咨询我孙子市',
     intro: '根据政府和地方政府的公开资料，为您介绍我孙子市的生活手续和市政信息。',
     close: '关闭聊天', size: '字号', normal: '标准', large: '大', largest: '特大', conversation: '聊天内容', question: '输入您的问题',
     placeholder: '您想了解我孙子市的什么？',
@@ -71,7 +71,7 @@ const copy = {
     providers: { city: '我孙子市', prefecture: '千叶县', national: '日本政府机构' },
   },
   ne: {
-    title: 'अबिकोबारे AI लाई सोध्नुहोस्',
+    title: 'अबिकोबारे Numapyon AI लाई सोध्नुहोस्',
     intro: 'सरकार र स्थानीय निकायका सार्वजनिक स्रोतबाट अबिको नगरका सेवा र प्रशासनबारे जानकारी पाउनुहोस्।',
     close: 'च्याट बन्द गर्नुहोस्', size: 'अक्षरको आकार', normal: 'सामान्य', large: 'ठूलो', largest: 'अति ठूलो', conversation: 'कुराकानी', question: 'प्रश्न लेख्नुहोस्',
     placeholder: 'अबिकोबारे के जान्न चाहनुहुन्छ?',

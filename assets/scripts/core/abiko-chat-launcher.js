@@ -6,14 +6,14 @@
 
   const scriptUrl = new URL(document.currentScript.src);
   const chatUrl = new URL('../../../ask.html', scriptUrl);
-  const avatar = new URL('../../images/chat/numapyon.webp', scriptUrl);
+  const avatar = new URL('../../images/chat/numapyon.webp?v=20261204-4', scriptUrl);
   const version = scriptUrl.searchParams.get('v');
-  if (version) avatar.searchParams.set('v', version);
-  const label = '我孫子のことをぬまぴょんAIに聞く';
+  const label = 'ぬまぴょんAIに聞く';
   const shortLabel = 'ぬまぴょんに聞く';
   const launcher = document.createElement('a');
   launcher.className = 'abiko-chat-float';
   launcher.href = chatUrl.href;
+  launcher.title = label;
   launcher.innerHTML = '<img class="abiko-chat-float-icon" alt="" width="32" height="32"><span class="abiko-chat-float-label"></span><span class="abiko-chat-float-short"></span>';
   launcher.querySelector('img').src = avatar.href;
   launcher.querySelector('.abiko-chat-float-label').textContent = label;
@@ -21,21 +21,22 @@
   pageControls.classList.add('abiko-action-bar');
   pageControls.prepend(launcher);
 
-  let compact;
-  const update = () => {
-    const next = scrollY > 140;
-    if (next === compact) return;
-    compact = next;
-    pageControls.classList.toggle('is-compact', compact);
-    launcher.title = compact ? shortLabel : label;
-  };
-  addEventListener('scroll', update, { passive: true });
-  update();
+  const backToTop = pageControls.querySelector('#v39BackToTop');
+  if (backToTop) {
+    const syncControls = () => {
+      const compact = backToTop.classList.contains('v39-visible');
+      pageControls.classList.toggle('is-compact', compact);
+      launcher.title = compact ? shortLabel : label;
+    };
+    new MutationObserver(syncControls).observe(backToTop, { attributeFilter: ['class'] });
+    syncControls();
+  }
 
   const dialog = document.createElement('dialog');
   if (typeof dialog.showModal !== 'function') return;
+  const dialogTitle = '我孫子のことをぬまぴょんAIに聞く';
   dialog.className = 'abiko-chat-dialog';
-  dialog.setAttribute('aria-label', label);
+  dialog.setAttribute('aria-label', dialogTitle);
   document.body.append(dialog);
   launcher.setAttribute('aria-haspopup', 'dialog');
 
@@ -53,7 +54,7 @@
     event.preventDefault();
     if (!frame) {
       frame = document.createElement('iframe');
-      frame.title = label;
+      frame.title = dialogTitle;
       const embeddedUrl = new URL(chatUrl);
       embeddedUrl.searchParams.set('dialog', '1');
       if (version) embeddedUrl.searchParams.set('v', version);

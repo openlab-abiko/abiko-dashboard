@@ -1,6 +1,9 @@
-.v39-fab-group.abiko-action-bar {
+body .v39-fab-group.abiko-action-bar {
   --abiko-action-width: 106px;
   --abiko-action-height: 52px;
+  inset-inline: 0 !important;
+  width: max-content;
+  margin-inline: auto;
   gap: 0 !important;
   align-items: stretch !important;
   border: 1px solid #135e47;
@@ -71,6 +74,7 @@ body .v39-fab-group.abiko-action-bar > :is(.abiko-chat-float, #v39BackToTop, #me
 
 .abiko-chat-float-label {
   min-width: 0;
+  font-size: clamp(.9rem, 4vw, 1rem);
   text-wrap: balance;
 }
 
@@ -105,7 +109,7 @@ body .v39-fab-group.abiko-action-bar.is-compact > :is(.abiko-chat-float, #v39Bac
 }
 
 @media (max-width: 570px) {
-  .v39-fab-group.abiko-action-bar { --abiko-action-width: 84px; --abiko-action-height: 55px; }
+  body .v39-fab-group.abiko-action-bar { --abiko-action-width: 84px; --abiko-action-height: 55px; }
   .abiko-action-bar.is-compact .abiko-chat-float-short { font-size: .64rem; }
 }
 

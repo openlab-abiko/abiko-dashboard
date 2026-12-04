@@ -17,6 +17,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "abiko-dashboard/"
 ASK = PREFIX + "ask.html"
 CHAT_TITLE = "我孫子のことをぬまぴょんAIに聞く"
+TRANSLATED_TITLES = {
+    "en": "Ask Numapyon AI about Abiko",
+    "zh-CN": "向 Numapyon AI 咨询我孙子市",
+    "ne": "अबिकोबारे Numapyon AI लाई सोध्नुहोस्",
+}
+LAUNCH_TITLE = "ぬまぴょんAIに聞く"
 SHORT_TITLE = "ぬまぴょんに聞く"
 SOURCE = {
     "id": "waste-calendar",
@@ -82,6 +88,10 @@ def check_pages(browser, base, reports):
             ("zh-CN", "怎样旁听市议会会议？", "以下是与您的问题相关的资料。"),
             ("ne", "फोहोर सङ्कलनको तालिका कहाँ हेर्न सकिन्छ?", "यी स्रोतहरू तपाईंको प्रश्नसँग सम्बन्धित छन्।"),
         ]:
+            page.locator("#chat-language").select_option(language)
+            expect(page.get_by_role("heading", name=TRANSLATED_TITLES[language], exact=True)).to_be_visible()
+            expect(page.locator("#chat-title-rotation")).to_have_text(TRANSLATED_TITLES[language])
+            page.locator("#chat-language").select_option("ja")
             page.get_by_role("textbox", name="質問を入力").fill(sample)
             page.get_by_role("button", name="聞いてみる").click()
             expect(page.get_by_text(response)).to_be_visible()
@@ -135,7 +145,7 @@ def check_api_view(browser, base, html, reports):
 
     page.route(endpoint, api)
     page.goto(base + ASK)
-    expect(page.locator("#chat-title-rotation")).to_have_text("Ask AI about Abiko", timeout=4500)
+    expect(page.locator("#chat-title-rotation")).to_have_text(TRANSLATED_TITLES["en"], timeout=4500)
     question = page.get_by_role("textbox", name="質問を入力")
     expect(question).to_have_attribute("placeholder", "児童手当の申請は？", timeout=4500)
     page.get_by_role("button", name="特大", exact=True).click()
@@ -189,18 +199,36 @@ def check_overlay(browser, base, reports):
         url = base + PREFIX + "index.html"
         page.goto(url)
         bar = page.locator(".v39-fab-group.abiko-action-bar")
-        full_launcher = bar.get_by_role("link", name=CHAT_TITLE, exact=True)
+        full_launcher = bar.get_by_role("link", name=LAUNCH_TITLE, exact=True)
         expect(full_launcher).to_be_visible()
         full_width = full_launcher.bounding_box()["width"]
+        assert full_width == {320: 202, 390: 272, 768: 276, 1440: 276}[width]
+        full_bar = bar.bounding_box()
+        assert abs(2 * full_bar["x"] + full_bar["width"] - width) < 1, full_bar
+        assert full_launcher.locator(".abiko-chat-float-label").evaluate(
+            "(label) => parseFloat(getComputedStyle(label).fontSize) >= 14"
+        )
         back_to_top = bar.locator("#v39BackToTop")
         menu = bar.locator("#menuToggle")
         expect(back_to_top).not_to_be_visible()
         assert full_launcher.bounding_box()["height"] == menu.bounding_box()["height"]
-        page.evaluate("window.scrollTo({top: 500, behavior: 'instant'})")
+        if reports:
+            bar.screenshot(path=reports / f"abiko-action-bar-full-{width}.png", animations="disabled")
+        for y in (220, 360):
+            page.evaluate("""async (y) => {
+                window.scrollTo({top: y, behavior: 'instant'});
+                await new Promise(requestAnimationFrame);
+                await new Promise(requestAnimationFrame);
+            }""", y)
+            expect(full_launcher).to_be_visible()
+            expect(back_to_top).not_to_be_visible()
+        page.evaluate("window.scrollTo({top: 361, behavior: 'instant'})")
         launcher = bar.get_by_role("link", name=SHORT_TITLE, exact=True)
         expect(launcher).to_be_visible()
         expect(back_to_top).to_be_visible()
         chat_box, top_box, menu_box = [control.bounding_box() for control in (launcher, back_to_top, menu)]
+        compact_bar = bar.bounding_box()
+        assert abs(2 * compact_bar["x"] + compact_bar["width"] - width) < 1, compact_bar
         assert chat_box["width"] < full_width
         assert chat_box["x"] >= 0 and menu_box["x"] + menu_box["width"] <= width
         for first, second in [(chat_box, top_box), (top_box, menu_box)]:
