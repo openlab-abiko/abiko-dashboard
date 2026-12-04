@@ -4,7 +4,7 @@
 
 回答の言語は質問の文字と表現から日本語、英語、中国語、ネパール語のいずれかに判定します。短い漢字だけの入力など、言語を判定しにくい場合は直前の質問や画面の言語を参考にします。Language メニューは画面表示を切り替えます。日本語の回答はぬまぴょんの口調で案内します。文字サイズは標準・大・特大のボタンで選び、やさしい日本語とふりがなも利用できます。画面と資料検索は GitHub Pages 上で動き、回答の生成は Cloudflare Workers AI が処理します。
 
-ぬまぴょんは、手賀沼のヨシのかげにすむなまずの創作キャラクターです。岸辺で平将門の物語を聞いたことから我孫子の昔と今に興味を持ち、市の資料を集める案内役になりました。「ヌマぴょんって何？」などと尋ねると、創作設定として自己紹介します。
+ぬまぴょんは、手賀沼のヨシのかげにすむなまずのキャラクターです。岸辺で平将門の物語を聞いたことから我孫子の昔と今に興味を持ち、市の資料を集める案内役になりました。「ぬまぴょんって誰？」「おまえだれ？」などと尋ねると自己紹介します。
 
 ## 資料の対象
 
@@ -51,7 +51,9 @@ npx wrangler@4.170.0 deploy --config workers/abiko-chat/wrangler.toml
 
 生成された Worker URL の末尾に `/ask` を付け、[ask.html](../ask.html) の `abiko-chat-endpoint` メタタグに入力します。配信元を変える場合はメタタグの `data-site-origin` と [wrangler.toml](../workers/abiko-chat/wrangler.toml) の `ALLOWED_ORIGINS` を更新します。ローカル起動では関連資料を検索できます。AI接続の認証は Worker のバインディングで行われます。ブラウザにAPIキーを配布する設定はありません。
 
-現在のモデルは Qwen 3.8 27B（`@cf/qwen/qwen3.8-27b`）です。水質やリサイクルセンター事業費の数値比較には推論設定 `medium` を使い、通常の案内には待ち時間と消費量を抑える `low` を使います。モデルや資料検索を変更した場合は、本番マージ前に4言語のAI回答で出典・数字・日付と原資料の対応を確認します。利用量は Cloudflare ダッシュボードで確認できます。Workers Free の日次枠を使い切った場合、次の日本時間午前9時までAI回答が停止し、引き続き資料を案内します。Cloudflareの混雑や一時的な通信障害には別の表示を使います。[Cloudflareの料金と上限](https://developers.cloudflare.com/workers-ai/platform/pricing/) [Workers AIのエラーコード](https://developers.cloudflare.com/workers-ai/platform/errors/)
+現在のモデルは Qwen 3.8 27B（`@cf/qwen/qwen3.8-27b`）です。水質やリサイクルセンター事業費の数値比較には推論設定 `medium` を使い、通常の案内には待ち時間と消費量を抑える `low` を使います。モデルや資料検索を変更した場合は、本番マージ前に4言語のAI回答で出典・数字・日付と原資料の対応を確認します。利用量は Cloudflare ダッシュボードで確認できます。
+
+Workers Free の日次枠を使い切った場合、ぬまぴょんが再開日時を日本時間で伝えます。枠は毎日午前9時に回復します。自己紹介や人口などの確認済みの回答と、関連資料の案内は利用できます。無料枠での試験運用と、寄付によって有料枠を検討できる可能性もこのときに案内します。Cloudflareの混雑や短時間の送信制限には、それぞれの状況に応じた案内を表示します。[Cloudflareの料金と上限](https://developers.cloudflare.com/workers-ai/platform/pricing/) [Workers AIのエラーコード](https://developers.cloudflare.com/workers-ai/platform/errors/)
 
 ぬまぴょんの画像はこのチャット用に生成した素材です。初回画面、回答欄、フローティングボタンで同じ画像を使用しています。
 

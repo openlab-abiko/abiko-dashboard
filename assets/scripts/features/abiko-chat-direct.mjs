@@ -2,6 +2,7 @@ import { isTrustedSource } from './abiko-chat-search.mjs?v=20261204-3';
 
 const numapyon = /[ぬヌ][まマ][ぴピ][ょョ][んン](?: *ai)?|\bnumapyon(?: ai)?\b|नुमाप्योन(?: ai)?/iu;
 const identity = /^(?:(?:って|は|とは)?(?:何者|何|なに|誰|だれ)(?:なの|ですか)?|とは|の(?:自己紹介|プロフィール|設定|由来)(?:を?教えて(?:ください)?)?|と平?将門の関係(?:は)?|(?:what|who)(?: is|'s)|是谁|是什么|是誰|是什麼|(?:भनेको )?के हो|को हो|को परिचय)?$/u;
+const asksWhoYouAre = /^(?:(?:おまえ|お前|きみ|君|あなた|あんた)(?:は|って)?[、, ]*(?:誰|だれ|何者|どなた)(?:だ|なの|ですか)?|自己紹介(?:して(?:ください)?)?|(?:who|what) are you|你是[谁誰]|你是什[么麼]|तिमी को हौ|तपाईं को हुनुहुन्छ)$/u;
 const populationQuestions = [
   /^(?:(?:千葉県)?我孫子市?の?|市の)?(?:(?:いま|今|現在|最新)の?)?(?:総)?人口(?:は|って|を)?(?:(?:何人|ど(?:れ|の)くらい)(?:ですか)?|教えて(?:ください)?|知りたい)?$/u,
   /^(?:what(?:'s| is) (?:the )?)?(?:abiko(?: city)?(?:'s)? )?(?:(?:current|latest) )?population(?: (?:of|in) abiko(?: city)?)?(?: now)?$/u,
@@ -12,19 +13,19 @@ const populationQuestions = [
 const certificateQuestion = /^(?:(?:我孫子市?|市)(?:で|の))?住民票(?:の写し)?(?:は|って)?(?:どこ(?:で|に)?|どちらで)(?:取(?:れる|れますか|る)|もらえ(?:る|ますか)|請求できますか)?$/u;
 
 const profiles = {
-  ja: 'ぼくは、手賀沼のヨシのかげにすむなまず、ぬまぴょんだヌマ。ある晩、岸辺で釣り人が語る平将門の物語を聞いて、我孫子の昔と今を調べるのが好きになったヌマ。かぶとに見える頭のひれが目印で、今は市の資料を集めて、みんなの「どうなってる？」に答えているヌマ。これは、ぬまぴょんの創作設定だヌマ。',
-  en: 'I’m Numapyon, a catfish who lives among the reeds of Lake Teganuma. One evening I heard an angler tell the story of Taira no Masakado, and I grew curious about Abiko’s past and present. Look for my helmet-shaped fin. These days I look through public records to help you find out what’s happening in Abiko. This is my fictional backstory.',
-  'zh-CN': '我是 Numapyon，一条住在手贺沼芦苇丛里的鲶鱼。一天晚上，我听岸边钓鱼的人讲起平将门的故事，从此对我孙子市的过去和现在产生了兴趣。像头盔一样的鱼鳍是我的标志。现在我查找市政府的公开资料，帮大家了解我孙子市。这是我的虚构角色故事。',
-  ne: 'म नुमाप्योन हुँ, तेगानुमा तालको नर्कटबीच बस्ने क्याटफिस। एक साँझ किनारमा माछा मार्ने एक जनाबाट ताइरा नो मासाकादोको कथा सुनेपछि मलाई अबिकोको विगत र वर्तमान जान्न मन लाग्यो। टाउकोमा टोपजस्तो देखिने पखेटा मेरो चिनारी हो। अहिले म नगरका सार्वजनिक कागजात हेरेर तपाईंका प्रश्नको उत्तर खोज्छु। यो मेरो काल्पनिक कथा हो।',
+  ja: 'ぼくは、手賀沼のヨシのかげにすむなまず、ぬまぴょんだヌマ。ある晩、岸辺で釣り人が語る平将門の物語を聞いて、我孫子の昔と今を調べるのが好きになったヌマ。かぶとに見える頭のひれが目印で、今は市の資料を集めて、みんなの「どうなってる？」に答えているヌマ。',
+  en: 'I’m Numapyon, a catfish who lives among the reeds of Lake Teganuma. One evening I heard an angler tell the story of Taira no Masakado, and I grew curious about Abiko’s past and present. Look for my helmet-shaped fin. These days I look through public records to help you find out what’s happening in Abiko.',
+  'zh-CN': '我是 Numapyon，一条住在手贺沼芦苇丛里的鲶鱼。一天晚上，我听岸边钓鱼的人讲起平将门的故事，从此对我孙子市的过去和现在产生了兴趣。像头盔一样的鱼鳍是我的标志。现在我查找市政府的公开资料，帮大家了解我孙子市。',
+  ne: 'म नुमाप्योन हुँ, तेगानुमा तालको नर्कटबीच बस्ने क्याटफिस। एक साँझ किनारमा माछा मार्ने एक जनाबाट ताइरा नो मासाकादोको कथा सुनेपछि मलाई अबिकोको विगत र वर्तमान जान्न मन लाग्यो। टाउकोमा टोपजस्तो देखिने पखेटा मेरो चिनारी हो। अहिले म नगरका सार्वजनिक कागजात हेरेर तपाईंका प्रश्नको उत्तर खोज्छु।',
 };
-const simpleProfile = 'ぼくは手賀沼にすむなまず、ぬまぴょんだヌマ。平将門のお話を聞いて、我孫子の昔のことや今のことを調べるようになったヌマ。みんなが知りたいことを、市の資料から探すヌマ。ぬまぴょんのお話は、作ったお話だヌマ。';
-const profileReadings = [{ word: '平将門', reading: 'たいらのまさかど' }, { word: '創作設定', reading: 'そうさくせってい' }];
+const simpleProfile = 'ぼくは手賀沼にすむなまず、ぬまぴょんだヌマ。平将門のお話を聞いて、我孫子の昔のことや今のことを調べるようになったヌマ。みんなが知りたいことを、市の資料から探すヌマ。';
+const profileReadings = [{ word: '平将門', reading: 'たいらのまさかど' }];
 const populationReadings = [{ word: '人口', reading: 'じんこう' }, { word: '住民基本台帳', reading: 'じゅうみんきほんだいちょう' }];
 
 export function directAnswerTopic(question) {
   const text = question.normalize('NFKC').toLowerCase().trim().replace(/^[「『]+|[？?！!。．.」』]+$/gu, '').replace(/\s+/gu, ' ').trim();
   const name = text.match(numapyon);
-  if (name && identity.test(text.replace(numapyon, '').trim())) return 'numapyon';
+  if (asksWhoYouAre.test(text) || (name && identity.test(text.replace(numapyon, '').trim()))) return 'numapyon';
   const query = name?.index === 0 ? text.slice(name[0].length).replace(/^[\s、,:]+/u, '') : text;
   if (populationQuestions.some(pattern => pattern.test(query)) || /^(?:我孫子市(?:には|に))?何人(?:が)?住んで(?:る|いる)(?:の|んですか)?$/u.test(query)) return 'population';
   if (certificateQuestion.test(query)) return 'certificates';

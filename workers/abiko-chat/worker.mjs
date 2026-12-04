@@ -8,6 +8,7 @@ const model = '@cf/qwen/qwen3.8-27b';
 const maxRequestBytes = 4096;
 const excerptMaxAge = 15 * 60 * 1000;
 const officialExcerpts = new Map();
+let dailyQuotaResetAt = 0;
 
 const policy = [
   'You are an independent guide to the Japanese municipality Abiko City (我孫子市), Chiba.',
@@ -250,6 +251,9 @@ export default {
       });
     }
     if (!env.AI) return reply({ status: 'unavailable', ...related() }, 503);
+    if (Date.now() < dailyQuotaResetAt) {
+      return reply({ status: 'quota', resetAt: new Date(dailyQuotaResetAt).toISOString(), ...related() }, 429);
+    }
     if (env.CHAT_RATE_LIMIT) {
       const key = request.headers.get('CF-Connecting-IP') || 'unknown';
       const { success } = await env.CHAT_RATE_LIMIT.limit({ key });
@@ -302,6 +306,7 @@ export default {
       answer = validatedAnswer(result, sources);
     } catch (error) {
       const state = quotaStatus(error);
+      if (state.status === 'quota') dailyQuotaResetAt = Date.parse(state.resetAt);
       return reply({ ...state, ...related() }, state.status === 'quota' ? 429 : 503);
     }
 

@@ -1,6 +1,6 @@
 import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261204-3';
 import { detectQuestionLanguage, withNumaEnding } from './abiko-chat-language.mjs?v=20261204-7';
-import { directAnswer, directAnswerTopic } from './abiko-chat-direct.mjs?v=20261204-7';
+import { directAnswer, directAnswerTopic } from './abiko-chat-direct.mjs?v=20261204-8';
 import { writeWithRuby } from './abiko-chat-ruby.mjs';
 
 const japaneseTitle = ['我孫子のことを', 'ぬまぴょんAIに聞く'];
@@ -21,7 +21,9 @@ const copy = {
     out_of_scope: '我孫子市に関することを案内するヌマ。市内での暮らしや市政について聞いてヌマ。',
     insufficient: '確認できた資料だけでは答えがわからなかったヌマ。関連資料や公式サイトを確認してヌマ。',
     unavailable: '今はAI回答に接続できないヌマ。関連資料や公式サイトを確認してヌマ。',
-    quota: '無料利用枠に達したヌマ。次の午前9時（日本時間）にAI回答を再開するヌマ。関連資料は引き続き探せるヌマ。',
+    quota: '今日のAIの無料利用枠を使い切ったヌマ。{reset}（日本時間）にAIの回答を再開するヌマ。人口などの確認済みの情報や関連資料は引き続き案内できるヌマ。',
+    quotaReset: '次の午前9時',
+    quotaSupport: 'いまは実験的に無料枠で運営しているヌマ。寄付で応援してもらえたら、有料枠も使えるようになるかもしれないヌマ。',
     rate: '短時間の質問が上限に達したヌマ。少し時間をおいてから試してヌマ。',
     invalid: '500文字以内で質問を入力してヌマ。',
     visit: '我孫子市公式サイト',
@@ -43,7 +45,9 @@ const copy = {
     out_of_scope: 'This guide is for Abiko City. Please ask about local services, life in the city or city government.',
     insufficient: 'The available sources did not confirm an answer. Please check the related sources or the city website.',
     unavailable: 'AI answers are temporarily unavailable. You can still check the related sources and city website.',
-    quota: 'The free limit has been reached. AI answers resume at the next 9 a.m. Japan time. You can still search for sources.',
+    quota: 'I’ve used today’s free AI allowance. The next reset is {reset} (Japan time). I can still share confirmed information and related sources.',
+    quotaReset: 'the next 9 a.m.',
+    quotaSupport: 'This service is an experiment running on the free tier. Support through donations might help make a paid allowance possible.',
     rate: 'Too many questions in a short time. Please wait a moment and try again.',
     invalid: 'Please enter a question of up to 500 characters.',
     visit: 'Abiko City official website',
@@ -65,7 +69,9 @@ const copy = {
     out_of_scope: '这里只提供与我孙子市有关的信息。欢迎询问当地生活、服务或市政事务。',
     insufficient: '根据现有资料无法确认答案。请查看相关资料或市政府官网。',
     unavailable: 'AI 暂时无法回答。您仍可查看相关资料或市政府官网。',
-    quota: '免费额度已用完。AI 将于下一次日本时间上午 9 点恢复回答。您仍可查找相关资料。',
+    quota: '今天的 AI 免费额度已用完。AI 将于{reset}（日本时间）恢复回答。您仍可查看已核实的信息和相关资料。',
+    quotaReset: '下一次上午9时',
+    quotaSupport: '这项服务目前使用免费额度试运行。您的捐助或许能帮助我们使用付费额度。',
     rate: '短时间内提问次数过多。请稍后再试。',
     invalid: '请输入不超过 500 个字符的问题。',
     visit: '我孙子市官方网站',
@@ -87,7 +93,9 @@ const copy = {
     out_of_scope: 'यहाँ अबिको नगरसम्बन्धी जानकारी दिइन्छ। स्थानीय जीवन, सेवा वा नगर प्रशासनबारे सोध्नुहोस्।',
     insufficient: 'उपलब्ध स्रोतबाट उत्तर पुष्टि गर्न सकिएन। सम्बन्धित स्रोत वा नगरको आधिकारिक वेबसाइट हेर्नुहोस्।',
     unavailable: 'अहिले AI को उत्तर उपलब्ध छैन। सम्बन्धित स्रोत वा नगरको आधिकारिक वेबसाइट हेर्न सक्नुहुन्छ।',
-    quota: 'निःशुल्क सीमा सकिएको छ। जापानको समयअनुसार अर्को बिहान ९ बजे AI को उत्तर फेरि उपलब्ध हुनेछ। स्रोत खोज्न भने सकिन्छ।',
+    quota: 'आजको निःशुल्क AI कोटा सकिएको छ। {reset} (जापानको समय) मा AI का उत्तर फेरि उपलब्ध हुनेछन्। पुष्टि भएका जानकारी र सम्बन्धित स्रोत भने हेर्न सक्नुहुन्छ।',
+    quotaReset: 'अर्को बिहान ९ बजे',
+    quotaSupport: 'यो सेवा निःशुल्क कोटामा परीक्षणका रूपमा चलिरहेको छ। दानबाट सहयोग पाएमा सशुल्क कोटा पनि प्रयोग गर्न सकिने हुन सक्छ।',
     rate: 'छोटो समयमा धेरै प्रश्न सोधिएका छन्। केही बेर पर्खेर फेरि प्रयास गर्नुहोस्।',
     invalid: 'कृपया ५०० अक्षरसम्मको प्रश्न लेख्नुहोस्।',
     visit: 'अबिको नगरको आधिकारिक वेबसाइट',
@@ -338,6 +346,8 @@ async function reveal(node, text, duration, signal) {
 
 async function addReply(result, lang, signal) {
   const messages = copy[lang];
+  const followReply = isNearEnd();
+  const animate = result.status === 'answer' && !result.direct && !reduceMotion.matches && !document.hidden;
   const turn = element('article', 'chat-reply');
   turn.lang = lang;
   const speaker = element('h2', 'chat-speaker');
@@ -352,6 +362,7 @@ async function addReply(result, lang, signal) {
   const reply = element('div', 'chat-reply-body');
   turn.append(speaker, reply);
   history.append(turn);
+  if (animate && followReply) scrollAfter();
   const sources = Array.isArray(result.sources) ? result.sources.filter(isTrustedSource) : [];
   const sourceNumbers = new Map(sources.map((item, index) => [item.id, index + 1]));
   if (result.status === 'answer') {
@@ -361,8 +372,9 @@ async function addReply(result, lang, signal) {
       const content = lang === 'ja' ? withNumaEnding(paragraph.text) : paragraph.text;
       const text = element('p', 'chat-answer-text');
       reply.append(text);
-      if (!result.direct) await reveal(text, content, paragraphDuration, signal);
+      if (animate) await reveal(text, content, paragraphDuration, signal);
       if (signal.aborted) return;
+      const followParagraph = animate && isNearEnd();
       const words = element('span');
       write(words, content, lang, paragraph.readings ?? []);
       text.replaceChildren(words);
@@ -373,16 +385,28 @@ async function addReply(result, lang, signal) {
         citation.setAttribute('aria-label', messages.sources + ' ' + sourceNumbers.get(id) + ' ' + source.title);
         text.append(' ', citation);
       }
+      if (followParagraph) scrollAfter();
     }
     turn.removeAttribute('aria-busy');
   } else {
     const key = result.status === 'sources' ? 'sourceMode' : result.needsDetail ? 'clarify' : result.status;
-    const text = element('p', 'chat-answer-text');
-    write(text, messages[key] || messages.unavailable, lang);
-    reply.append(text);
+    const lines = [messages[key] || messages.unavailable];
+    if (result.status === 'quota') {
+      const resetAt = Date.parse(result.resetAt);
+      const reset = Number.isFinite(resetAt)
+        ? new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Tokyo' }).format(resetAt)
+        : messages.quotaReset;
+      lines[0] = messages.quota.replace('{reset}', reset);
+      lines.push(messages.quotaSupport);
+    }
+    for (const line of lines) {
+      const text = element('p', 'chat-answer-text');
+      write(text, line, lang);
+      reply.append(text);
+    }
   }
 
-  const follow = isNearEnd();
+  const follow = animate ? isNearEnd() : followReply;
   if (sources.length) reply.append(sourceList(sources, messages, result.status === 'answer', lang));
   if (['insufficient', 'unavailable', 'quota'].includes(result.status)) {
     reply.append(externalLink(officialSite, messages.visit + ' ↗', 'chat-official-link'));
@@ -426,7 +450,10 @@ async function ask(text, lang, signal) {
     if (answer) return answer;
   }
   if (!api) return searchLocally(text);
-  if (Date.now() < quotaUntil) return { ...await searchLocally(text), status: 'quota' };
+  if (Date.now() < quotaUntil) {
+    const related = await searchLocally(text).catch(() => ({}));
+    return { ...related, status: 'quota', resetAt: new Date(quotaUntil).toISOString() };
+  }
   try {
     const response = await fetch(api, {
       method: 'POST',

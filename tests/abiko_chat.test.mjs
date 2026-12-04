@@ -105,14 +105,15 @@ test('Numapyon backstory and dated city-wide facts bypass live fetching and infe
   }
   const simple = await worker.fetch(post('人口は？', 'ja', { simpleJapanese: true }), env).then(response => response.json());
   assert.match(simple.paragraphs[0].text, /市に住む人の記録/u);
-  for (const question of ['ヌマぴょんって何？', 'Who is Numapyon?', 'Numapyon是什么？', 'नुमाप्योन भनेको के हो?']) {
+  for (const question of ['ヌマぴょんって何？', 'おまえだれ？', 'ぬまぴょんって誰？', 'Who is Numapyon?', 'Who are you?', 'Numapyon是什么？', '你是谁？', 'नुमाप्योन भनेको के हो?']) {
     const result = await worker.fetch(post(question), env).then(response => response.json());
     assert.equal(result.topic, 'numapyon', question);
     assert.deepEqual(result.sources, []);
     assert.deepEqual(result.paragraphs[0].sourceIds, []);
   }
   const profile = await worker.fetch(post('ぬまぴょんとは？'), env).then(response => response.json());
-  assert.match(profile.paragraphs[0].text, /手賀沼.*なまず.*平将門.*創作設定/u);
+  assert.match(profile.paragraphs[0].text, /手賀沼.*なまず.*平将門.*市の資料/u);
+  assert.doesNotMatch(profile.paragraphs[0].text, /創作|設定/u);
   const certificate = await worker.fetch(post('住民票はどこで取れる？'), env).then(response => response.json());
   assert.equal(certificate.topic, 'certificates');
   assert.deepEqual(certificate.paragraphs[0].sourceIds, ['certificate-issue', 'certificate-convenience']);
@@ -164,7 +165,7 @@ test('everyday questions retrieve the right local and national evidence', () => 
   assert.equal(findSources(catalog, '大阪市の子ども医療費').status, 'out_of_scope');
 });
 
-test('Worker sends local sources, validates returned citations and separates quota errors', async context => {
+test('Worker sends local sources, validates returned citations and handles temporary outages', async context => {
   const network = context.mock.method(globalThis, 'fetch', async () => new Response('', { status: 503 }));
   const env = {
     ALLOWED_ORIGINS: origin,
@@ -225,15 +226,6 @@ test('Worker sends local sources, validates returned citations and separates quo
   assert.equal(misclassified.needsDetail, true);
   assert.ok(misclassified.sources.some(source => source.id === 'income-tax-city'));
 
-  env.AI.run = async () => { throw new Error('AiError: 3036: Account limited'); };
-  const exhausted = await worker.fetch(post('市議会の傍聴'), env);
-  const quota = await exhausted.json();
-  assert.equal(exhausted.status, 429);
-  assert.equal(quota.status, 'quota');
-  assert.ok(quota.sources.length > 0);
-  assert.ok(Date.parse(quota.resetAt) > Date.now());
-  assert.equal(new Date(quota.resetAt).getUTCHours(), 0);
-
   env.AI.run = async () => { throw new Error('AiError: 3040: Capacity temporarily exceeded'); };
   assert.equal((await worker.fetch(post('市議会の傍聴'), env).then(r => r.json())).status, 'unavailable');
 });
@@ -293,4 +285,35 @@ test('council names and agenda numbers retrieve verified, dated records', async 
   assert.equal(minutes.hostname, 'www.city.abiko.chiba.jp');
   assert.equal(minutes.pathname, '/shisei/shigikai/system.html');
   assert.ok([...council.records, ...council.references].every(isTrustedSource));
+});
+
+test('daily quota pauses generation until 09:00 Japan time and keeps direct answers available', async context => {
+  context.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-04T23:58:00Z') });
+  context.mock.method(globalThis, 'fetch', async () => new Response('', { status: 503 }));
+  const limited = context.mock.fn(async () => { throw new Error('AiError: 3036: Account limited'); });
+  const env = { ALLOWED_ORIGINS: origin, AI: { run: limited } };
+  for (const question of ['市議会の傍聴', '手賀沼の水質は？']) {
+    const response = await worker.fetch(post(question), env);
+    const quota = await response.json();
+    assert.equal(response.status, 429);
+    assert.equal(quota.status, 'quota');
+    assert.equal(quota.resetAt, '2026-12-05T00:00:00.000Z');
+    assert.ok(quota.sources.length);
+  }
+  for (const question of ['人口は？', 'おまえだれ？', 'ぬまぴょんって誰？']) {
+    const response = await worker.fetch(post(question), env);
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).direct, true);
+  }
+  assert.equal(limited.mock.callCount(), 1);
+
+  context.mock.timers.setTime(Date.parse('2026-12-05T00:00:00.000Z'));
+  const available = context.mock.fn(async () => ({
+    response: { status: 'answer', paragraphs: [{ text: '我孫子市議会の傍聴は市の案内を確認してヌマ。', sourceIds: ['council-observe'] }] },
+  }));
+  env.AI.run = available;
+  const resumed = await worker.fetch(post('市議会の傍聴'), env);
+  assert.equal(resumed.status, 200);
+  assert.equal((await resumed.json()).status, 'answer');
+  assert.equal(available.mock.callCount(), 1);
 });
