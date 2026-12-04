@@ -17,7 +17,7 @@ body .v39-fab-group.abiko-action-bar > :is(.abiko-chat-float, #v39BackToTop, #me
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .28rem;
+  gap: var(--abiko-action-gap, .28rem);
   flex: 0 0 auto !important;
   width: var(--abiko-action-item-width, var(--abiko-action-width)) !important;
   min-width: 0 !important;
@@ -45,7 +45,8 @@ body .v39-fab-group.abiko-action-bar > .abiko-chat-float {
 
 body .v39-fab-group.abiko-action-bar:not(.is-compact) > .abiko-chat-float {
   --abiko-action-item-width: min(276px, calc(100vw - var(--abiko-action-width) - 34px - env(safe-area-inset-right, 0px)));
-  --abiko-action-padding: .75rem;
+  --abiko-action-padding: .45rem;
+  --abiko-action-gap: .65rem;
 }
 
 body .v39-fab-group.abiko-action-bar > #menuToggle {
@@ -74,7 +75,7 @@ body .v39-fab-group.abiko-action-bar > :is(.abiko-chat-float, #v39BackToTop, #me
 
 .abiko-chat-float-label {
   min-width: 0;
-  font-size: clamp(.9rem, 4vw, 1rem);
+  font-size: clamp(1rem, 4.8vw, 1.25rem);
   text-wrap: balance;
 }
 
@@ -91,26 +92,30 @@ body .v39-fab-group.abiko-action-bar > :is(.abiko-chat-float, #v39BackToTop, #me
 .abiko-chat-float-short,
 .abiko-action-bar.is-compact .abiko-chat-float-label { display: none; }
 
-.abiko-action-bar.is-compact .abiko-chat-float-short {
+/* Keep the compact labels available to assistive technology. */
+.abiko-action-bar.is-compact > :is(.abiko-chat-float, #v39BackToTop, #menuToggle) > :is(.abiko-chat-float-short, .v39-fab-text) {
   display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-  font-size: .69rem;
 }
 
-.abiko-action-bar.is-compact .abiko-chat-float-icon {
-  width: 23px;
-  height: 23px;
-  padding: 1px;
+.abiko-action-bar.is-compact #v39BackToTop > .v39-top-arrow {
+  font-size: 28px;
+  line-height: 1;
+  transform: none;
 }
 
-body .v39-fab-group.abiko-action-bar.is-compact > :is(.abiko-chat-float, #v39BackToTop, #menuToggle) {
-  flex-direction: column;
-  gap: .11rem;
+.abiko-action-bar.is-compact #menuToggle > svg {
+  width: 30px;
+  height: 30px;
 }
 
 @media (max-width: 570px) {
   body .v39-fab-group.abiko-action-bar { --abiko-action-width: 84px; --abiko-action-height: 55px; }
-  .abiko-action-bar.is-compact .abiko-chat-float-short { font-size: .64rem; }
 }
 
 .abiko-chat-dialog-open {

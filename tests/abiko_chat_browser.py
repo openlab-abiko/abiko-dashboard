@@ -201,13 +201,23 @@ def check_overlay(browser, base, reports):
         bar = page.locator(".v39-fab-group.abiko-action-bar")
         full_launcher = bar.get_by_role("link", name=LAUNCH_TITLE, exact=True)
         expect(full_launcher).to_be_visible()
-        full_width = full_launcher.bounding_box()["width"]
+        full_action = full_launcher.bounding_box()
+        full_width = full_action["width"]
         assert full_width == {320: 202, 390: 272, 768: 276, 1440: 276}[width]
         full_bar = bar.bounding_box()
         assert abs(2 * full_bar["x"] + full_bar["width"] - width) < 1, full_bar
-        assert full_launcher.locator(".abiko-chat-float-label").evaluate(
-            "(label) => parseFloat(getComputedStyle(label).fontSize) >= 14"
-        )
+        label = full_launcher.locator(".abiko-chat-float-label")
+        assert label.evaluate("""(label) => {
+            const style = getComputedStyle(label);
+            return parseFloat(style.fontSize) >= 16
+                && label.getBoundingClientRect().height < parseFloat(style.lineHeight) + 1;
+        }""")
+        icon_box = full_launcher.locator(".abiko-chat-float-icon").bounding_box()
+        label_box = label.bounding_box()
+        assert label_box["x"] - icon_box["x"] - icon_box["width"] >= 9
+        left = icon_box["x"] - full_action["x"]
+        right = full_action["x"] + full_width - label_box["x"] - label_box["width"]
+        assert abs(left - right) < 1
         back_to_top = bar.locator("#v39BackToTop")
         menu = bar.locator("#menuToggle")
         expect(back_to_top).not_to_be_visible()
@@ -236,6 +246,18 @@ def check_overlay(browser, base, reports):
             assert abs(first["height"] - second["height"]) < 1, (first, second)
             assert abs(first["y"] - second["y"]) < 1, (first, second)
             assert abs(first["x"] + first["width"] - second["x"]) < 1, (first, second)
+        for control, box, icon_selector, label_selector in [
+            (launcher, chat_box, ".abiko-chat-float-icon", ".abiko-chat-float-short"),
+            (back_to_top, top_box, ".v39-top-arrow", ".v39-fab-text"),
+            (menu, menu_box, "svg", ".v39-fab-text"),
+        ]:
+            expect(control.locator(label_selector)).to_have_css("clip-path", "inset(50%)")
+            icon = control.locator(icon_selector).bounding_box()
+            assert icon["height"] >= 26, icon
+            assert abs(2 * (icon["x"] - box["x"]) + icon["width"] - box["width"]) < 1, icon
+            assert abs(2 * (icon["y"] - box["y"]) + icon["height"] - box["height"]) < 1, icon
+        expect(bar.get_by_role("button", name="ページ先頭へ戻る")).to_be_visible()
+        expect(bar.get_by_role("button", name="メニューを開く")).to_be_visible()
         if reports:
             bar.screenshot(path=reports / f"abiko-action-bar-{width}.png", animations="disabled")
         if width == 390:
