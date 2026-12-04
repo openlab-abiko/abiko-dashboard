@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import catalog from '../assets/data/abiko-chat-sources.json' with { type: 'json' };
+import { directAnswerTopic } from '../assets/scripts/features/abiko-chat-direct.mjs';
 import { findSources, isTrustedSource, languages } from '../assets/scripts/features/abiko-chat-search.mjs';
 import { detectQuestionLanguage, withNumaEnding } from '../assets/scripts/features/abiko-chat-language.mjs';
 import worker from '../workers/abiko-chat/worker.mjs';
@@ -60,6 +61,7 @@ test('question language and Japanese reply voice work independently of display p
     ['我孙子市有哪些育儿补贴？', 'ja', 'zh-CN'],
     ['怎样旁听市议会会议？', 'ja', 'zh-CN'],
     ['請問哪裡可以查到垃圾收集日？', 'ja', 'zh-CN'],
+    ['Numapyon是什么？', 'ja', 'zh-CN'],
     ['फोहोर सङ्कलनको तालिका कहाँ हेर्न सकिन्छ?', 'ja', 'ne'],
     ['交通', 'zh-CN', 'zh-CN'],
   ]) assert.equal(detectQuestionLanguage(text, fallback), expected, text);
@@ -68,6 +70,60 @@ test('question language and Japanese reply voice work independently of display p
   assert.equal(withNumaEnding('公式資料を確認してください。'), '公式資料を確認してヌマ。');
   assert.equal(withNumaEnding('どの手続きですか？'), 'どの手続きだヌマか？');
   assert.equal(withNumaEnding('利用も可能だヌマよ。'), '利用も可能だヌマよ。');
+});
+
+test('Numapyon backstory and dated city-wide facts bypass live fetching and inference', async context => {
+  const network = context.mock.method(globalThis, 'fetch', () => assert.fail('Direct answers do not fetch web pages'));
+  const inference = context.mock.fn(() => assert.fail('Direct answers do not use inference'));
+  const env = {
+    ALLOWED_ORIGINS: origin,
+    AI: { run: inference },
+    CHAT_RATE_LIMIT: { limit: () => assert.fail('Direct answers do not count against inference limits') },
+  };
+  const checkedPopulation = catalog.topics.find(topic => topic.id === 'population').sources[0];
+  const asOf = new Intl.DateTimeFormat('ja', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+    .format(new Date(checkedPopulation.residentRegister.asOf));
+  for (const [question, language, replyLanguage] of [
+    ['人口は？', 'ja', 'ja'],
+    ['ぬまぴょん、人口は？', 'ja', 'ja'],
+    ['我孫子市の人口は何人？', 'ja', 'ja'],
+    ['What is the population?', 'ja', 'en'],
+    ['我孙子市人口多少？', 'ja', 'zh-CN'],
+    ['जनसंख्या कति छ?', 'ja', 'ne'],
+  ]) {
+    const response = await worker.fetch(post(question, language), env);
+    const result = await response.json();
+    assert.equal(result.status, 'answer', question);
+    assert.equal(result.topic, 'population');
+    assert.equal(result.direct, true);
+    assert.equal(result.sources[0].url, checkedPopulation.url);
+    assert.equal(result.sources[0].checkedOn, checkedPopulation.checkedOn);
+    assert.deepEqual(result.paragraphs[0].sourceIds, [checkedPopulation.id]);
+    const count = new Intl.NumberFormat(replyLanguage).format(checkedPopulation.residentRegister.population);
+    assert.ok(result.paragraphs[0].text.includes(count), result.paragraphs[0].text);
+    if (replyLanguage === 'ja') assert.ok(result.paragraphs[0].text.startsWith(`我孫子市の人口のことヌマね？ ${asOf}現在`));
+  }
+  const simple = await worker.fetch(post('人口は？', 'ja', { simpleJapanese: true }), env).then(response => response.json());
+  assert.match(simple.paragraphs[0].text, /市に住む人の記録/u);
+  for (const question of ['ヌマぴょんって何？', 'Who is Numapyon?', 'Numapyon是什么？', 'नुमाप्योन भनेको के हो?']) {
+    const result = await worker.fetch(post(question), env).then(response => response.json());
+    assert.equal(result.topic, 'numapyon', question);
+    assert.deepEqual(result.sources, []);
+    assert.deepEqual(result.paragraphs[0].sourceIds, []);
+  }
+  const profile = await worker.fetch(post('ぬまぴょんとは？'), env).then(response => response.json());
+  assert.match(profile.paragraphs[0].text, /手賀沼.*なまず.*平将門.*創作設定/u);
+  const certificate = await worker.fetch(post('住民票はどこで取れる？'), env).then(response => response.json());
+  assert.equal(certificate.topic, 'certificates');
+  assert.deepEqual(certificate.paragraphs[0].sourceIds, ['certificate-issue', 'certificate-convenience']);
+  assert.match(certificate.paragraphs[0].text, /市民課.*行政サービスセンター.*コンビニ交付/u);
+  assert.equal(network.mock.callCount(), 0);
+  assert.equal(inference.mock.callCount(), 0);
+
+  for (const other of ['我孫子市の2020年の人口は？', '柏市の人口は？', '外国人の人口は？', '人口の推移は？', '住民票の手数料は？']) {
+    assert.equal(directAnswerTopic(other), undefined, other);
+  }
+  assert.equal(await worker.fetch(post('柏市の人口は？'), env).then(response => response.json()).then(result => result.status), 'out_of_scope');
 });
 
 test('API permits configured origins and skips inference for outside scope and invalid requests', async () => {
@@ -133,6 +189,7 @@ test('Worker sends local sources, validates returned citations and separates quo
   assert.deepEqual(answer.sources.map(source => source.id), ['moving-in']);
   assert.equal(answer.paragraphs[0].text, 'File a moving-in notice with Abiko City.');
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
+  assert.match(response.headers.get('Server-Timing'), /documents;dur=\d+, model;dur=\d+/u);
   assert.ok(network.mock.calls.length > 0 && network.mock.calls.length <= 2);
   assert.ok(network.mock.calls.every(call => call.arguments[1].redirect === 'error'));
 
@@ -179,6 +236,38 @@ test('Worker sends local sources, validates returned citations and separates quo
 
   env.AI.run = async () => { throw new Error('AiError: 3040: Capacity temporarily exceeded'); };
   assert.equal((await worker.fetch(post('市議会の傍聴'), env).then(r => r.json())).status, 'unavailable');
+});
+
+test('successful excerpts are reused without caching generated replies', async context => {
+  const originalRewriter = globalThis.HTMLRewriter;
+  globalThis.HTMLRewriter = class {
+    on(_selector, handler) {
+      if (handler.text) this.handler = handler;
+      return this;
+    }
+    transform(response) {
+      this.handler.text({ text: 'あびバスのルートと時刻表', lastInTextNode: true });
+      return response;
+    }
+  };
+  context.after(() => {
+    if (originalRewriter) globalThis.HTMLRewriter = originalRewriter;
+    else delete globalThis.HTMLRewriter;
+  });
+  const network = context.mock.method(globalThis, 'fetch', async () =>
+    new Response('<p>あびバスのルートと時刻表</p>', { headers: { 'Content-Type': 'text/html' } }));
+  const run = context.mock.fn(async (_model, payload) => {
+    const { sources } = JSON.parse(payload.messages[1].content);
+    assert.equal(sources[0].currentPageExcerpt, 'あびバスのルートと時刻表');
+    return { response: { status: 'answer', paragraphs: [{ text: '時刻表を確認してヌマ。', sourceIds: ['abibus'] }] } };
+  });
+  for (const question of ['あびバスの時刻表は？', 'あびバスを見たい']) {
+    const response = await worker.fetch(post(question), { ALLOWED_ORIGINS: origin, AI: { run } });
+    assert.equal((await response.json()).status, 'answer');
+  }
+  assert.equal(network.mock.callCount(), 2);
+  assert.equal(new Set(network.mock.calls.map(call => call.arguments[0])).size, 2);
+  assert.equal(run.mock.callCount(), 2);
 });
 
 test('council names and agenda numbers retrieve verified, dated records', async () => {

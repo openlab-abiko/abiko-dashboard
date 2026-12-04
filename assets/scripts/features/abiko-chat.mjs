@@ -1,5 +1,6 @@
 import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261204-3';
-import { detectQuestionLanguage, withNumaEnding } from './abiko-chat-language.mjs?v=20261204-3';
+import { detectQuestionLanguage, withNumaEnding } from './abiko-chat-language.mjs?v=20261204-7';
+import { directAnswer, directAnswerTopic } from './abiko-chat-direct.mjs?v=20261204-7';
 import { writeWithRuby } from './abiko-chat-ruby.mjs';
 
 const japaneseTitle = ['我孫子のことを', 'ぬまぴょんAIに聞く'];
@@ -124,6 +125,7 @@ const api = endpoint && (
 ) ? endpoint : '';
 
 let language = 'ja';
+let catalogRequest;
 let searchData;
 let previousTopic;
 let previousQuestion;
@@ -307,13 +309,13 @@ function sourceList(sources, messages, isAnswer, lang) {
   return section;
 }
 
-async function reveal(node, text, signal) {
-  if (reduceMotion.matches) return;
+async function reveal(node, text, duration, signal) {
+  if (reduceMotion.matches || document.hidden) return;
   const chars = segmenter ? [...segmenter.segment(text)].map(part => part.segment) : [...text];
   const preview = element('span');
   preview.setAttribute('aria-hidden', 'true');
   node.append(preview);
-  const delay = Math.min(19, 3200 / Math.max(chars.length, 1));
+  const delay = Math.min(12, duration / Math.max(chars.length, 1));
   await new Promise(resolve => {
     let start;
     let count = 0;
@@ -354,11 +356,12 @@ async function addReply(result, lang, signal) {
   const sourceNumbers = new Map(sources.map((item, index) => [item.id, index + 1]));
   if (result.status === 'answer') {
     turn.setAttribute('aria-busy', 'true');
+    const paragraphDuration = 900 / result.paragraphs.length;
     for (const paragraph of result.paragraphs) {
       const content = lang === 'ja' ? withNumaEnding(paragraph.text) : paragraph.text;
       const text = element('p', 'chat-answer-text');
       reply.append(text);
-      await reveal(text, content, signal);
+      if (!result.direct) await reveal(text, content, paragraphDuration, signal);
       if (signal.aborted) return;
       const words = element('span');
       write(words, content, lang, paragraph.readings ?? []);
@@ -388,16 +391,24 @@ async function addReply(result, lang, signal) {
 }
 
 function loadJson(path) {
-  return fetch(path).then(response => {
+  return fetch(path, { signal: AbortSignal.timeout(4000) }).then(response => {
     if (!response.ok) throw new Error('Source data could not be loaded');
     return response.json();
   });
 }
 
+function loadCatalog() {
+  catalogRequest ??= loadJson('assets/data/abiko-chat-sources.json?v=20261204-7').catch(error => {
+    catalogRequest = undefined;
+    throw error;
+  });
+  return catalogRequest;
+}
+
 async function searchLocally(text) {
   if (!searchData) {
     searchData = Promise.all([
-      loadJson('assets/data/abiko-chat-sources.json?v=20261204-3'),
+      loadCatalog(),
       loadJson('assets/data/abiko-chat-council.json?v=20261204-3').catch(() => null),
     ]).catch(error => { searchData = undefined; throw error; });
   }
@@ -407,6 +418,13 @@ async function searchLocally(text) {
 }
 
 async function ask(text, lang, signal) {
+  const topic = directAnswerTopic(text);
+  if (topic) {
+    const catalog = topic === 'numapyon' ? undefined : await loadCatalog().catch(() => null);
+    if (signal.aborted) return;
+    const answer = directAnswer(topic, lang, catalog, simple.checked);
+    if (answer) return answer;
+  }
   if (!api) return searchLocally(text);
   if (Date.now() < quotaUntil) return { ...await searchLocally(text), status: 'quota' };
   try {

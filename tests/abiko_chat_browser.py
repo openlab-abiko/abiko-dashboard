@@ -2,6 +2,8 @@
 """Check the published chatbot UI and its AI response states without using credits."""
 
 import argparse
+from datetime import date
+import json
 import re
 import shutil
 import subprocess
@@ -188,6 +190,23 @@ def check_api_view(browser, base, html, reports):
     assert len(requests) == 2, "The browser should stop asking the API while the daily quota is exhausted"
     assert requests[1]["previousTopic"] == "waste"
     expect(page.get_by_role("link", name=SOURCE["title"], exact=True).last).to_be_visible()
+    catalog = json.loads((ROOT / "assets/data/abiko-chat-sources.json").read_text(encoding="utf-8"))
+    population = next(topic for topic in catalog["topics"] if topic["id"] == "population")["sources"][0]
+    snapshot = population["residentRegister"]
+    day = date.fromisoformat(snapshot["asOf"])
+    reference_date = f"{day.year}年{day.month}月{day.day}日"
+    for text, reply in [
+        ("人口は？", re.compile(rf"我孫子市の人口のことヌマね.*{reference_date}.*{snapshot['population']:,}人")),
+        ("ヌマぴょんって何？", re.compile(r"手賀沼.*なまず.*平将門.*作ったお話")),
+        ("住民票はどこで取れる？", re.compile(r"市民課や行政サービスセンター.*コンビニ")),
+    ]:
+        question.fill(text)
+        send.click()
+        latest = page.locator(".chat-reply").last
+        expect(latest.locator(".chat-answer-text")).to_have_text(reply)
+        expect(latest).not_to_have_attribute("aria-busy", "true")
+    expect(page.locator(f'.chat-source-title[href="{population["url"]}"]')).to_be_visible()
+    assert len(requests) == 2, "Confirmed answers and the character profile should not request generation"
     page.close()
 
 

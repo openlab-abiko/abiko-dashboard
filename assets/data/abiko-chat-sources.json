@@ -215,14 +215,16 @@
           "publisher": "city",
           "title": "住民票、戸籍、印鑑登録証明書等の各種証明書の発行",
           "url": "https://www.city.abiko.chiba.jp/kurashi/jumin/shomeisho/kakushu_hakko.html",
-          "note": "市の窓口で扱う証明書の種類や交付方法、必要な本人確認書類などを案内している。"
+          "note": "住民票の写しなどは市役所市民課や行政サービスセンターで請求できる。窓口ごとの取扱時間や本人確認書類も掲載。",
+          "checkedOn": "2026-12-04"
         },
         {
           "id": "certificate-convenience",
           "publisher": "city",
           "title": "コンビニ交付サービスのよくある質問",
           "url": "https://www.city.abiko.chiba.jp/kurashi/mynumber/konbini_qanda.html",
-          "note": "マイナンバーカードを利用するコンビニ交付の対象証明書、利用方法や条件を確認できる。"
+          "note": "マイナンバーカードを利用するコンビニ交付の対象証明書、利用方法や条件を確認できる。",
+          "checkedOn": "2026-12-04"
         }
       ]
     },
@@ -784,7 +786,13 @@
           "publisher": "city",
           "title": "令和8年度 人口と世帯",
           "url": "https://www.city.abiko.chiba.jp/shisei/toukeijoho/toukei/jinoku_setai/abk2026jinkosetai.html",
-          "note": "住民基本台帳に基づく我孫子市の人口・世帯数を月ごとに掲載。人数を示す場合は集計時点も示す。"
+          "note": "住民基本台帳に基づく我孫子市の人口・世帯数を月ごとに掲載。確認済みの数値には基準日を添える。",
+          "checkedOn": "2026-12-04",
+          "residentRegister": {
+            "asOf": "2026-12-01",
+            "population": 132076,
+            "households": 65505
+          }
         },
         {
           "id": "open-data",

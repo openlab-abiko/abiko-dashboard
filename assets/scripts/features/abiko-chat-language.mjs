@@ -1,5 +1,5 @@
 const englishWords = /\b(?:how|when|where|what|which|who|can|could|does|need|would|please|is|are|about|for)\b/iu;
-const chineseWords = /我孙子|我孫子市的|哪[里裡兒些]|怎[么麼样樣]|[吗嗎]|请问|請問|多少|是否|如何|帮我|幫我|申报|申報|缴|孩子|儿童|兒童|垃圾[收處处]|水质|医疗费|醫療費|办理|辦理|议[会员案]/u;
+const chineseWords = /我孙子|我孫子市的|哪[里裡兒些]|怎[么麼样樣]|什[么麼]|是[谁誰]|[吗嗎]|请问|請問|多少|是否|如何|帮我|幫我|申报|申報|缴|孩子|儿童|兒童|垃圾[收處处]|水质|医疗费|醫療費|办理|辦理|议[会员案]/u;
 const japaneseWords = /確定申告|年末調整|住民票|転入届|転出届|傍聴|就学援助|児童手当|市民税|子育て/u;
 
 export function detectQuestionLanguage(question, fallback = 'ja') {

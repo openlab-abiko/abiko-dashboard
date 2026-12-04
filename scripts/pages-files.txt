@@ -97,6 +97,7 @@ ask.html
 assets/data/abiko-chat-sources.json
 assets/scripts/features/abiko-chat.mjs
 assets/scripts/features/abiko-chat-search.mjs
+assets/scripts/features/abiko-chat-direct.mjs
 assets/styles/pages/abiko-chat.css
 assets/data/abiko-chat-council.json
 assets/images/chat/numapyon.webp
