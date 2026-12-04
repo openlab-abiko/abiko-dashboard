@@ -323,8 +323,6 @@ function mount(){
    holder.setAttribute('aria-label','我孫子の注目コンテンツ');
    hero.insertAdjacentElement('afterend',holder);
  }
- const askLink = document.getElementById('home-ask-link');
- if (askLink) holder.before(askLink.content.cloneNode(true));
  
  const batchSize=12;
  const groups=[projectPool,budgetPool,casePool,issues,graphPool,councilPool]

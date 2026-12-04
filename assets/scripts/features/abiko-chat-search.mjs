@@ -8,17 +8,20 @@ export const languages = {
 export const maxQuestionLength = 500;
 
 export const publishers = {
-  city: { hosts: ['www.city.abiko.chiba.jp', 'www.library.city.abiko.chiba.jp'] },
+  city: { hosts: ['www.city.abiko.chiba.jp', 'www.library.city.abiko.chiba.jp', 'ssp.kaigiroku.net'] },
   prefecture: { hosts: ['www.pref.chiba.lg.jp'] },
   national: { hosts: ['www.digital.go.jp', 'myna.go.jp', 'www.moj.go.jp', 'disaportal.gsi.go.jp'] },
   partner: { hosts: ['www.mcic.or.jp', 'www.jreast.co.jp'] },
 };
 
 const abiko = /我孫子|我孙子|\babiko\b|अबिको|आबिको|अबीको|湖北台|天王台|東我孫子|新木駅|布佐駅/iu;
-const elsewhere = /(?:柏|松戸|流山|取手|印西|船橋|千葉|成田|横浜|大阪|京都|名古屋|福岡|札幌|仙台|川崎|神戸)市|東京都|東京(?:の|で)|大阪(?:の|で)|(?:北京|上海|纽约|大阪|横滨|柏市|大阪市|加德满都)|\b(?:tokyo|osaka|kyoto|kashiwa|matsudo|toride|nagareyama|yokohama|kathmandu|beijing|shanghai|new york)\b|टोकियो|टोक्यो|ओसाका|काठमाडौँ|काठमाडौं|काशिवा/u;
-const followUp = /^(?:それ|その|では|じゃあ|いつ|どこ|いくら|必要な書類|持ち物|期限|料金|what (?:about|else)|when|where|how (?:much|long)|and|then|哪些材料|需要什么|那|那么|什么时候|在哪里|多少钱|त्यस|त्यो|त्यही|कहिले|कहाँ|कति|के कागजात)/iu;
+const elsewhere = /(?:柏|松戸|流山|取手|印西|船橋|千葉|成田|横浜|大阪|京都|海津|名古屋|福岡|札幌|仙台|川崎|神戸)市|東京都|東京(?:の|で)|大阪(?:の|で)|(?:北京|上海|纽约|大阪|横滨|柏市|大阪市|加德满都)|\b(?:tokyo|osaka|kyoto|kashiwa|matsudo|toride|nagareyama|yokohama|kathmandu|beijing|shanghai|new york)\b|टोकियो|टोक्यो|ओसाका|काठमाडौँ|काठमाडौं|काशिवा/u;
+const followUp = /^(?:それ|その|では|じゃあ|いつ|どこ|いくら|必要な書類|持ち物|期限|料金|市は|答弁|具体的|何と|what (?:about|else|did)|when|where|how (?:much|long)|and|then|哪些材料|需要什么|那|那么|什么时候|在哪里|多少钱|त्यस|त्यो|त्यही|कहिले|कहाँ|कति|के कागजात)/iu;
+const councilFollowUp = /答弁|どう答え|何と答え|(?:市|市長|教育長|部長)は.{0,24}(?:答え|説明|対応)/u;
 const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
 const latin = /^[a-z0-9 ]+$/;
+const compact = value => normalize(value).replace(/[\s\p{P}]/gu, '');
+const councilTerms = /市議会|議会|議案|発言|採決|一般質問|定例会|請願|陳情|審議|council|assembly|councilor|议会|议案|नगर\s*सभा/iu;
 const words = value => ' ' + value.replace(/[^a-z\d]+/g, ' ').trim() + ' ';
 const includes = (text, textWords, term) => latin.test(term)
   ? textWords.includes(' ' + term + ' ')
@@ -28,17 +31,65 @@ export function isTrustedSource(source) {
   try {
     const url = new URL(source.url);
     return url.protocol === 'https:' && !url.port && !url.username && !url.password
-      && publishers[source.publisher]?.hosts.includes(url.hostname) === true;
+      && publishers[source.publisher]?.hosts.includes(url.hostname) === true
+      && (url.hostname !== 'ssp.kaigiroku.net' || url.pathname.startsWith('/tenant/abiko/'));
   } catch {
     return false;
   }
 }
 
-export function findSources(catalog, question, previousTopic) {
+function councilMatches(council, query, queryWords, previousTopic) {
+  if (!council) return {};
+  const queryCompact = compact(query);
+  const member = council.members.find(item => item.aliases.some(alias => {
+    const term = compact(alias);
+    return latin.test(term) ? includes(query, queryWords, term) : queryCompact.includes(term);
+  }));
+  const continued = query.length <= 90 && (followUp.test(query) || councilFollowUp.test(query))
+    ? council.members.find(item => item.id === previousTopic)
+    : null;
+  const speaker = member ?? continued;
+  if (speaker) {
+    const records = council.records.filter(record => record.member === speaker.id);
+    const alias = member?.aliases.find(word => queryCompact.includes(compact(word)));
+    const namedQuestion = alias && /^(?:さん|議員)?(?:の)?(?:議会発言|発言|一般質問|質問)(?:を?教えて(?:ください)?|について)?$/u
+      .test(queryCompact.replace(compact(alias), ''));
+    return {
+      topic: speaker.id,
+      sources: [...records.slice(-4).reverse(), ...council.references],
+      verifiedRecord: namedQuestion ? records.at(-1) : undefined,
+    };
+  }
+
+  if (!councilTerms.test(query)) return {};
+  const number = queryCompact.match(/(?:議案|請願|陳情|意見書)第?\d+号/u)?.[0];
+  const keywords = query.replace(/(?:我孫子市?|市議会|議会|議員|何について|について|一般質問|議案|資料|結果|本会議|採決|定例会)/gu, ' ')
+    .match(/[\p{Script=Han}\p{Script=Katakana}]{2,}|\b[a-z]{4,}\b/gu) || [];
+  const scored = council.records.map(record => {
+    const terms = compact(record.keywords);
+    let score = number && terms.includes(number) ? 40 : 0;
+    for (const keyword of keywords) {
+      if (terms.includes(keyword)) score += Math.min(keyword.length, 10) + 1;
+    }
+    return { record, score };
+  }).filter(item => item.score > 0).sort((a, b) => b.score - a.score || b.record.date.localeCompare(a.record.date));
+  return scored.length ? { topic: 'council', sources: scored.slice(0, 4).map(item => item.record) } : {};
+}
+
+export function findSources(catalog, question, previousTopic, council) {
   const query = normalize(question);
   if (!abiko.test(query) && elsewhere.test(query)) return { status: 'out_of_scope', sources: [] };
 
   const queryWords = words(query);
+  const relevantCouncil = councilMatches(council, query, queryWords, previousTopic);
+  if (relevantCouncil.topic?.startsWith('member-')) {
+    return {
+      status: 'sources', topic: relevantCouncil.topic,
+      sources: relevantCouncil.sources.filter(isTrustedSource),
+      verifiedRecord: relevantCouncil.verifiedRecord,
+    };
+  }
+
   const matches = catalog.topics.map(topic => {
     const terms = topic.keywords.map(normalize).filter(term => includes(query, queryWords, term));
     const score = Math.max(0, ...terms.map(term => Math.min(term.length, 16))) + Math.min(terms.length, 3);
@@ -49,6 +100,9 @@ export function findSources(catalog, question, previousTopic) {
     ? catalog.topics.find(topic => topic.id === previousTopic)
     : null;
   if (!primary && !continued) {
+    if (relevantCouncil.sources) {
+      return { status: 'sources', topic: 'council', sources: relevantCouncil.sources.filter(isTrustedSource) };
+    }
     return { status: abiko.test(query) ? 'insufficient' : 'out_of_scope', sources: [] };
   }
 
@@ -63,10 +117,10 @@ export function findSources(catalog, question, previousTopic) {
   const local = selected.sources.filter(source => source.publisher === 'city').sort((a, b) => rank(b) - rank(a));
   const extras = selected.sources.filter(source => source.publisher !== 'city');
   const related = secondary?.topic.sources.find(source => source.publisher === 'city');
-  const sources = [...local.slice(0, 4), ...extras.slice(0, 3), ...(related ? [related] : [])];
+  const sources = [...(relevantCouncil.sources ?? []), ...local.slice(0, 4), ...extras.slice(0, 3), ...(related ? [related] : [])];
   return {
     status: 'sources',
-    topic: selected.id,
-    sources: sources.filter(isTrustedSource),
+    topic: relevantCouncil.topic ?? selected.id,
+    sources: sources.filter(isTrustedSource).slice(0, 8),
   };
 }

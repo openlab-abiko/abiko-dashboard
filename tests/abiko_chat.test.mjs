@@ -113,3 +113,26 @@ test('Worker sends local sources, validates returned citations and separates quo
   env.AI.run = async () => { throw new Error('AiError: 3040: Capacity temporarily exceeded'); };
   assert.equal((await worker.fetch(post('市議会の傍聴'), env).then(r => r.json())).status, 'unavailable');
 });
+
+test('council names and agenda numbers retrieve verified, dated records', async () => {
+  const council = (await import('../assets/data/abiko-chat-council.json', { with: { type: 'json' } })).default;
+  const who = findSources(catalog, '海津議員の議会発言', undefined, council);
+  assert.equal(who.verifiedRecord?.recordId, 'question-11');
+  assert.match(who.sources[0].note, /教育長/);
+  assert.equal(findSources(catalog, '市は何と答えた？', who.topic, council).topic, who.topic);
+  assert.equal(findSources(catalog, '火災対策について市は何と答えた？', who.topic, council).topic, who.topic);
+  assert.equal(findSources(catalog, '海津市のごみ収集', undefined, council).status, 'out_of_scope');
+  assert.equal(findSources(catalog, '議案第１０号の議決結果', undefined, council).sources[0].recordId, 'bill-10');
+  assert.ok(!isTrustedSource({ publisher: 'city', url: 'https://ssp.kaigiroku.net/tenant/another-city/' }));
+  const reply = await worker.fetch(post('海津議員の議会発言'), {
+    ALLOWED_ORIGINS: origin,
+    AI: { run: () => assert.fail('Reviewed records already establish the answer') },
+  }).then(response => response.json());
+  assert.equal(reply.status, 'answer');
+  assert.match(reply.paragraphs[0].text, /2026年9月11日.*海津にいな/);
+  assert.match(reply.paragraphs[1].text, /教育長/);
+  assert.match(reply.paragraphs[2].text, /リチウム電池/);
+  const minutes = new URL(reply.sources[0].url);
+  assert.equal(minutes.pathname, '/tenant/abiko/SpMinuteView.html');
+  assert.equal(minutes.searchParams.get('minute_id'), '137');
+});

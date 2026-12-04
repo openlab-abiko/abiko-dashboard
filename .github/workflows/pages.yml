@@ -25,6 +25,7 @@ jobs:
       - name: Check site sources and build the public files
         run: |
           python3 scripts/sync_council_data.py --check
+          python3 scripts/sync_abiko_chat_council.py --check
           python3 scripts/sync_photo_assets.py --check
           python3 tests/check_integrity.py
           python3 tests/check_council_data.py

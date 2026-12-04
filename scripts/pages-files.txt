@@ -98,3 +98,8 @@ assets/data/abiko-chat-sources.json
 assets/scripts/features/abiko-chat.mjs
 assets/scripts/features/abiko-chat-search.mjs
 assets/styles/pages/abiko-chat.css
+assets/data/abiko-chat-council.json
+assets/images/chat/numapyon.webp
+assets/scripts/core/abiko-chat-launcher.js
+assets/scripts/features/abiko-chat-ruby.mjs
+assets/styles/overrides/abiko-chat-launcher.css

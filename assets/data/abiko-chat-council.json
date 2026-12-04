@@ -1,0 +1,977 @@
+{
+  "members": [
+    {
+      "id": "member-1",
+      "name": "日暮俊一",
+      "aliases": [
+        "日暮俊一",
+        "日暮",
+        "ひぐらししゅんいち",
+        "ひぐらし"
+      ]
+    },
+    {
+      "id": "member-2",
+      "name": "飯塚誠",
+      "aliases": [
+        "飯塚誠",
+        "飯塚",
+        "いいづかまこと",
+        "いいづか"
+      ]
+    },
+    {
+      "id": "member-3",
+      "name": "岩井康",
+      "aliases": [
+        "岩井康",
+        "岩井",
+        "いわいこう",
+        "いわい"
+      ]
+    },
+    {
+      "id": "member-4",
+      "name": "内田美恵子",
+      "aliases": [
+        "内田美恵子",
+        "内田",
+        "うちだみえこ",
+        "うちだ"
+      ]
+    },
+    {
+      "id": "member-5",
+      "name": "江川克哉",
+      "aliases": [
+        "江川克哉",
+        "江川",
+        "えがわかつや",
+        "えがわ"
+      ]
+    },
+    {
+      "id": "member-6",
+      "name": "甲斐俊光",
+      "aliases": [
+        "甲斐俊光",
+        "甲斐",
+        "かいとしみつ",
+        "かい"
+      ]
+    },
+    {
+      "id": "member-7",
+      "name": "海津にいな",
+      "aliases": [
+        "海津にいな",
+        "海津",
+        "かいづにいな",
+        "かいづ",
+        "kaizu"
+      ]
+    },
+    {
+      "id": "member-8",
+      "name": "木村得道",
+      "aliases": [
+        "木村得道",
+        "木村",
+        "きむらとくみち",
+        "きむら"
+      ]
+    },
+    {
+      "id": "member-9",
+      "name": "坂巻宗男",
+      "aliases": [
+        "坂巻宗男",
+        "坂巻",
+        "さかまきむねお",
+        "さかまき"
+      ]
+    },
+    {
+      "id": "member-10",
+      "name": "佐々木豊治",
+      "aliases": [
+        "佐々木豊治",
+        "佐々木",
+        "ささきとよじ",
+        "ささき"
+      ]
+    },
+    {
+      "id": "member-11",
+      "name": "澤田敦士",
+      "aliases": [
+        "澤田敦士",
+        "澤田",
+        "さわだあつし",
+        "さわだ"
+      ]
+    },
+    {
+      "id": "member-12",
+      "name": "椎名幸雄",
+      "aliases": [
+        "椎名幸雄",
+        "椎名",
+        "しいなゆきお",
+        "しいな"
+      ]
+    },
+    {
+      "id": "member-13",
+      "name": "芝田真代",
+      "aliases": [
+        "芝田真代",
+        "芝田",
+        "しばたまよ",
+        "しばた"
+      ]
+    },
+    {
+      "id": "member-14",
+      "name": "島田安子",
+      "aliases": [
+        "島田安子",
+        "島田",
+        "しまだやすこ",
+        "しまだ"
+      ]
+    },
+    {
+      "id": "member-15",
+      "name": "芹澤正子",
+      "aliases": [
+        "芹澤正子",
+        "芹澤",
+        "せりざわまさこ",
+        "せりざわ"
+      ]
+    },
+    {
+      "id": "member-16",
+      "name": "高木宏樹",
+      "aliases": [
+        "高木宏樹",
+        "高木",
+        "たかぎひろき",
+        "たかぎ"
+      ]
+    },
+    {
+      "id": "member-17",
+      "name": "茅野理",
+      "aliases": [
+        "茅野理",
+        "茅野",
+        "ちのさとし",
+        "ちの"
+      ]
+    },
+    {
+      "id": "member-18",
+      "name": "豊島庸市",
+      "aliases": [
+        "豊島庸市",
+        "豊島",
+        "とよしまよういち",
+        "とよしま"
+      ]
+    },
+    {
+      "id": "member-19",
+      "name": "西垣一郎",
+      "aliases": [
+        "西垣一郎",
+        "西垣",
+        "にしがきいちろう",
+        "にしがき"
+      ]
+    },
+    {
+      "id": "member-20",
+      "name": "西川佳克",
+      "aliases": [
+        "西川佳克",
+        "西川",
+        "にしかわよしかつ",
+        "にしかわ"
+      ]
+    },
+    {
+      "id": "member-21",
+      "name": "早川真",
+      "aliases": [
+        "早川真",
+        "早川",
+        "はやかわまこと",
+        "はやかわ"
+      ]
+    },
+    {
+      "id": "member-22",
+      "name": "深井優也",
+      "aliases": [
+        "深井優也",
+        "深井",
+        "ふかいゆうや",
+        "ふかい"
+      ]
+    },
+    {
+      "id": "member-23",
+      "name": "船橋優",
+      "aliases": [
+        "船橋優",
+        "船橋",
+        "ふなばしまさる",
+        "ふなばし"
+      ]
+    },
+    {
+      "id": "member-24",
+      "name": "山下佳代",
+      "aliases": [
+        "山下佳代",
+        "山下",
+        "やましたかよ",
+        "やました"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "abiko-2026-09-bill-1",
+      "recordId": "bill-1",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第1号 災害対応の手当を見直す",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g1.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第1号、可決。\n災害時の応急作業や消防の広域応援に携わる職員の手当を改める条例です。\n我孫子市一般職の職員の給与に関する条例の一部を改正する条例の制定について",
+      "verifiedAnswer": [],
+      "keywords": "災害対応の手当を見直す 我孫子市一般職の職員の給与に関する条例の一部を改正する条例の制定について 議案第1号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-2",
+      "recordId": "bill-2",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第2号 行政からの公示通知をネットでも",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g2.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第2号、可決。\n相手の所在地がわからない場合の公示送達について、インターネットを使う方法を加える改正です。\n我孫子市行政手続条例の一部を改正する条例の制定について",
+      "verifiedAnswer": [],
+      "keywords": "行政からの公示通知をネットでも 我孫子市行政手続条例の一部を改正する条例の制定について 議案第2号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-3",
+      "recordId": "bill-3",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第3号 湖北台市民センターは2027年3月末で閉館へ",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g3.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第3号、可決。\n湖北台市民センターの閉館と、布佐南近隣センターのテニスコートの夜間利用開始時期の変更などを扱います。\n我孫子市集会施設の設置及び管理に関する条例の一部を改正する条例の制定について",
+      "verifiedAnswer": [],
+      "keywords": "湖北台市民センターは2027年3月末で閉館へ 我孫子市集会施設の設置及び管理に関する条例の一部を改正する条例の制定について 議案第3号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-4",
+      "recordId": "bill-4",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第4号 自治会などの印鑑登録に関する制度変更",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g4.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第4号、可決。\n認可地縁団体の印鑑登録・証明に関する条例を改める議案です。\n我孫子市認可地縁団体印鑑の登録及び証明に関する条例の一部を改正する条例の制定について",
+      "verifiedAnswer": [],
+      "keywords": "自治会などの印鑑登録に関する制度変更 我孫子市認可地縁団体印鑑の登録及び証明に関する条例の一部を改正する条例の制定について 議案第4号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-5",
+      "recordId": "bill-5",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第5号 障害者福祉センターの廃止を決定",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g5.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第5号、可決。\n施設の老朽化と民間サービスの提供体制の整備などを理由に、障害者福祉センターを廃止する条例です。\n我孫子市障害者福祉センターの設置及び管理に関する条例を廃止する条例の制定について",
+      "verifiedAnswer": [],
+      "keywords": "障害者福祉センターの廃止を決定 我孫子市障害者福祉センターの設置及び管理に関する条例を廃止する条例の制定について 議案第5号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-6",
+      "recordId": "bill-6",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第6号 中小企業向け融資条例の条文整理",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g6.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第6号、可決。\n国の法律改正に伴い、条例が引用する条項番号を修正する改正です。\n我孫子市中小企業資金融資条例の一部を改正する条例の制定について",
+      "verifiedAnswer": [],
+      "keywords": "中小企業向け融資条例の条文整理 我孫子市中小企業資金融資条例の一部を改正する条例の制定について 議案第6号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-7",
+      "recordId": "bill-7",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第7号 都市計画審議会の市議会議員枠を縮小",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g7.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第7号、可決。\n都市計画審議会に選ばれる市議会議員の人数の上限を、4人から2人へ変更する議案です。\n我孫子市都市計画審議会条例の一部を改正する条例の制定について",
+      "verifiedAnswer": [],
+      "keywords": "都市計画審議会の市議会議員枠を縮小 我孫子市都市計画審議会条例の一部を改正する条例の制定について 議案第7号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-8",
+      "recordId": "bill-8",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第8号 消防職員の定数を14人増やす",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g8.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第8号、可決。\n消防本部・消防署の職員定数を174人から188人に変更する条例です。\n我孫子市職員定数条例の一部を改正する条例の制定について",
+      "verifiedAnswer": [],
+      "keywords": "消防職員の定数を14人増やす 我孫子市職員定数条例の一部を改正する条例の制定について 議案第8号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-9",
+      "recordId": "bill-9",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第9号 水道事業などの条例の引用条文を整理",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g9.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第9号、可決。\n地方自治法の改正に伴って、関係条例が引用する条項番号を改めます。\n我孫子市水道事業の設置等に関する条例等の一部を改正する条例の制定について",
+      "verifiedAnswer": [],
+      "keywords": "水道事業などの条例の引用条文を整理 我孫子市水道事業の設置等に関する条例等の一部を改正する条例の制定について 議案第9号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-10",
+      "recordId": "bill-10",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第10号 学校給食費の管理を学校から市へ",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g10.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第10号、可決。\n学校ごとに管理していた学校給食費を、市の一般会計で管理する仕組みに移す条例です。\n我孫子市学校給食の実施及び学校給食費の管理に関する条例の制定について",
+      "verifiedAnswer": [],
+      "keywords": "学校給食費の管理を学校から市へ 我孫子市学校給食の実施及び学校給食費の管理に関する条例の制定について 議案第10号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-11",
+      "recordId": "bill-11",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第11号 2026年度の一般会計予算を補正",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g11-14.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第11号、可決。\n2026年度の一般会計に追加・変更を加える補正予算です。内訳は市の原資料に掲載されています。\n令和8年度我孫子市一般会計補正予算（第2号）",
+      "verifiedAnswer": [],
+      "keywords": "2026年度の一般会計予算を補正 令和8年度我孫子市一般会計補正予算（第2号） 議案第11号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-12",
+      "recordId": "bill-12",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第12号 国民健康保険の特別会計を補正",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g11-14.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第12号、可決。\n2026年度の国民健康保険事業特別会計の予算を変更する議案です。\n令和8年度我孫子市国民健康保険事業特別会計補正予算（第2号）",
+      "verifiedAnswer": [],
+      "keywords": "国民健康保険の特別会計を補正 令和8年度我孫子市国民健康保険事業特別会計補正予算（第2号） 議案第12号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-13",
+      "recordId": "bill-13",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第13号 介護認定の待ち時間をどう縮める？",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g11-14.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第13号、可決。\n介護保険の補正予算で、認定調査を外部に委託する費用を増やしました。坂巻宗男議員は、申請から認定までの日数がどれだけ短くなるのかを尋ねました。\n令和8年度我孫子市介護保険特別会計補正予算（第1号）",
+      "verifiedAnswer": [],
+      "keywords": "介護認定の待ち時間をどう縮める？ 令和8年度我孫子市介護保険特別会計補正予算（第1号） 議案第13号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-14",
+      "recordId": "bill-14",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第14号 後期高齢者医療の特別会計を補正",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g11-14.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第14号、可決。\n2026年度の後期高齢者医療特別会計の予算を変更する議案です。\n令和8年度我孫子市後期高齢者医療特別会計補正予算（第2号）",
+      "verifiedAnswer": [],
+      "keywords": "後期高齢者医療の特別会計を補正 令和8年度我孫子市後期高齢者医療特別会計補正予算（第2号） 議案第14号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-15",
+      "recordId": "bill-15",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第15号 下水道事業の予算を補正",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g15.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第15号、可決。\n2026年度の下水道事業会計に関する補正予算です。\n令和8年度我孫子市下水道事業会計補正予算（第1号）",
+      "verifiedAnswer": [],
+      "keywords": "下水道事業の予算を補正 令和8年度我孫子市下水道事業会計補正予算（第1号） 議案第15号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-16",
+      "recordId": "bill-16",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第16号 水道事業の予算を補正",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g16.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第16号、可決。\n2026年度の水道事業会計に関する補正予算です。\n令和8年度我孫子市水道事業会計補正予算（第2号）",
+      "verifiedAnswer": [],
+      "keywords": "水道事業の予算を補正 令和8年度我孫子市水道事業会計補正予算（第2号） 議案第16号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-17",
+      "recordId": "bill-17",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第17号 2025年度の市の一般会計決算を認定",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g17-20.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第17号、認定。\n市の一般会計について、2025年度の収入と支出の決算を議会が審査・認定する議案です。\n令和7年度我孫子市一般会計歳入歳出決算の認定について",
+      "verifiedAnswer": [],
+      "keywords": "2025年度の市の一般会計決算を認定 令和7年度我孫子市一般会計歳入歳出決算の認定について 議案第17号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-18",
+      "recordId": "bill-18",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第18号 2025年度の国保会計決算を認定",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g17-20.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第18号、認定。\n国民健康保険事業特別会計の2025年度決算を認定する議案です。\n令和7年度我孫子市国民健康保険事業特別会計歳入歳出決算の認定について",
+      "verifiedAnswer": [],
+      "keywords": "2025年度の国保会計決算を認定 令和7年度我孫子市国民健康保険事業特別会計歳入歳出決算の認定について 議案第18号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-19",
+      "recordId": "bill-19",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第19号 2025年度の介護保険会計決算を認定",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g17-20.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第19号、認定。\n介護保険特別会計の2025年度決算を認定する議案です。\n令和7年度我孫子市介護保険特別会計歳入歳出決算の認定について",
+      "verifiedAnswer": [],
+      "keywords": "2025年度の介護保険会計決算を認定 令和7年度我孫子市介護保険特別会計歳入歳出決算の認定について 議案第19号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-20",
+      "recordId": "bill-20",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第20号 2025年度の後期高齢者医療会計決算を認定",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g17-20.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第20号、認定。\n後期高齢者医療特別会計の2025年度決算を認定する議案です。\n令和7年度我孫子市後期高齢者医療特別会計歳入歳出決算の認定について",
+      "verifiedAnswer": [],
+      "keywords": "2025年度の後期高齢者医療会計決算を認定 令和7年度我孫子市後期高齢者医療特別会計歳入歳出決算の認定について 議案第20号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-21",
+      "recordId": "bill-21",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第21号 2025年度の下水道会計決算などを認定",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g21.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第21号、可決・認定。\n下水道事業会計の剰余金の処分と2025年度決算について議会が判断した議案です。\n令和7年度我孫子市下水道事業会計剰余金の処分及び歳入歳出決算の認定について",
+      "verifiedAnswer": [],
+      "keywords": "2025年度の下水道会計決算などを認定 令和7年度我孫子市下水道事業会計剰余金の処分及び歳入歳出決算の認定について 議案第21号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-22",
+      "recordId": "bill-22",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第22号 2025年度の水道会計決算などを認定",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g22.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第22号、可決・認定。\n水道事業会計の剰余金の処分と2025年度決算について議会が判断した議案です。\n令和7年度我孫子市水道事業会計剰余金の処分及び歳入歳出決算の認定について",
+      "verifiedAnswer": [],
+      "keywords": "2025年度の水道会計決算などを認定 令和7年度我孫子市水道事業会計剰余金の処分及び歳入歳出決算の認定について 議案第22号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-23",
+      "recordId": "bill-23",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第23号 9月末、1億2,500万円の補正予算を追加",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g23.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第23号、可決。\n8月の千葉豪雨と9月の台風25号の被害への対応で、歳入・歳出をそれぞれ1億2,500万円追加しました。\n令和8年度我孫子市一般会計補正予算（第3号）",
+      "verifiedAnswer": [],
+      "keywords": "9月末、1億2,500万円の補正予算を追加 令和8年度我孫子市一般会計補正予算（第3号） 議案第23号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-bill-24",
+      "recordId": "bill-24",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "議案第24号 教育委員会委員の再任に同意",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-9-gian.files/g24.pdf",
+      "note": "2026年9月定例会、2026-09-29、議案第24号、同意。\n任期満了に伴い、中村通宏氏を教育委員会委員に再任することについて議会の同意を求めた議案です。\n教育委員会委員の任命について",
+      "verifiedAnswer": [],
+      "keywords": "教育委員会委員の再任に同意 教育委員会委員の任命について 議案第24号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-petition-20",
+      "recordId": "petition-20",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "請願第20号 中学校の給食費の完全無償化を、国に求める",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-3seiganchinjo.html",
+      "note": "2026年9月定例会、2026-09-29、請願第20号、採択。\n中学校の給食費の完全無償化を早期に実現するよう、国に意見書を提出してほしいという請願。\n「中学校の給食費の完全無償化を国に求める意見書」の提出を求める請願",
+      "verifiedAnswer": [],
+      "keywords": "中学校の給食費の完全無償化を、国に求める 「中学校の給食費の完全無償化を国に求める意見書」の提出を求める請願 請願第20号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-petition-21",
+      "recordId": "petition-21",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "請願第21号 2027年度の教育予算を増やすよう国に求める",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-3seiganchinjo.html",
+      "note": "2026年9月定例会、2026-09-29、請願第21号、採択。\n教育予算の拡充を求める意見書の提出についての請願。\n「国における2027年度教育予算拡充に関する意見書」提出を求める請願",
+      "verifiedAnswer": [],
+      "keywords": "2027年度の教育予算を増やすよう国に求める 「国における2027年度教育予算拡充に関する意見書」提出を求める請願 請願第21号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-petition-22",
+      "recordId": "petition-22",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "請願第22号 義務教育費の国庫負担制度を維持するよう求める",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-3seiganchinjo.html",
+      "note": "2026年9月定例会、2026-09-29、請願第22号、採択。\n義務教育費国庫負担制度の堅持を国に求める意見書の提出についての請願。\n「義務教育費国庫負担制度の堅持に関する意見書」提出を求める請願",
+      "verifiedAnswer": [],
+      "keywords": "義務教育費の国庫負担制度を維持するよう求める 「義務教育費国庫負担制度の堅持に関する意見書」提出を求める請願 請願第22号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-petition-11",
+      "recordId": "petition-11",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "陳情第11号 議会選出の監査委員制度を廃止してほしい",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/teirei_rinji/r8dai3kai9gatsu/r8-3seiganchinjo.html",
+      "note": "2026年9月定例会、2026-09-29、陳情第11号、不採択。\n議会選出監査委員制度の廃止を求める陳情。採決の結果、不採択となりました。\n議会選出監査委員制度の廃止を求める陳情書",
+      "verifiedAnswer": [],
+      "keywords": "議会選出の監査委員制度を廃止してほしい 議会選出監査委員制度の廃止を求める陳情書 陳情第11号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-question-1",
+      "recordId": "question-1",
+      "member": "member-6",
+      "date": "2026-09-09",
+      "publisher": "city",
+      "title": "09/09 甲斐俊光議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=3&view_years=2026&minute_id=8",
+      "note": "2026年9月定例会、2026-09-09、一般質問、質問実施。\n8月の豪雨を受け、甲斐俊光議員は、災害対策本部が対応に追われるときでも避難情報を早く届ける方法を尋ねました。\n9月9日　甲斐俊光議員の一般質問\n甲斐俊光の質問（要旨） 災害時は情報発信を専任の職員に任せ、SNSなどをまとめて管理できないか。\n市民生活部長の答弁（要旨） メール、LINE、X、Facebookなどに一度に送れるシステムを導入済み。本部が対応に追われる場合も、庁内で調整し、より早く発信できるようにしたいと述べました。",
+      "verifiedAnswer": [
+        "2026年9月9日の一般質問です。8月の豪雨を受け、甲斐俊光議員は、災害対策本部が対応に追われるときでも避難情報を早く届ける方法を尋ねました。",
+        "市民生活部長の答弁の要旨です。メール、LINE、X、Facebookなどに一度に送れるシステムを導入済み。本部が対応に追われる場合も、庁内で調整し、より早く発信できるようにしたいと述べました。"
+      ],
+      "keywords": "災害情報を、どうすれば早く届けられる？ 9月9日　甲斐俊光議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-question-2",
+      "recordId": "question-2",
+      "member": "member-24",
+      "date": "2026-09-09",
+      "publisher": "city",
+      "title": "09/09 山下佳代議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=3&view_years=2026&minute_id=71",
+      "note": "2026年9月定例会、2026-09-09、一般質問、質問実施。\n避難所で過ごす人には、食事のアレルギーや乳児の授乳など、さまざまな事情があります。山下佳代議員は、そうした事情を踏まえた備蓄を尋ねました。\n9月9日　山下佳代議員の一般質問\n山下佳代の質問（要旨） 簡易トイレ、ベッド、アレルギー対応食、液体ミルクの備蓄はどのくらいあり、今後どう増やすのか。\n市民生活部長の答弁（要旨） 避難者の構成によって必要量が変わるため、一律の充足率は出しにくいと説明。簡易トイレ約1万回分、ワンタッチ式ベッド約140個、アレルギー対応食約4万食などを備え、地域防災計画の次期改定で品目と数量を見直すと答えました。",
+      "verifiedAnswer": [
+        "2026年9月9日の一般質問です。避難所で過ごす人には、食事のアレルギーや乳児の授乳など、さまざまな事情があります。山下佳代議員は、そうした事情を踏まえた備蓄を尋ねました。",
+        "市民生活部長の答弁の要旨です。避難者の構成によって必要量が変わるため、一律の充足率は出しにくいと説明。簡易トイレ約1万回分、ワンタッチ式ベッド約140個、アレルギー対応食約4万食などを備え、地域防災計画の次期改定で品目と数量を見直すと答えました。"
+      ],
+      "keywords": "避難所のトイレ・食事・ベッドは足りる？ 9月9日　山下佳代議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-question-3",
+      "recordId": "question-3",
+      "member": "member-21",
+      "date": "2026-09-09",
+      "publisher": "city",
+      "title": "09/09 早川真議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=3&view_years=2026&minute_id=134",
+      "note": "2026年9月定例会、2026-09-09、一般質問、質問実施。\n早川真議員は、介護サービスを必要とする人の見通しと、人材不足が市内の事業所に及ぼす影響を尋ねました。\n9月9日　早川真議員の一般質問\n早川真の質問（要旨） 今後の介護サービス需要をどう見込み、職員不足でサービス提供に影響が出ている事業所をどう把握しているか。\n健康福祉部長の答弁（要旨） 認定率の高い75歳以上の人口が増え、需要は増加が続くと見通しました。計画づくりのための事業所調査では、人材不足を理由に利用を断ったことがあると答えた事業者が12.3％だったと説明しました。\n早川真の質問（要旨） 市民の移動手段を維持するため、バスなどの運転士の確保に市としてどのように取り組むか。\n建設部長の答弁（要旨） 交通事業者と協力して求人情報を市のホームページに掲載していると説明。他自治体の取組を調べながら今後の対応を検討すると答えました。",
+      "verifiedAnswer": [
+        "2026年9月9日の一般質問です。早川真議員は、介護サービスを必要とする人の見通しと、人材不足が市内の事業所に及ぼす影響を尋ねました。",
+        "健康福祉部長の答弁の要旨です。認定率の高い75歳以上の人口が増え、需要は増加が続くと見通しました。計画づくりのための事業所調査では、人材不足を理由に利用を断ったことがあると答えた事業者が12.3％だったと説明しました。",
+        "建設部長の答弁の要旨です。交通事業者と協力して求人情報を市のホームページに掲載していると説明。他自治体の取組を調べながら今後の対応を検討すると答えました。"
+      ],
+      "keywords": "介護を必要とする人が増えるなか、担い手は足りる？ 9月9日　早川真議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-question-4",
+      "recordId": "question-4",
+      "member": "member-15",
+      "date": "2026-09-10",
+      "publisher": "city",
+      "title": "09/10 芹澤正子議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=4&view_years=2026&minute_id=8",
+      "note": "2026年9月定例会、2026-09-10、一般質問、質問実施。\n芹澤正子議員は、豪雨で鉄道が止まった際の帰宅困難者への対応を取り上げ、駅での案内について尋ねました。\n9月10日　芹澤正子議員の一般質問\n芹澤正子の質問（要旨） 豪雨で列車が止まり駅に人が滞留したとき、鉄道事業者とどう連携して案内するのか。\n市民生活部長の答弁（要旨） 駅の帰宅困難者に対応するため、JRと連携し、連絡体制や誘導方法の協議を進めると答えました。",
+      "verifiedAnswer": [
+        "2026年9月10日の一般質問です。芹澤正子議員は、豪雨で鉄道が止まった際の帰宅困難者への対応を取り上げ、駅での案内について尋ねました。",
+        "市民生活部長の答弁の要旨です。駅の帰宅困難者に対応するため、JRと連携し、連絡体制や誘導方法の協議を進めると答えました。"
+      ],
+      "keywords": "豪雨で帰宅できない人を、駅からどう案内する？ 9月10日　芹澤正子議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-question-5",
+      "recordId": "question-5",
+      "member": "member-23",
+      "date": "2026-09-10",
+      "publisher": "city",
+      "title": "09/10 船橋優議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=4&view_years=2026&minute_id=60",
+      "note": "2026年9月定例会、2026-09-10、一般質問、質問実施。\n船橋優議員は、旧耐震基準で建てられた公共施設の数と、診断・補強の進み具合を確認しました。\n9月10日　船橋優議員の一般質問\n船橋優の質問（要旨） 旧耐震基準の公共建物は何棟あり、耐震診断と補強は済んでいるのか。\n財政部長の答弁（要旨） 旧耐震基準の公共建物239棟のうち、計画上の特定建築物は44棟。43棟を診断し、耐震性がないと診断した36棟を補強したと説明しました。未診断の特定建築物1棟は解体中で、その他の未対応の建物は個別の施設計画で検討すると答えました。",
+      "verifiedAnswer": [
+        "2026年9月10日の一般質問です。船橋優議員は、旧耐震基準で建てられた公共施設の数と、診断・補強の進み具合を確認しました。",
+        "財政部長の答弁の要旨です。旧耐震基準の公共建物239棟のうち、計画上の特定建築物は44棟。43棟を診断し、耐震性がないと診断した36棟を補強したと説明しました。未診断の特定建築物1棟は解体中で、その他の未対応の建物は個別の施設計画で検討すると答えました。"
+      ],
+      "keywords": "古い公共施設の耐震補強はどこまで進んだ？ 9月10日　船橋優議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-question-6",
+      "recordId": "question-6",
+      "member": "member-4",
+      "date": "2026-09-10",
+      "publisher": "city",
+      "title": "09/10 内田美恵子議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=4&view_years=2026&minute_id=143",
+      "note": "2026年9月定例会、2026-09-10、一般質問、質問実施。\n内田美恵子議員は、介護保険を使う手続きが分かりにくいという問題と、申請してから認定までの時間を取り上げました。\n9月10日　内田美恵子議員の一般質問\n内田美恵子の質問（要旨） 高齢者が集まる場でも介護保険の使い方を分かりやすく伝え、認定をできるだけ早く出せないか。\n健康福祉部長の答弁（要旨） 65歳に達した人に制度のハンドブックを送り、出前講座などでも説明していると答えました。また、調査員の増員と調査の一部委託で認定にかかる時間は改善しつつあると説明しました。",
+      "verifiedAnswer": [
+        "2026年9月10日の一般質問です。内田美恵子議員は、介護保険を使う手続きが分かりにくいという問題と、申請してから認定までの時間を取り上げました。",
+        "健康福祉部長の答弁の要旨です。65歳に達した人に制度のハンドブックを送り、出前講座などでも説明していると答えました。また、調査員の増員と調査の一部委託で認定にかかる時間は改善しつつあると説明しました。"
+      ],
+      "keywords": "介護保険の使い方と、認定を待つ時間を問う 9月10日　内田美恵子議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-question-7",
+      "recordId": "question-7",
+      "member": "member-13",
+      "date": "2026-09-10",
+      "publisher": "city",
+      "title": "09/10 芝田真代議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=4&view_years=2026&minute_id=285",
+      "note": "2026年9月定例会、2026-09-10、一般質問、質問実施。\n芝田真代議員は、8月の豪雨で市がどのように情報を集めたか、次の災害に向けて初動をどう見直すかを尋ねました。\n9月10日　芝田真代議員の一般質問\n芝田真代の質問（要旨） 豪雨時の情報収集や庁内の連携はどう行われ、初動対応で改善すべき点は何か。\n市民生活部長の答弁（要旨） 災害対策本部で各部署や避難所と電話で連絡し、情報を共有したと説明。冠水や渋滞などで職員の到着が遅れて避難所開設に時間を要したため、突発的な豪雨時に職員が集まる方法を見直す必要があると答えました。",
+      "verifiedAnswer": [
+        "2026年9月10日の一般質問です。芝田真代議員は、8月の豪雨で市がどのように情報を集めたか、次の災害に向けて初動をどう見直すかを尋ねました。",
+        "市民生活部長の答弁の要旨です。災害対策本部で各部署や避難所と電話で連絡し、情報を共有したと説明。冠水や渋滞などで職員の到着が遅れて避難所開設に時間を要したため、突発的な豪雨時に職員が集まる方法を見直す必要があると答えました。"
+      ],
+      "keywords": "豪雨の初動対応。避難所開設が遅れた理由は？ 9月10日　芝田真代議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-question-8",
+      "recordId": "question-8",
+      "member": "member-22",
+      "date": "2026-09-11",
+      "publisher": "city",
+      "title": "09/11 深井優也議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=5&view_years=2026&minute_id=8",
+      "note": "2026年9月定例会、2026-09-11、一般質問、質問実施。\n深井優也議員は、国道6号に面する柴崎地区の産業用地を、災害時の支援物資の拠点として使う可能性を取り上げました。\n9月11日　深井優也議員の一般質問\n深井優也の質問（要旨） 災害時、柴崎地区産業用地は支援物資を集め、避難所などに届ける拠点になり得るか。\n市民生活部長の答弁（要旨） 在庫は市内の倉庫に分散し、市外から大量の物資を受け入れる際は大学の体育館などを活用する計画を説明。柴崎地区が担える役割は、整備計画が具体化した段階で判断すると答えました。",
+      "verifiedAnswer": [
+        "2026年9月11日の一般質問です。深井優也議員は、国道6号に面する柴崎地区の産業用地を、災害時の支援物資の拠点として使う可能性を取り上げました。",
+        "市民生活部長の答弁の要旨です。在庫は市内の倉庫に分散し、市外から大量の物資を受け入れる際は大学の体育館などを活用する計画を説明。柴崎地区が担える役割は、整備計画が具体化した段階で判断すると答えました。"
+      ],
+      "keywords": "柴崎地区を災害時の物資拠点にできる？ 9月11日　深井優也議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-question-9",
+      "recordId": "question-9",
+      "member": "member-20",
+      "date": "2026-09-11",
+      "publisher": "city",
+      "title": "09/11 西川佳克議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=5&view_years=2026&minute_id=32",
+      "note": "2026年9月定例会、2026-09-11、一般質問、質問実施。\n西川佳克議員は、冠水や渋滞が起きるなか、消防・救急の通報が集中した場合の課題を取り上げました。\n9月11日　西川佳克議員の一般質問\n西川佳克の質問（要旨） 共同の消防指令センターへの通報は何件あり、現場対応や搬送にはどんな課題があったのか。\n消防長の答弁（要旨） 10市分の通報は1,264件で、同じ事案への通報が重なり対応に時間がかかったと説明。我孫子市では道路冠水や渋滞で、現場到着に時間を要したと答えました。",
+      "verifiedAnswer": [
+        "2026年9月11日の一般質問です。西川佳克議員は、冠水や渋滞が起きるなか、消防・救急の通報が集中した場合の課題を取り上げました。",
+        "消防長の答弁の要旨です。10市分の通報は1,264件で、同じ事案への通報が重なり対応に時間がかかったと説明。我孫子市では道路冠水や渋滞で、現場到着に時間を要したと答えました。"
+      ],
+      "keywords": "豪雨で通報が集中。消防はどう対応した？ 9月11日　西川佳克議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-question-10",
+      "recordId": "question-10",
+      "member": "member-14",
+      "date": "2026-09-11",
+      "publisher": "city",
+      "title": "09/11 島田安子議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=5&view_years=2026&minute_id=99",
+      "note": "2026年9月定例会、2026-09-11、一般質問、質問実施。\n単身世帯や支援が必要な人を地域でどう見守るか。島田安子議員は、配達などで異変に気づいた民間事業者からの連絡経路を尋ねました。\n9月11日　島田安子議員の一般質問\n島田安子の質問（要旨） 民間事業者が異変に気づいたとき、どこに通報し、その後どう支援につながるのか。これまでの通報件数も知りたい。\n健康福祉部長の答弁（要旨） 孤立死防止の専用窓口や対象者に応じた担当課が通報を受け、市職員が訪問などで安否を確認すると説明。2020年4月からの通報は18件だったと答えました。",
+      "verifiedAnswer": [
+        "2026年9月11日の一般質問です。単身世帯や支援が必要な人を地域でどう見守るか。島田安子議員は、配達などで異変に気づいた民間事業者からの連絡経路を尋ねました。",
+        "健康福祉部長の答弁の要旨です。孤立死防止の専用窓口や対象者に応じた担当課が通報を受け、市職員が訪問などで安否を確認すると説明。2020年4月からの通報は18件だったと答えました。"
+      ],
+      "keywords": "配達中に異変に気づいたら、市のどこにつなぐ？ 9月11日　島田安子議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-question-11",
+      "recordId": "question-11",
+      "member": "member-7",
+      "date": "2026-09-11",
+      "publisher": "city",
+      "title": "09/11 海津にいな議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=5&view_years=2026&minute_id=137",
+      "note": "2026年9月定例会、2026-09-11、一般質問、質問実施。\n海津にいな議員は、保護者がすぐに帰宅できない場合もあるとして、災害時の学校からの連絡や子どもの安全確保を取り上げました。\n9月11日　海津にいな議員の一般質問\n海津にいなの質問（要旨） 大雨や地震の際、学校は保護者にどう連絡し、子どもを安全に帰すのか。\n教育長の答弁（要旨） 始業時刻の変更や臨時休業は、当日の午前6時30分までに学校の保護者連絡用アプリで知らせる体制だと説明。下校が危険なときは校内で待機し、通信障害時も学校待機や引渡しを基本にすると答えました。\n海津議員は、リチウム電池の混入による火災対策と、再資源化施設の作業環境も尋ねました。市民生活部長は、新しいリサイクルセンターに火災の自動検知システムと消火設備を設ける方針を示しました。",
+      "verifiedAnswer": [
+        "2026年9月11日の一般質問です。海津にいな議員は、保護者がすぐに帰宅できない場合もあるとして、災害時の学校からの連絡や子どもの安全確保を取り上げました。",
+        "教育長の答弁の要旨です。始業時刻の変更や臨時休業は、当日の午前6時30分までに学校の保護者連絡用アプリで知らせる体制だと説明。下校が危険なときは校内で待機し、通信障害時も学校待機や引渡しを基本にすると答えました。",
+        "海津議員は、リチウム電池の混入による火災対策と、再資源化施設の作業環境も尋ねました。市民生活部長は、新しいリサイクルセンターに火災の自動検知システムと消火設備を設ける方針を示しました。"
+      ],
+      "keywords": "災害時、学校から保護者にどう連絡する？ 9月11日　海津にいな議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-question-12",
+      "recordId": "question-12",
+      "member": "member-5",
+      "date": "2026-09-11",
+      "publisher": "city",
+      "title": "09/11 江川克哉議員の会議録",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpMinuteView.html?tenant_id=391&council_id=1294&schedule_id=5&view_years=2026&minute_id=173",
+      "note": "2026年9月定例会、2026-09-11、一般質問、質問実施。\n江川克哉議員は、就職氷河期世代の支援を考えるため、市内の正規・非正規雇用の状況を尋ねました。\n9月11日　江川克哉議員の一般質問\n江川克哉の質問（要旨） 市内の就職氷河期世代で、2020年と2025年の正規雇用・非正規雇用はそれぞれ何人か。\n企画総務部長の答弁（要旨） 市内の正確な人数は把握できていないと説明。2020年の県の割合を用い、市内の40〜54歳で正規雇用約1万3,000人、非正規雇用約5,800人と推計しました。2025年は答弁時点で国勢調査の確定値が未公表でした。",
+      "verifiedAnswer": [
+        "2026年9月11日の一般質問です。江川克哉議員は、就職氷河期世代の支援を考えるため、市内の正規・非正規雇用の状況を尋ねました。",
+        "企画総務部長の答弁の要旨です。市内の正確な人数は把握できていないと説明。2020年の県の割合を用い、市内の40〜54歳で正規雇用約1万3,000人、非正規雇用約5,800人と推計しました。2025年は答弁時点で国勢調査の確定値が未公表でした。"
+      ],
+      "keywords": "就職氷河期世代の雇用を、市はどこまで把握している？ 9月11日　江川克哉議員の一般質問 一般質問",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "id": "abiko-2026-09-report-kyushoku",
+      "recordId": "report-kyushoku",
+      "member": null,
+      "date": "2026-09-02",
+      "publisher": "city",
+      "title": "市政一般報告 学校給食費の管理を、学校から市に移す準備",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shiseihoushin/r8_ippan/20260902shiseiippan.html#cmsC5568",
+      "note": "2026年9月定例会、2026-09-02、市政一般報告、市が報告。\n市は、2027年度から給食費の会計を学校ごとから市の一般会計に移す準備を進めていると報告しました。\n学校給食費公会計化に向けた推進",
+      "verifiedAnswer": [],
+      "keywords": "学校給食費の管理を、学校から市に移す準備 学校給食費公会計化に向けた推進 市政一般報告",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-report-rain",
+      "recordId": "report-rain",
+      "member": null,
+      "date": "2026-09-02",
+      "publisher": "city",
+      "title": "市政一般報告 8月の豪雨で市はどう動いた？",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shiseihoushin/r8_ippan/20260902shiseiippan.html#cmsB25EE",
+      "note": "2026年9月定例会、2026-09-02、市政一般報告、市が報告。\n8月13日から14日の豪雨で、市は災害対策本部を設け、9カ所の避難所を開設したと報告しました。\n令和8年8月千葉豪雨",
+      "verifiedAnswer": [],
+      "keywords": "8月の豪雨で市はどう動いた？ 令和8年8月千葉豪雨 市政一般報告",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-report-bus",
+      "recordId": "report-bus",
+      "member": null,
+      "date": "2026-09-02",
+      "publisher": "city",
+      "title": "市政一般報告 あびバス平和台ルート、9月1日に運行開始",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shiseihoushin/r8_ippan/20260902shiseiippan.html#cms66969",
+      "note": "2026年9月定例会、2026-09-02、市政一般報告、市が報告。\n市は9月1日、あびバスの6番目のルートとして、布佐駅南口と新木駅南口を結ぶ平和台ルートの運行を始めたと報告しました。\nあびバス平和台地区運行事業",
+      "verifiedAnswer": [],
+      "keywords": "あびバス平和台ルート、9月1日に運行開始 あびバス平和台地区運行事業 市政一般報告",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-report-child",
+      "recordId": "report-child",
+      "member": null,
+      "date": "2026-09-02",
+      "publisher": "city",
+      "title": "市政一般報告 保育料の第3子以降無償化を広げる検討",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shiseihoushin/r8_ippan/20260902shiseiippan.html#cmsE3D6C",
+      "note": "2026年9月定例会、2026-09-02、市政一般報告、市が報告。\n市は、0〜2歳児クラスの保育料で、第3子以降の無償化の対象を広げる方向で検討していると報告しました。\n多子世帯保育料軽減制度の拡充",
+      "verifiedAnswer": [],
+      "keywords": "保育料の第3子以降無償化を広げる検討 多子世帯保育料軽減制度の拡充 市政一般報告",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-report-otayori",
+      "recordId": "report-otayori",
+      "member": null,
+      "date": "2026-09-02",
+      "publisher": "city",
+      "title": "市政一般報告 介護の仕事に初めて関わる人と事業所をつなぐ",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shiseihoushin/r8_ippan/20260902shiseiippan.html#cms11829",
+      "note": "2026年9月定例会、2026-09-02、市政一般報告、市が報告。\n介護の経験がない人が有償ボランティアとして事業所の仕事に関われるよう、市がマッチングを支援する事業です。\n介護未経験者から介護の担い手となるまでの一体的支援事業",
+      "verifiedAnswer": [],
+      "keywords": "介護の仕事に初めて関わる人と事業所をつなぐ 介護未経験者から介護の担い手となるまでの一体的支援事業 市政一般報告",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-report-cashless",
+      "recordId": "report-cashless",
+      "member": null,
+      "date": "2026-09-02",
+      "publisher": "city",
+      "title": "市政一般報告 介護保険料などをキャッシュレスで納付",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shiseihoushin/r8_ippan/20260902shiseiippan.html#cmsDF5F6",
+      "note": "2026年9月定例会、2026-09-02、市政一般報告、市が報告。\n市は、税以外の公金でも、9月24日から二次元コード付き納付書でキャッシュレス納付ができるようになると報告しました。\n公金のキャッシュレス納付",
+      "verifiedAnswer": [],
+      "keywords": "介護保険料などをキャッシュレスで納付 公金のキャッシュレス納付 市政一般報告",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-report-kohokudai",
+      "recordId": "report-kohokudai",
+      "member": null,
+      "date": "2026-09-02",
+      "publisher": "city",
+      "title": "市政一般報告 湖北台市民センター、市が閉館予定の延長を報告",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shiseihoushin/r8_ippan/20260902shiseiippan.html#cmsB5DD2",
+      "note": "2026年9月定例会、2026-09-02、市政一般報告、市が報告。\n市は、湖北台市民センターの閉館予定を、2026年12月末から2027年3月末に延ばすと報告しました。\n湖北台市民センターについて",
+      "verifiedAnswer": [],
+      "keywords": "湖北台市民センター、市が閉館予定の延長を報告 湖北台市民センターについて 市政一般報告",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-report-window",
+      "recordId": "report-window",
+      "member": null,
+      "date": "2026-09-02",
+      "publisher": "city",
+      "title": "市政一般報告 市役所窓口の開庁時間短縮を検証",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shiseihoushin/r8_ippan/20260902shiseiippan.html#cms2E25B",
+      "note": "2026年9月定例会、2026-09-02、市政一般報告、市が報告。\n市は1月から試行していた市役所の窓口時間短縮を、9月から西別館や教育委員会を含む範囲に広げたと報告しました。\n市役所の窓口開庁時間の短縮",
+      "verifiedAnswer": [],
+      "keywords": "市役所窓口の開庁時間短縮を検証 市役所の窓口開庁時間の短縮 市政一般報告",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-resolution-1",
+      "recordId": "resolution-1",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "発議案第1号 非核三原則の堅持を国に求める",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/kaigi_unei/ikensyo.files/R8.9ikennnsho-dai1gou.pdf",
+      "note": "2026年9月定例会、2026-09-29、発議案第1号、可決。\n市議会は、核兵器を持たず、作らず、持ち込ませずという非核三原則を守るよう、国に意見書を出しました。\n非核三原則の堅持を求める意見書",
+      "verifiedAnswer": [],
+      "keywords": "非核三原則の堅持を国に求める 非核三原則の堅持を求める意見書 発議案第1号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-resolution-2",
+      "recordId": "resolution-2",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "発議案第2号 中学校給食費の完全無償化を国に求める",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/kaigi_unei/ikensyo.files/R8.9ikennnsho-dai2gou.pdf",
+      "note": "2026年9月定例会、2026-09-29、発議案第2号、可決。\n市議会は、中学校の学校給食にかかる保護者負担を国の制度でなくすよう求めました。\n中学校の給食費の完全無償化を早急に実現することを求める意見書",
+      "verifiedAnswer": [],
+      "keywords": "中学校給食費の完全無償化を国に求める 中学校の給食費の完全無償化を早急に実現することを求める意見書 発議案第2号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-resolution-3",
+      "recordId": "resolution-3",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "発議案第3号 2027年度の教育予算拡充を国に求める",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/kaigi_unei/ikensyo.files/R8.9ikennnsho-dai3gou.pdf",
+      "note": "2026年9月定例会、2026-09-29、発議案第3号、可決。\n市議会は、学校の教職員や教育環境を支える2027年度の国の教育予算を充実させるよう求めました。\n国における2027年度教育予算拡充に関する意見書",
+      "verifiedAnswer": [],
+      "keywords": "2027年度の教育予算拡充を国に求める 国における2027年度教育予算拡充に関する意見書 発議案第3号",
+      "checkedOn": "2026-11-18"
+    },
+    {
+      "id": "abiko-2026-09-resolution-4",
+      "recordId": "resolution-4",
+      "member": null,
+      "date": "2026-09-29",
+      "publisher": "city",
+      "title": "発議案第4号 義務教育費の国庫負担制度を維持するよう求める",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/kaigi_unei/ikensyo.files/R8.9ikennnsho-dai4gou.pdf",
+      "note": "2026年9月定例会、2026-09-29、発議案第4号、可決。\n市議会は、義務教育の機会を全国で保障するため、教職員給与などを国が負担する制度を維持するよう求めました。\n義務教育費国庫負担制度の堅持に関する意見書",
+      "verifiedAnswer": [],
+      "keywords": "義務教育費の国庫負担制度を維持するよう求める 義務教育費国庫負担制度の堅持に関する意見書 発議案第4号",
+      "checkedOn": "2026-11-18"
+    }
+  ],
+  "references": [
+    {
+      "id": "abiko-minutes-search",
+      "publisher": "city",
+      "title": "我孫子市議会 会議録検索",
+      "url": "https://ssp.kaigiroku.net/tenant/abiko/SpTop.html",
+      "note": "我孫子市が案内する会議録検索。発言者、会議の日、キーワードで本会議・委員会の会議録を確認できる。"
+    },
+    {
+      "id": "abiko-council-members",
+      "publisher": "city",
+      "title": "我孫子市議会 議員名簿",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/giinmeibo/index.html",
+      "note": "我孫子市議会の公開議員名簿。読み方を含む。"
+    }
+  ]
+}

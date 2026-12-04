@@ -1,0 +1,135 @@
+.abiko-chat-float {
+  position: fixed;
+  z-index: 1180;
+  inset-inline-end: max(126px, calc(env(safe-area-inset-right, 0px) + 112px));
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 258px;
+  height: 54px;
+  padding: 5px 6px 5px 18px;
+  border: 1px solid #72aa97;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 16px #102b2026;
+  color: #16553f;
+  text-decoration: none;
+  font-family: inherit;
+  line-height: 1.15;
+  font-size: .91rem;
+  font-weight: 700;
+  overflow: hidden;
+  transition: width .23s ease, padding .23s ease, background .18s ease;
+}
+
+.abiko-chat-float:hover {
+  background: #f0f8f3;
+  text-decoration: none;
+}
+
+.abiko-chat-float:focus-visible {
+  outline: 3px solid #237659;
+  outline-offset: 3px;
+}
+
+.abiko-chat-float-label {
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity .15s ease;
+}
+
+.abiko-chat-float-icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #daf0e5;
+}
+
+.abiko-chat-float.is-compact {
+  width: 50px;
+  height: 50px;
+  gap: 0;
+  padding-inline: 4px;
+}
+
+.abiko-chat-float.is-compact .abiko-chat-float-label {
+  width: 0;
+  opacity: 0;
+}
+
+.abiko-chat-dialog-open {
+  overflow: hidden;
+}
+
+.abiko-chat-dialog {
+  position: fixed;
+  inset: auto max(18px, env(safe-area-inset-right, 0px)) calc(17px + max(env(safe-area-inset-bottom, 0px), var(--chat-viewport-bottom, 0px))) auto;
+  width: min(590px, calc(100vw - 36px));
+  height: min(740px, calc(var(--chat-visible-height, 100dvh) - 34px));
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 1px solid #c9dacf;
+  border-radius: 22px;
+  background: #f4f8f5;
+  box-shadow: 0 18px 55px #102b2033;
+}
+
+.abiko-chat-dialog::backdrop {
+  background: #142a214a;
+}
+
+.abiko-chat-dialog iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 740px) {
+  .abiko-chat-float {
+    inset-inline: 50% auto;
+    translate: -50% 0;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    width: min(290px, calc(100vw - 151px));
+    height: 52px;
+    padding-inline-start: 12px;
+    font-size: clamp(.75rem, 3.55vw, .91rem);
+  }
+
+  .abiko-chat-float-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .abiko-chat-float.is-compact {
+    width: 46px;
+    height: 46px;
+  }
+
+  .abiko-chat-dialog {
+    width: 100%;
+    inset: auto 0 var(--chat-viewport-bottom, 0px);
+    height: calc(var(--chat-visible-height, 100dvh) - max(8px, env(safe-area-inset-top, 0px)));
+    border: 0;
+    border-radius: 18px 18px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abiko-chat-float,
+  .abiko-chat-float-label {
+    transition: none;
+  }
+}

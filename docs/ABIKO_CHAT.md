@@ -1,10 +1,14 @@
 # 我孫子のことをAIに聞く
 
-トップページの Pick UP の上と市議会トップから開けます。質問画面内の言語メニューで日本語、英語、簡体字中国語、ネパール語を選びます。回答の出典には資料の原題とリンクを表示します。画面の操作と言語選択は GitHub Pages 上で動き、生成する回答は Cloudflare Workers AI が処理します。
+各ページの下部にあるフローティングボタンから開けます。右上の×で、元のページの位置に戻れます。質問画面の Language メニューでは日本語、英語、簡体字中国語、ネパール語を選べます。文字サイズ、次の回答から使うやさしい日本語、画面と回答のふりがなも切り替えられます。回答の出典には資料のタイトルとリンクを表示します。画面の操作と言語選択は GitHub Pages 上で動き、生成する回答は Cloudflare Workers AI が処理します。
 
 ## 資料の対象
 
 初版の資料台帳は [abiko-chat-sources.json](../assets/data/abiko-chat-sources.json) です。ごみ、住民登録、子育て、教育、窓口、医療、介護、防災、議会、財政、交通、日本語教室など23分野・56資料を収録しています。我孫子市の資料を優先し、我孫子市民にも適用される千葉県、国の機関、千葉県国際交流センター、JR東日本の資料を参照します。
+
+議会の質問には、[議会データ](../assets/data/council-sessions.json) の52件を使います。議員の姓・氏名・読みや議案番号で関係する記録を選びます。議員名の一般的な発言質問では、確認済みの質問・答弁の要旨を先に案内します。2026年9月定例会の一般質問12件は、正式会議録の発言箇所へ直接リンクします。
+
+議会データを更新したら、`python3 scripts/sync_abiko_chat_council.py` でチャット用の索引を再生成してください。
 
 質問に関連する資料を台帳から選び、選ばれた市・県のHTMLページのうち最大2件は、回答時に本文の一部を取得します。資料の取得に失敗したときは、台帳で確認済みの情報を使います。サイト全体の全文検索、リンク先のPDF解析、リアルタイムの開設・運行状況の照会は対象外です。原資料で答えを確認できない場合は、関連資料や市公式サイトを案内します。
 
@@ -40,5 +44,7 @@ npx wrangler@4.170.0 deploy --config workers/abiko-chat/wrangler.toml
 生成された Worker URL の末尾に `/ask` を付け、[ask.html](../ask.html) の `abiko-chat-endpoint` メタタグに入力します。配信元を変える場合はメタタグの `data-site-origin` と [wrangler.toml](../workers/abiko-chat/wrangler.toml) の `ALLOWED_ORIGINS` を更新します。ローカル起動では関連資料を検索できます。AI接続の認証は Worker のバインディングで行われます。ブラウザにAPIキーを配布する設定はありません。
 
 現在のモデルは Gemma 4 26B A4B です。モデルや資料検索を変更した場合は、本番マージ前に4言語のAI回答で出典・数字・日付と原資料の対応を確認します。利用量は Cloudflare ダッシュボードで確認できます。Workers Free のデイリー枠を使い切った場合、翌リセットの日本時間9時までAI回答が停止し、引き続き資料を案内します。Cloudflareの混雑や一時的な通信障害には別の表示を使います。[Cloudflareの料金と上限](https://developers.cloudflare.com/workers-ai/platform/pricing/) [Workers AIのエラーコード](https://developers.cloudflare.com/workers-ai/platform/errors/)
+
+ぬまぴょんの画像はこのチャット用に生成した素材です。
 
 質問に氏名・住所などの個人情報を含めないよう画面に案内します。アプリ側は会話を永続保存せず、質問を Cloudflare に送って回答を生成します。 [Cloudflareのデータの取り扱い](https://developers.cloudflare.com/workers-ai/platform/data-usage/)
