@@ -436,3 +436,46 @@ test('verified household, child and library counts are served without AI in supp
     assert.ok(result.sources.every(isTrustedSource));
   }
 });
+
+test('Numapyon answers the Masakado introduction and historical follow-ups with reviewed sources', async context => {
+  const network = context.mock.method(globalThis, 'fetch', () => assert.fail('Reviewed history does not require a web fetch'));
+  const inference = context.mock.fn(() => assert.fail('Reviewed history does not use inference'));
+  const env = { ALLOWED_ORIGINS: origin, AI: { run: inference } };
+  const turn = (question, topic) => [{ question, topic, status: 'answer' }];
+
+  const profile = await worker.fetch(post('あなたはだれ？'), env).then(response => response.json());
+  assert.equal(profile.topic, 'numapyon');
+  assert.match(profile.paragraphs[0].text, /平将門/u);
+  const samples = [
+    ['将門って誰？我孫子と関係あるの？', 'ja', turn('あなたはだれ？', 'numapyon'), /940年.*下総国相馬郡.*將門神社.*將門の井戸.*保元物語.*確認できない/u, 'masakado-abiko'],
+    ['そのお城はどこ？', 'ja', turn('将門って誰？我孫子と関係あるの？', 'masakado'), /亭南.*諸説.*相馬郡.*倉庫跡.*確定していない/u, 'masakado-royal-seat'],
+    ['相馬は福島のこと？', 'ja', turn('将門って誰？', 'masakado'), /下総国相馬郡.*福島県相馬市.*鎌倉時代.*奥州/u, 'masakado-soma-city'],
+    ['将門の史跡はどこ？', 'ja', [], /日秀131.*日秀90.*首曲がり地蔵.*井戸.*柴崎神社/u, 'masakado-cultural-plan'],
+    ['日秀西遺跡って？', 'ja', [], /倉庫|正倉/u, 'masakado-hibiri-excavation'],
+    ['根戸城が居城？', 'ja', turn('将門の居城は？', 'masakado'), /中世の山城跡.*確認できない/u, 'masakado-nedo'],
+    ['きゅうりは輪切りにしないって？', 'ja', turn('日秀の将門の伝承は？', 'masakado'), /輪切り.*九曜紋.*伝承/u, 'masakado-abiko'],
+    ['Who is Taira no Masakado?', 'en', [], /Heian-period.*Hibiri.*Hōgen Monogatari/u, 'masakado-ishii'],
+    ['那座城在哪里？', 'zh-CN', turn('平将门是谁？', 'masakado'), /亭南.*相马郡.*仓库.*尚未确定/u, 'masakado-royal-seat'],
+    ['ताइरा नो मासाकादो को हुन्?', 'ne', [], /हेइआन.*हिबिरी/u, 'masakado-abiko'],
+  ];
+  for (const [question, language, turns, match, required] of samples) {
+    const result = await worker.fetch(post(question, language, { turns }), env).then(response => response.json());
+    assert.equal(result.status, 'answer', question);
+    assert.equal(result.topic, 'masakado', question);
+    assert.equal(result.direct, true, question);
+    assert.match(result.paragraphs.map(paragraph => paragraph.text).join(' '), match, question);
+    assert.ok(result.sources.some(source => source.id === required), question);
+    assert.ok(result.sources.every(isTrustedSource), question);
+    assert.ok(result.paragraphs.every(paragraph => paragraph.sourceIds.length && paragraph.sourceIds.every(id => result.sources.some(source => source.id === id))), question);
+  }
+
+  const simple = await worker.fetch(post('将門の居城は？', 'ja', { simpleJapanese: true }), env).then(response => response.json());
+  assert.match(simple.paragraphs[1].text, /昔の役所の倉庫/u);
+  assert.ok(simple.paragraphs[1].readings.some(item => item.word === '日秀' && item.reading === 'ひびり'));
+  for (const question of ['日秀地区のごみは？', '相馬市の人口は？', '東京の将門塚は？', '病院はどこにある？']) {
+    assert.equal(directAnswerTopic(question, 'masakado'), undefined, question);
+  }
+  assert.deepEqual(findIndexedSources(cityIndex, '何か関係あるの？'), []);
+  assert.equal(network.mock.callCount(), 0);
+  assert.equal(inference.mock.callCount(), 0);
+});

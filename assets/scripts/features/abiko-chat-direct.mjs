@@ -1,4 +1,4 @@
-import { isTrustedSource } from './abiko-chat-search.mjs?v=20261204-9';
+import { isTrustedSource } from './abiko-chat-search.mjs?v=20261205-1';
 
 const numapyon = /[ぬヌ][まマ][ぴピ][ょョ][んン](?: *ai)?|\bnumapyon(?: ai)?\b|नुमाप्योन(?: ai)?/iu;
 const identity = /^(?:(?:って|は|とは)?(?:何者|何|なに|誰|だれ)(?:なの|ですか)?|とは|の(?:自己紹介|プロフィール|設定|由来)(?:を?教えて(?:ください)?)?|と平?将門の関係(?:は)?|(?:what|who)(?: is|'s)|是谁|是什么|是誰|是什麼|(?:भनेको )?के हो|को हो|को परिचय)?$/u;
@@ -28,11 +28,40 @@ const simpleProfile = 'ぼくは手賀沼にすむなまず、ぬまぴょんだ
 const profileReadings = [{ word: '平将門', reading: 'たいらのまさかど' }];
 const populationReadings = [{ word: '人口', reading: 'じんこう' }, { word: '住民基本台帳', reading: 'じゅうみんきほんだいちょう' }];
 
-export function directAnswerTopic(question) {
+const masakadoName = /[将將][門门]|まさかど|マサカド|\bmasakado\b|मासाकादो/iu;
+const abikoHistory = /我[孫孙]子|日秀|手[賀贺]沼|\b(?:abiko|hibiri)\b|अबिको/u;
+const otherCity = /(?:千代田|大手町|東京|大阪|横浜|京都|名古屋|大阪市|柏市岩井)|\b(?:tokyo|chiyoda|o?temachi|osaka|kyoto)\b/u;
+const historicalViews = [
+  ['nedo', /根[戸户]城|nedo castle|नेदो (?:किल्ला|दुर्ग)/iu],
+  ['excavation', /日秀西|相馬郡衙|正倉|発掘|遗址|考古|excavat|hibiri[ -]?nishi|उत्खनन/u],
+  ['castle', /居[城館]|王城|築城|亭南|この城|その城|お城|城(?:は|って|が|の場所|があった|跡|を築)|都(?:を築|を作|があっ|はどこ)|\b(?:castle|fortress|royal seat|capital)\b|都城|宫城|城址|[那这這]座城|किल्ला|राजधानी/u],
+  ['soma', /相[馬马]|\bs[oō]ma\b|सोमा/u],
+  ['customs', /きゅうり|キュウリ|胡瓜|九曜|桔梗|成田山|cucumber|bellflower|黄瓜|काँक्रो/u],
+  ['sites', /日秀(?:の(?:伝承|ゆかり)|(?:は|って)どこ)|神社|観音寺|井戸|史跡|ゆかりの地|首曲がり地蔵|柴崎|行き方|見に行|見学|\b(?:shrine|temple|well|kannonji|visit|sites?)\b|观音寺|古迹|मन्दिर|इनार/u],
+];
+const historicalReference = /^(?:その|あの|さっきの|じゃあ|では|それ|日秀(?:は|って)どこ|[那这這]座城|相[馬马](?:は|って|のこと|是不是)|(?:居[城館]|王城|根戸城|お城|城|井戸|神社|史跡|きゅうり|キュウリ|桔梗|見学|行き方)(?:は|って|の|を|に|が|$)|(?:where|is|what).{0,30}\b(?:s[oō]ma|that castle|the shrine|the well)\b|त्यो|त्यस)/iu;
+
+function masakadoView(text, previousTopic) {
+  const local = abikoHistory.test(text);
+  const named = masakadoName.test(text);
+  if (!local && otherCity.test(text)) return;
+  const mode = historicalViews.find(([, pattern]) => pattern.test(text))?.[0];
+  if (named) return mode ?? 'overview';
+  if (/日秀西遺跡|相馬郡衙正倉跡|日秀観音|首曲がり地蔵|下総国相馬郡/u.test(text)) return mode;
+  const continues = previousTopic === 'masakado' || previousTopic === 'numapyon';
+  if (continues && text.length <= 95) {
+    if (mode && historicalReference.test(text)) return mode;
+    if (/^(?:さっきの|その|あの)?(?:武将|人)(?:って)?(?:誰|だれ)(?:なの|ですか)?$|^(?:さっきの(?:話|武将)|なんで我孫子と関係(?:あるの)?|我孫子と関係あるの|who was (?:that|he))$/u.test(text)) return 'overview';
+  }
+}
+
+export function directAnswerTopic(question, previousTopic) {
   const text = question.normalize('NFKC').toLowerCase().trim().replace(/^[「『]+|[？?！!。．.」』]+$/gu, '').replace(/\s+/gu, ' ').trim();
   const name = text.match(numapyon);
   if (addressesYou.test(text) || asksWhoYouAre.test(text) || (name && identity.test(text.replace(numapyon, '').trim()))) return 'numapyon';
   const query = name?.index === 0 ? text.slice(name[0].length).replace(/^[\s、,:]+/u, '') : text;
+  const history = masakadoView(query, previousTopic);
+  if (history) return `masakado-${history}`;
   if (childCount.test(query) || childPopulationQuestion.test(query)) return 'child-population';
   const band = query.match(ageBand);
   if (band) return band[1] ? 'under-15-population' : 'under-18-population';
@@ -50,11 +79,43 @@ function answer(topic, text, sources = [], readings) {
   };
 }
 
+const historyReadings = [
+  ...profileReadings,
+  { word: '將門神社', reading: 'まさかどじんじゃ' },
+  { word: '將門の井戸', reading: 'まさかどのいど' },
+  { word: '平安', reading: 'へいあん' },
+  { word: '日秀', reading: 'ひびり' },
+  { word: '観音寺', reading: 'かんのんじ' },
+  { word: '下総国', reading: 'しもうさのくに' },
+  { word: '相馬郡', reading: 'そうまぐん' },
+  { word: '将門記', reading: 'しょうもんき' },
+  { word: '亭南', reading: 'ていなん' },
+  { word: '保元物語', reading: 'ほうげんものがたり' },
+  { word: '正倉', reading: 'しょうそう' },
+];
+
+function masakadoAnswer(view, language, catalog, simpleJapanese) {
+  const topic = catalog?.topics.find(entry => entry.id === 'masakado');
+  const entries = topic?.verifiedAnswers?.[view];
+  if (!entries?.length) return;
+  const sources = new Map(topic.sources.filter(isTrustedSource).map(({ id, title, url, publisher, checkedOn }) =>
+    [id, { id, title, url, publisher, checkedOn }]));
+  const paragraphs = entries.map(entry => ({
+    text: language === 'ja' && simpleJapanese ? entry.jaSimple : entry[language],
+    sourceIds: entry.sourceIds,
+    readings: language === 'ja' ? historyReadings : undefined,
+  }));
+  const cited = [...new Set(paragraphs.flatMap(paragraph => paragraph.sourceIds))];
+  if (!cited.length || cited.some(id => !sources.has(id)) || paragraphs.some(paragraph => !paragraph.text)) return;
+  return { status: 'answer', topic: 'masakado', direct: true, paragraphs, sources: cited.map(id => sources.get(id)) };
+}
+
 export function directAnswer(topic, language, catalog, simpleJapanese = false) {
   if (!topic) return;
   if (topic === 'numapyon') {
     return answer(topic, simpleJapanese && language === 'ja' ? simpleProfile : profiles[language], [], language === 'ja' ? profileReadings : undefined);
   }
+  if (topic.startsWith('masakado-')) return masakadoAnswer(topic.slice('masakado-'.length), language, catalog, simpleJapanese);
   if (['child-population', 'under-15-population', 'under-18-population'].includes(topic)) {
     const source = catalog?.topics.find(entry => entry.id === 'population')?.sources.find(entry => entry.ageCounts);
     if (!isTrustedSource(source)) return;

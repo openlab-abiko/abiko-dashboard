@@ -22,7 +22,15 @@ sed -i 's/[[:blank:]]\+$//' assets/scripts/features/numapyon-3d.mjs
 
 ## 資料の対象
 
-確認済みの資料台帳は [abiko-chat-sources.json](../assets/data/abiko-chat-sources.json) です。ごみ、住民登録、子育て、教育、税、防災、議会、財政、交通、手賀沼の水質、リサイクルセンター整備など26分野・72資料を収録しています。[公式サイトのリンク索引](../assets/data/abiko-chat-official-index.json)には、市のサイトマップ、FAQ、オープンデータと各分野の案内から収集したページも含まれます。初回に150ページの案内を確認し、1,504件のタイトルとURLを収録しました。検索・取得・出典表示には、我孫子市、千葉県、国の機関の公式ホストを使います。台帳と[公式ホストの一覧](../assets/scripts/features/abiko-chat-search.mjs)で参照先を管理します。
+確認済みの資料台帳は [abiko-chat-sources.json](../assets/data/abiko-chat-sources.json) です。ごみ、住民登録、子育て、教育、税、防災、議会、財政、交通、手賀沼の水質、リサイクルセンター整備、平将門と日秀の伝承など27分野・80資料を収録しています。[公式サイトのリンク索引](../assets/data/abiko-chat-official-index.json)には、市のサイトマップ、FAQ、オープンデータと各分野の案内から収集したページも含まれます。初回に150ページの案内を確認し、1,504件のタイトルとURLを収録しました。検索・取得・出典表示には、我孫子市、千葉県、国の機関と、我孫子との関係を確認できる自治体の公式ホストを使います。台帳と[公式ホストの一覧](../assets/scripts/features/abiko-chat-search.mjs)で参照先を管理します。
+
+### 平将門と我孫子
+
+自己紹介に登場する平将門について、「将門って誰？我孫子と関係あるの？」から「そのお城はどこ？」「相馬は福島のこと？」まで続けて尋ねられます。資料台帳の `masakado` に、四言語の確認済み回答と段落ごとの出典を収録しました。この回答は固有名詞と直前の話題から選び、生成AIの利用枠を消費しません。
+
+- 我孫子市教育委員会の説明、御朱印案内と文化財保存活用地域計画を照合しました。旧下総国相馬郡の範囲、日秀の將門神社・観音寺・將門の井戸、幼少期を日秀で過ごしたという伝承を案内します。文化財計画には柴崎神社、首曲がり地蔵、きゅうりを輪切りにしない伝承も掲載されています。[我孫子と平将門](https://www.city.abiko.chiba.jp/event/shiseki_bunkazai/abikoisan/abkmasakado.html) · [文化財保存活用地域計画](https://www.city.abiko.chiba.jp/event/shiseki_bunkazai/bunkazaitiikikeikaku.files/05_02.3syou.pdf#page=33)
+- 柏市の歴史解説で、『将門記』にある「亭南」の王城と、『保元物語』などにある旧相馬郡の都を照合しました。亭南の場所には諸説があり、我孫子市内の居城の所在地は確認した資料では確定していません。日秀西遺跡の県指定史跡は古代の相馬郡の役所の倉庫跡と考えられています。[柏市の解説](https://www.city.kashiwa.lg.jp/bunka/about_kashiwa/culture/rekishi/rekishihakken/dai8kai.html) · [日秀西遺跡](https://www.city.abiko.chiba.jp/kouko/siteibunkazai/hibirinisi.html)
+- 下総国相馬郡と後世の福島県相馬市については、相馬氏が将門を祖とする伝承と、鎌倉時代末の奥州への移住を案内します。将門が活動した茨城県の拠点は、坂東市の石井営所跡の解説を参照できます。[相馬市の沿革](https://www.city.soma.fukushima.jp/shiseijoho/shinogaiyo/2862.html) · [坂東市・島広山と石井営所跡](https://www.city.bando.lg.jp/page/page000384.html)
 
 議会の質問には、[議会データ](../assets/data/council-sessions.json) の52件を使います。議員の姓・氏名・読みや議案番号で関係する記録を選びます。議員名の一般的な発言質問では、確認済みの質問・答弁の要旨を先に案内します。一般質問の出典は市公式の会議録検索案内へリンクし、発言日と発言者を示します。
 

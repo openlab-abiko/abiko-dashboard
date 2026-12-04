@@ -11,10 +11,13 @@ export const publishers = {
   city: { hosts: ['www.city.abiko.chiba.jp', 'www.library.city.abiko.chiba.jp'] },
   prefecture: { hosts: ['www.pref.chiba.lg.jp'] },
   national: { hosts: ['www.digital.go.jp', 'myna.go.jp', 'www.moj.go.jp', 'disaportal.gsi.go.jp', 'www.nta.go.jp'] },
+  kashiwa: { hosts: ['www.city.kashiwa.lg.jp'] },
+  soma: { hosts: ['www.city.soma.fukushima.jp'] },
+  bando: { hosts: ['www.city.bando.lg.jp'] },
 };
 
 const abiko = /我孫子|我孙子|\babiko\b|अबिको|आबिको|अबीको|湖北台|天王台|東我孫子|新木駅|布佐駅|手[賀贺]沼|\bteganuma\b|柏税務署|\bkashiwa tax office\b/iu;
-const elsewhere = /(?:柏|松戸|流山|取手|印西|船橋|千葉|成田|横浜|大阪|京都|海津|名古屋|福岡|札幌|仙台|川崎|神戸)市|東京都|東京(?:の|で)|大阪(?:の|で)|(?:北京|上海|纽约|大阪|横滨|柏市|大阪市|加德满都)|\b(?:tokyo|osaka|kyoto|kashiwa|matsudo|toride|nagareyama|yokohama|kathmandu|beijing|shanghai|new york)\b|टोकियो|टोक्यो|ओसाका|काठमाडौँ|काठमाडौं|काशिवा/u;
+const elsewhere = /(?:柏|松戸|流山|取手|印西|船橋|千葉|成田|横浜|大阪|京都|海津|名古屋|福岡|札幌|仙台|川崎|神戸|相馬|坂東|常総)市|東京都|東京(?:の|で)|大阪(?:の|で)|(?:北京|上海|纽约|大阪|横滨|柏市|大阪市|加德满都)|\b(?:tokyo|osaka|kyoto|kashiwa|matsudo|toride|nagareyama|yokohama|kathmandu|beijing|shanghai|new york)\b|टोकियो|टोक्यो|ओसाका|काठमाडौँ|काठमाडौं|काशिवा/u;
 const followUp = /^(?:それ|その|これって|では|じゃあ|いつ|どこ|いくら|必要な書類|持ち物|期限|料金|費用|工事費|建設費|内訳|値上がり|増額|進捗|市は|答弁|具体的|何と|what (?:about|else|did)|when|where|how (?:much|long)|and|then|哪些材料|需要什么|那|那么|什么时候|在哪里|多少钱|त्यस|त्यो|त्यही|कहिले|कहाँ|कति|के कागजात)/iu;
 const councilFollowUp = /答弁|どう答え|何と答え|(?:市|市長|教育長|部長)は.{0,24}(?:答え|説明|対応)/u;
 const normalize = value => value.normalize('NFKC').toLowerCase()

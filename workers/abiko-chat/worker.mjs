@@ -328,7 +328,7 @@ export default {
     const previous = turns.at(-1);
     const conversation = conversationReply(question, language, previous);
     if (conversation) return reply(conversation);
-    const direct = directAnswer(directAnswerTopic(question), language, catalog, input.simpleJapanese);
+    const direct = directAnswer(directAnswerTopic(question, previous?.topic), language, catalog, input.simpleJapanese);
     if (direct) return reply(direct);
     if (!previous?.topic && genericQuestion.test(question)) return reply({ status: 'insufficient', needsDetail: true, sources: [] });
     let query = continuationText(question, previous);

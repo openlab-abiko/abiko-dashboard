@@ -1209,6 +1209,206 @@
           "note": "我孫子市における障害福祉サービスの内容と利用の案内。"
         }
       ]
+    },
+    {
+      "id": "masakado",
+      "label": "平将門と我孫子・日秀の伝承",
+      "keywords": [
+        "平将門",
+        "将門",
+        "將門",
+        "まさかど",
+        "マサカド",
+        "日秀観音",
+        "首曲がり地蔵",
+        "日秀西遺跡",
+        "相馬郡衙",
+        "下総国相馬郡",
+        "石井営所",
+        "masakado",
+        "hibiri",
+        "平将门",
+        "下总国相马郡",
+        "मासाकादो"
+      ],
+      "sources": [
+        {
+          "id": "masakado-abiko",
+          "publisher": "city",
+          "title": "我孫子と平将門",
+          "url": "https://www.city.abiko.chiba.jp/event/shiseki_bunkazai/abikoisan/abkmasakado.html",
+          "note": "我孫子市教育委員会の解説。平将門は平安時代中期の武将で、下総国の猿島郡・豊田郡（現在の茨城県坂東市・常総市周辺）が本拠とされ、940年に討たれた。現在の我孫子は旧下総国相馬郡。『将門記』には相馬郡大井津の記述がある。日秀に將門神社・観音寺・將門の井戸があり、桔梗を植えない、九曜紋に似た断面のきゅうりを輪切りにしないなどの伝承が残る。",
+          "checkedOn": "2026-12-05"
+        },
+        {
+          "id": "masakado-royal-seat",
+          "publisher": "kashiwa",
+          "title": "柏に生きる将門伝説を追って（柏市歴史デジタルミュージアム）",
+          "url": "https://www.city.kashiwa.lg.jp/bunka/about_kashiwa/culture/rekishi/rekishihakken/dai8kai.html",
+          "note": "柏市の解説では『将門記』に下総国の亭南に王城を建設したとする記述があり、亭南の比定地は諸説ある。後世の『保元物語』『神皇正統記』『太平記』には下総国相馬郡に都を造ったという記述がある。旧相馬郡は千葉県北部から茨城県南部にかけての地域。史料に登場する都の話から、現在の我孫子の特定地点に将門本人の居城があったとは確定できない。",
+          "checkedOn": "2026-12-05"
+        },
+        {
+          "id": "masakado-hibiri",
+          "publisher": "city",
+          "title": "我孫子市内でいただける御朱印（日秀の將門神社・観音寺）",
+          "url": "https://www.city.abiko.chiba.jp/event/kanko/kankojoho/gosyuin_abiko.html",
+          "note": "将門が幼少期に日秀に住んでいたという伝承を市が紹介。將門神社は我孫子市日秀131、観音寺（日秀観音）は我孫子市日秀90。観音寺には守本尊と伝わる聖観世音菩薩と、首曲がり地蔵がある。",
+          "checkedOn": "2026-12-05"
+        },
+        {
+          "id": "masakado-cultural-plan",
+          "publisher": "city",
+          "title": "我孫子市文化財保存活用地域計画（平将門伝承の地図・一覧、PDF）",
+          "url": "https://www.city.abiko.chiba.jp/event/shiseki_bunkazai/bunkazaitiikikeikaku.files/05_02.3syou.pdf#page=33",
+          "note": "第3章の紙面92～93ページに平将門伝承と関連する我孫子遺産の地図・一覧がある。軍馬のための將門の井戸、観音寺の聖観世音菩薩と首曲がり地蔵、武運を祈ったとされる柴崎神社などを伝承として記録。『湖北村誌』（1920年刊）を将門伝承の記述がある最古の郷土資料としている。",
+          "checkedOn": "2026-12-05"
+        },
+        {
+          "id": "masakado-hibiri-excavation",
+          "publisher": "city",
+          "title": "日秀西遺跡（相馬郡衙正倉跡）",
+          "url": "https://www.city.abiko.chiba.jp/kouko/siteibunkazai/hibirinisi.html",
+          "note": "日秀西遺跡の建物跡は、税にあたる稲などを保管した古代の相馬郡の役所の倉庫群と考えられ、千葉県の指定史跡。所在地は我孫子市日秀で県立特別支援学校内。市の考古学資料は郡衙正倉跡として紹介している。",
+          "checkedOn": "2026-12-05"
+        },
+        {
+          "id": "masakado-soma-city",
+          "publisher": "soma",
+          "title": "沿革・あゆみ（福島県相馬市）",
+          "url": "https://www.city.soma.fukushima.jp/shiseijoho/shinogaiyo/2862.html",
+          "note": "福島県相馬市の沿革は、相馬氏が平将門を祖とする伝承と結び付く一族で、鎌倉時代末に下総国から奥州に移住したと説明する。平将門の時代の下総国相馬郡と、後の奥州相馬氏や現在の福島県相馬市の地理と時代を分けて扱う。",
+          "checkedOn": "2026-12-05"
+        },
+        {
+          "id": "masakado-ishii",
+          "publisher": "bando",
+          "title": "島広山･石井営所跡（坂東市）",
+          "url": "https://www.city.bando.lg.jp/page/page000384.html",
+          "note": "茨城県坂東市の解説。市内の島広山・石井営所跡を、平将門の活動の拠点として案内する。我孫子の日秀とは別の場所。",
+          "checkedOn": "2026-12-05"
+        },
+        {
+          "id": "masakado-nedo",
+          "publisher": "city",
+          "title": "根戸城跡（我孫子市の考古資料）",
+          "url": "https://www.city.abiko.chiba.jp/kouko/tenjishitsu/chukinsei/nedozyo.html",
+          "note": "我孫子市は根戸城跡を、手賀沼を南に望む台地の縁にある中世の山城跡として紹介。将門本人の居城を示す資料として扱わない。",
+          "checkedOn": "2026-12-05"
+        }
+      ],
+      "verifiedAnswers": {
+        "overview": [
+          {
+            "sourceIds": ["masakado-abiko", "masakado-ishii"],
+            "ja": "ぼくが釣り人から聞いた物語に出てくる、平安時代の武将だヌマ。平将門は今の茨城県坂東市や常総市のあたりを拠点にして、朝廷と争い、940年に討たれたヌマ。",
+            "jaSimple": "平将門は、平安時代の武士だヌマ。今の茨城県で活動し、都の朝廷と戦ったヌマ。",
+            "en": "Taira no Masakado is the Heian-period warrior from the story I heard by the lake. He was based around present-day Bandō and Jōsō in Ibaraki, rebelled against the imperial court, and was killed in 940.",
+            "zh-CN": "平将门是我在湖边听说的那位平安时代武将。他以今天茨城县坂东市、常总市一带为据点，与朝廷对抗，于940年战死。",
+            "ne": "ताइरा नो मासाकादो मैले तालको किनारमा कथा सुनेका हेइआन कालका योद्धा हुन्। उनको आधार आजको इबाराकी प्रान्तको बान्दो र जोसो सहर वरिपरि थियो। उनी राजदरबारविरुद्ध लडे र सन् ९४० मा मारिए।"
+          },
+          {
+            "sourceIds": ["masakado-abiko", "masakado-hibiri"],
+            "ja": "我孫子にもゆかりがあるヌマ。今の我孫子市域は昔の下総国相馬郡に入っていたヌマ。日秀には將門神社、観音寺、將門の井戸があり、将門が幼いころ日秀に住んだという言い伝えもあるヌマ。",
+            "jaSimple": "今の我孫子市は、昔の相馬郡の一部だったヌマ。日秀には、將門神社、観音寺、將門の井戸があるヌマ。将門が子どものころ日秀に住んだという話も伝わっているヌマ。",
+            "en": "Abiko has a connection too. It was part of the old Sōma District in Shimōsa Province. In Hibiri you can find Masakado Shrine, Kannonji Temple and Masakado’s Well. Local tradition says Masakado lived in Hibiri as a child.",
+            "zh-CN": "我孙子市也与他有关。这里过去属于下总国相马郡。日秀地区有将门神社、观音寺和将门井，当地还流传着他童年曾住在日秀的故事。",
+            "ne": "अबिकोको पनि उनीसँग सम्बन्ध छ। आजको अबिको पुरानो शिमोउसाको सोमा जिल्लाभित्र पर्थ्यो। हिबिरीमा मासाकादो मन्दिर, कान्नोन्जी मन्दिर र मासाकादोको इनार छन्। उनी बाल्यकालमा हिबिरीमा बसेको किंवदन्ती छ।"
+          },
+          {
+            "sourceIds": ["masakado-royal-seat", "masakado-hibiri-excavation"],
+            "ja": "後の『保元物語』には、将門がその相馬郡に都を築いたという話も載るヌマ。我孫子に本人の居城があったか、具体的な場所は公的な資料からは確認できないヌマ。",
+            "jaSimple": "後の時代の本には、将門が相馬郡に都を作ったという話があるヌマ。我孫子に将門の城があったかは、今ある資料からは分からないヌマ。",
+            "en": "A later account, the Hōgen Monogatari, says he built a capital in that Sōma District. The official sources I checked leave the location uncertain, including whether he had a castle in what is now Abiko.",
+            "zh-CN": "后世的《保元物语》记载他在这个相马郡建造都城。我查到的官方资料尚无法确认具体地点，也无法确定他是否在今天的我孙子市有居城。",
+            "ne": "पछि लेखिएको होगेन मोनोगातारीमा उनले त्यही सोमा जिल्लामा राजधानी बनाएको कथा छ। मैले हेरेका आधिकारिक स्रोतबाट त्यसको ठेगाना वा आजको अबिकोमा उनको किल्ला थियो कि थिएन भन्ने पुष्टि हुँदैन।"
+          }
+        ],
+        "castle": [
+          {
+            "sourceIds": ["masakado-royal-seat", "masakado-abiko"],
+            "ja": "我孫子につながる城の話はあるヌマ。柏市の解説によると、『将門記』には下総国の「亭南」に王城を築いたという記述があり、亭南がどこかは諸説あるヌマ。後の『保元物語』などでは、今の我孫子も含まれた下総国相馬郡に都を築いたと語られるヌマ。",
+            "jaSimple": "昔の本には、将門が下総国に城を作ったという話があるヌマ。後の本では、都を作った場所は相馬郡だと書かれているヌマ。今の我孫子も、昔はその相馬郡の一部だったヌマ。",
+            "en": "There is a castle story that connects to Abiko. Kashiwa City explains that the Shōmonki places Masakado’s royal fortress at a place called Teinan in Shimōsa, whose location is disputed. Later works such as the Hōgen Monogatari put his capital in Sōma District, which included present-day Abiko.",
+            "zh-CN": "有一个与我孙子市有关的筑城传说。柏市介绍，《将门记》说平将门在下总国的「亭南」建造王城，但亭南的地点有多种说法。后世的《保元物语》等把都城写在下总国相马郡，今天的我孙子市曾属于该郡。",
+            "ne": "अबिकोसँग जोडिने किल्लाको कथा छ। काशिवा नगरको व्याख्याअनुसार, शोमोनकीमा मासाकादोले शिमोउसाको तेइनानमा राजकिल्ला बनाएको उल्लेख छ। तेइनानको स्थानबारे फरक मत छन्। पछिको होगेन मोनोगातारीमा राजधानी सोमा जिल्लामा बनाएको भनिन्छ। आजको अबिको त्यही जिल्लाभित्र पर्थ्यो।"
+          },
+          {
+            "sourceIds": ["masakado-hibiri", "masakado-hibiri-excavation", "masakado-royal-seat"],
+            "ja": "日秀には将門が幼少期に住んだという言い伝えがあるヌマ。同じ日秀の日秀西遺跡では、郡の役所の倉庫跡と考えられる建物跡が発掘され、県の史跡に指定されているヌマ。将門本人の居城の場所は、これらの資料では確定していないヌマ。",
+            "jaSimple": "日秀に将門が子どものころ住んだ、という言い伝えがあるヌマ。日秀で掘って見つかったのは、昔の役所の倉庫と考えられる建物の跡だヌマ。将門本人の城がどこだったかは、まだ分からないヌマ。",
+            "en": "Hibiri has a tradition that Masakado lived there as a child. At the Hibiri-nishi archaeological site, excavations found what the city identifies as district government storehouses, now a prefectural historic site. The sources leave the location of Masakado’s own castle unresolved.",
+            "zh-CN": "日秀流传着平将门童年在此居住的故事。日秀西遗址出土的建筑遗迹被认为是古代郡官署的仓库，已列为千叶县指定史迹。这些资料尚未确定平将门本人的居城地点。",
+            "ne": "मासाकादो बाल्यकालमा हिबिरीमा बसेको किंवदन्ती छ। हिबिरी–निशीमा उत्खननबाट भेटिएका भवनका अवशेष पुरानो जिल्ला कार्यालयका भण्डार मानिन्छन्। यो चिबा प्रान्तले तोकेको ऐतिहासिक स्थल हो। उनका आफ्नै किल्लाको स्थान यी स्रोतबाट निश्चित हुँदैन।"
+          }
+        ],
+        "sites": [
+          {
+            "sourceIds": ["masakado-hibiri", "masakado-abiko"],
+            "ja": "我孫子で見るなら日秀だヌマ。將門神社は日秀131、日秀観音と呼ばれる観音寺は日秀90にあるヌマ。観音寺には将門の守り本尊と伝わる聖観世音菩薩と、首曲がり地蔵がいるヌマ。",
+            "jaSimple": "日秀に行くと、將門神社（日秀131）と観音寺（日秀90）があるヌマ。観音寺には、将門を守ったと伝えられる仏さまや、首曲がり地蔵があるヌマ。",
+            "en": "Start in Hibiri, Abiko. Masakado Shrine is at Hibiri 131, and Kannonji Temple, also known as Hibiri Kannon, is at Hibiri 90. The temple has a Kannon image said to have protected Masakado and a Jizō figure known for its turned head.",
+            "zh-CN": "在我孙子市，可以去日秀一带看看。将门神社位于日秀131，俗称日秀观音的观音寺在日秀90。寺内有相传守护将门的圣观世音菩萨像和一尊歪头地藏像。",
+            "ne": "अबिकोमा हेर्न हिबिरीबाट सुरु गर्न सक्नुहुन्छ। मासाकादो मन्दिर हिबिरी १३१ मा र हिबिरी कान्नोन भनिने कान्नोन्जी मन्दिर हिबिरी ९० मा छ। कान्नोन्जीमा मासाकादोको रक्षक मानिने कान्नोनको मूर्ति र टाउको मोडेको जिजोको मूर्ति छन्।"
+          },
+          {
+            "sourceIds": ["masakado-cultural-plan"],
+            "ja": "將門の井戸は軍馬のために掘られたと伝わっているヌマ。市の文化財計画には、将門が武運を祈ったとされる柴崎神社も載っているヌマ。資料の地図で場所をたどれるヌマ。",
+            "jaSimple": "將門の井戸は、将門の馬のために作ったと言われているヌマ。将門がお祈りをしたと言われる柴崎神社も、資料の地図で探せるヌマ。",
+            "en": "Masakado’s Well is said to have been dug for his horses. The city’s heritage plan also lists Shibasaki Shrine, where he is said to have prayed for success in battle. The plan has a map of the sites.",
+            "zh-CN": "将门井相传是为军马开凿的。市文化遗产计划还收录了相传将门祈求武运的柴崎神社，可以用计划中的地图查找这些地点。",
+            "ne": "मासाकादोको इनार उनका घोडाका लागि खनिएको भनिन्छ। उनले युद्धमा सफलताको कामना गरेको मानिने शिबासाकी मन्दिर पनि नगरको सम्पदा योजनामा छ। योजनाको नक्सामा ती स्थान देख्न सकिन्छ।"
+          }
+        ],
+        "soma": [
+          {
+            "sourceIds": ["masakado-abiko", "masakado-royal-seat"],
+            "ja": "将門の話に出てくる相馬は、今の我孫子などを含んでいた下総国相馬郡だヌマ。『将門記』には相馬郡の大井津が登場するヌマ。後の『保元物語』では、相馬郡に都を築いたという話になっているヌマ。",
+            "jaSimple": "昔の相馬郡には、今の我孫子市も入っていたヌマ。将門について書いた『将門記』に、その相馬郡の港が出てくるヌマ。",
+            "en": "The Sōma in these Masakado stories is the old Sōma District of Shimōsa, which included today’s Abiko. The Shōmonki mentions its port, Ōitsu. The later Hōgen Monogatari places Masakado’s capital in the district.",
+            "zh-CN": "将门故事里的相马，是包括今天我孙子市在内的下总国相马郡。《将门记》提到相马郡的大井津港。后世的《保元物语》把他所建的都城写在该郡。",
+            "ne": "मासाकादोको कथामा आएको सोमा पुरानो शिमोउसाको सोमा जिल्ला हो। आजको अबिको पनि त्यसमा पर्थ्यो। शोमोनकीमा जिल्लाको ओइत्सु बन्दरगाह र पछि लेखिएको होगेन मोनोगातारीमा त्यही जिल्लामा राजधानी बनाएको कथा छ।"
+          },
+          {
+            "sourceIds": ["masakado-soma-city", "masakado-royal-seat"],
+            "ja": "今の福島県相馬市にも将門とのつながりが語られるヌマ。将門を祖とする伝承を持つ相馬氏が、鎌倉時代の末に下総から奥州へ移り住んだと、相馬市は説明しているヌマ。",
+            "jaSimple": "今の福島県相馬市にも将門の話が伝わるヌマ。将門を先祖と伝える相馬氏が、ずっと後に下総から福島の方へ移ったヌマ。",
+            "en": "Present-day Sōma City in Fukushima has its own connection. The city describes how the Sōma clan, which claimed Masakado as an ancestor, moved from Shimōsa to Ōshū late in the Kamakura period.",
+            "zh-CN": "今天福岛县相马市也传有渊源。该市介绍，相马氏传说以平将门为祖先，在镰仓时代末期从下总迁往奥州。",
+            "ne": "आजको फुकुसिमाको सोमा सहरमा पनि मासाकादोसँगको सम्बन्धको कथा छ। त्यहाँको नगरका अनुसार, मासाकादोलाई पुर्खा मान्ने सोमा वंश कामाकुरा कालको अन्त्यमा शिमोउसाबाट ओशु सरेको थियो।"
+          }
+        ],
+        "excavation": [
+          {
+            "sourceIds": ["masakado-hibiri-excavation", "masakado-hibiri"],
+            "ja": "日秀西遺跡で見つかったのは、古代の相馬郡の役所が税の稲などを保管していた正倉の跡と考えられているヌマ。千葉県指定の史跡だヌマ。日秀には将門が幼いころに住んだという言い伝えがあり、発掘された建物と将門本人の関係は資料から特定できないヌマ。",
+            "jaSimple": "日秀西遺跡で見つかったのは、昔の役所が稲などを置いた倉庫の跡と考えられているヌマ。千葉県が史跡に指定しているヌマ。将門が日秀に住んだという話もあるけど、この建物と将門の関係は分からないヌマ。",
+            "en": "Abiko explains that the excavated buildings at Hibiri-nishi were probably storehouses for taxes such as rice, used by the ancient Sōma District government. The remains are a Chiba Prefecture historic site. Hibiri’s tradition about Masakado’s childhood does not establish a link between him and those buildings.",
+            "zh-CN": "我孙子市把日秀西遗址出土的建筑遗迹解释为古代相马郡官署存放稻谷等赋税的正仓。这里是千叶县指定史迹。虽然当地传说将门幼年住过日秀，现有资料尚无法确定他与这些建筑的关系。",
+            "ne": "अबिको नगरका अनुसार हिबिरी–निशीमा भेटिएका अवशेष पुरानो सोमा जिल्ला कार्यालयले करको धान आदि राख्ने भण्डारका हुन सक्छन्। यो चिबा प्रान्तले तोकेको ऐतिहासिक स्थल हो। मासाकादो बाल्यकालमा हिबिरीमा बसेको किंवदन्ती छ, तर ती भवनसँग उनको सम्बन्ध पुष्टि भएको छैन।"
+          }
+        ],
+        "customs": [
+          {
+            "sourceIds": ["masakado-abiko", "masakado-cultural-plan"],
+            "ja": "日秀では、きゅうりを輪切りにすると将門の九曜紋に似た断面になるので、輪切りにしないという言い伝えがあるヌマ。桔梗御前の名にちなんで桔梗を植えないという話も、市が将門伝承として紹介しているヌマ。",
+            "jaSimple": "日秀には、きゅうりを輪切りにしないという話があるヌマ。輪切りの形が、将門のしるしに似ているからだヌマ。桔梗を植えないという昔の話もあるヌマ。",
+            "en": "One Hibiri tradition says people avoided cutting cucumbers into rounds because the cross-section resembled Masakado’s nine-star crest. The city also records a tradition of avoiding bellflowers, Kikyō, because of the story of Kikyō no Mae.",
+            "zh-CN": "日秀有一种说法，黄瓜切成圆片时的剖面像将门的九曜纹，所以避免这样切。市政府也记录了因桔梗御前的故事而不种桔梗的传承。",
+            "ne": "हिबिरीमा काँक्रो गोलो गरी नकाट्ने किंवदन्ती छ, किनभने काटेको भाग मासाकादोको नौतारे चिह्नजस्तो देखिन्छ। किक्यो नो माएसँग जोडिएको कथाका कारण किक्यो फूल नरोप्ने परम्परा पनि नगरले उल्लेख गरेको छ।"
+          }
+        ],
+        "nedo": [
+          {
+            "sourceIds": ["masakado-nedo", "masakado-royal-seat"],
+            "ja": "根戸城跡は、手賀沼を南に望む台地にある中世の山城跡として市が紹介しているヌマ。平安時代の将門の王城については場所に諸説あり、根戸城を将門本人の居城と特定できる根拠は、この資料からは確認できないヌマ。",
+            "jaSimple": "根戸城跡は、手賀沼の近くにある中世の城の跡だヌマ。将門本人の城の場所は、確認した資料からは分からないヌマ。",
+            "en": "Abiko describes Nedo Castle as a medieval hilltop castle site overlooking Lake Teganuma. The location of Masakado’s Heian-era royal fortress is disputed, and these sources do not identify Nedo as his castle.",
+            "zh-CN": "我孙子市介绍，根户城是俯瞰手贺沼的中世纪山城遗址。平安时代平将门的王城位置有多种说法，查到的资料尚不足以认定根户城是他的居城。",
+            "ne": "अबिको नगरले नेदो किल्लालाई तेगानुमा ताल देखिने डाँडाको मध्यकालीन किल्लाको अवशेष भन्छ। हेइआन कालका मासाकादोको राजकिल्लाको स्थानबारे फरक मत छन्। यी स्रोतले नेदो उनको किल्ला थियो भन्ने पुष्टि गर्दैनन्।"
+          }
+        ]
+      }
     }
   ]
 }

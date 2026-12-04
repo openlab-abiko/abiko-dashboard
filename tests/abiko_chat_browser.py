@@ -264,6 +264,41 @@ def check_recent_conversation(browser, base, html):
     page.close()
 
 
+def check_masakado(browser, base, html, reports):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+    block_external(page, base)
+    endpoint = base + "chat-masakado-api"
+    test_html = re.sub(r'(name="abiko-chat-endpoint" content=")[^"]*(")', rf'\g<1>{endpoint}\2', html)
+    page.route(base + ASK, lambda route: route.fulfill(content_type="text/html", body=test_html))
+    requests = []
+
+    def unexpected_api(route):
+        requests.append(route.request.post_data_json)
+        route.abort()
+
+    page.route(endpoint, unexpected_api)
+    page.goto(base + ASK)
+    question = page.get_by_role("textbox", name="質問を入力")
+    latest = page.locator(".chat-reply").last
+    for sample, action, expected in [
+        ("あなたはだれ？", "聞いてみる", "平将門"),
+        ("将門って誰？我孫子と関係あるの？", "送信", "下総国相馬郡"),
+        ("そのお城はどこ？", "送信", "将門本人の居城の場所は"),
+        ("相馬は福島のこと？", "送信", "福島県相馬市"),
+    ]:
+        question.fill(sample)
+        page.get_by_role("button", name=action, exact=True).click()
+        expect(latest).to_contain_text(expected)
+        expect(latest).not_to_contain_text("道路関係のお知らせ")
+    expect(latest.locator(".chat-source-title[href*='city.soma.fukushima.jp']")).to_have_count(1)
+    page.locator("#chat-ruby").check()
+    expect(page.locator("rt").filter(has_text="ひびり").first).to_have_count(1)
+    if reports:
+        page.screenshot(path=reports / "abiko-chat-masakado-390.png", animations="disabled")
+    assert requests == [], requests
+    page.close()
+
+
 def check_overlay(browser, base, reports):
     user_agent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/137.0 Mobile/15E148 Safari/604.1"
     for width in (320, 390, 768, 1440):
@@ -394,6 +429,7 @@ def main():
             check_pages(browser, base, args.screenshots)
             check_api_view(browser, base, html, args.screenshots)
             check_recent_conversation(browser, base, html)
+            check_masakado(browser, base, html, args.screenshots)
             check_overlay(browser, base, args.screenshots)
         browser.close()
     print("PASS: Pages preview, 4 widths, rotating examples, grouped controls, keyboard viewport, 4 languages, text preferences and quota.")

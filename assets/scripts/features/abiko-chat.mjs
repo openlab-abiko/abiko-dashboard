@@ -1,8 +1,8 @@
-import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261204-9';
+import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261205-1';
 import { detectQuestionLanguage, withNumaEnding } from './abiko-chat-language.mjs?v=20261204-9';
-import { directAnswer, directAnswerTopic } from './abiko-chat-direct.mjs?v=20261204-10';
+import { directAnswer, directAnswerTopic } from './abiko-chat-direct.mjs?v=20261205-1';
 import { continuationText, conversationReply, hasContinuation } from './abiko-chat-conversation.mjs?v=20261204-10';
-import { findIndexedSources } from './abiko-chat-index.mjs?v=20261204-10';
+import { findIndexedSources } from './abiko-chat-index.mjs?v=20261205-1';
 import { writeWithRuby } from './abiko-chat-ruby.mjs';
 
 const japaneseTitle = ['我孫子のことを', 'ぬまぴょんAIに聞く'];
@@ -29,7 +29,7 @@ const copy = {
     rate: '短時間の質問が上限に達したヌマ。少し時間をおいてから試してヌマ。',
     invalid: '500文字以内で質問を入力してヌマ。',
     visit: '我孫子市公式サイト',
-    providers: { city: '我孫子市', prefecture: '千葉県', national: '国の機関' },
+    providers: { city: '我孫子市', prefecture: '千葉県', national: '国の機関', kashiwa: '柏市', soma: '相馬市', bando: '坂東市' },
   },
   en: {
     title: 'Ask Numapyon AI about Abiko',
@@ -53,7 +53,7 @@ const copy = {
     rate: 'Too many questions in a short time. Please wait a moment and try again.',
     invalid: 'Please enter a question of up to 500 characters.',
     visit: 'Abiko City official website',
-    providers: { city: 'Abiko City', prefecture: 'Chiba Prefecture', national: 'National government' },
+    providers: { city: 'Abiko City', prefecture: 'Chiba Prefecture', national: 'National government', kashiwa: 'Kashiwa City', soma: 'Sōma City', bando: 'Bandō City' },
   },
   'zh-CN': {
     title: '向 Numapyon AI 咨询我孙子市',
@@ -77,7 +77,7 @@ const copy = {
     rate: '短时间内提问次数过多。请稍后再试。',
     invalid: '请输入不超过 500 个字符的问题。',
     visit: '我孙子市官方网站',
-    providers: { city: '我孙子市', prefecture: '千叶县', national: '日本政府机构' },
+    providers: { city: '我孙子市', prefecture: '千叶县', national: '日本政府机构', kashiwa: '柏市', soma: '相马市', bando: '坂东市' },
   },
   ne: {
     title: 'अबिकोबारे Numapyon AI लाई सोध्नुहोस्',
@@ -101,7 +101,7 @@ const copy = {
     rate: 'छोटो समयमा धेरै प्रश्न सोधिएका छन्। केही बेर पर्खेर फेरि प्रयास गर्नुहोस्।',
     invalid: 'कृपया ५०० अक्षरसम्मको प्रश्न लेख्नुहोस्।',
     visit: 'अबिको नगरको आधिकारिक वेबसाइट',
-    providers: { city: 'अबिको नगर', prefecture: 'चिबा प्रान्त', national: 'जापान सरकार' },
+    providers: { city: 'अबिको नगर', prefecture: 'चिबा प्रान्त', national: 'जापान सरकार', kashiwa: 'काशिवा नगर', soma: 'सोमा नगर', bando: 'बान्दो नगर' },
   },
 };
 
@@ -472,7 +472,7 @@ function loadJson(path) {
 }
 
 function loadCatalog() {
-  catalogRequest ??= loadJson('assets/data/abiko-chat-sources.json?v=20261204-9').catch(error => {
+  catalogRequest ??= loadJson('assets/data/abiko-chat-sources.json?v=20261205-1').catch(error => {
     catalogRequest = undefined;
     throw error;
   });
@@ -500,7 +500,7 @@ async function searchLocally(text) {
 async function ask(text, lang, signal) {
   const conversation = conversationReply(text, lang, recentTurns.at(-1));
   if (conversation) return conversation;
-  const topic = directAnswerTopic(text);
+  const topic = directAnswerTopic(text, recentTurns.at(-1)?.topic);
   if (topic) {
     const catalog = topic === 'numapyon' ? undefined : await loadCatalog().catch(() => null);
     if (signal.aborted) return;
