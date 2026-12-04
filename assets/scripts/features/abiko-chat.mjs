@@ -1,6 +1,6 @@
-import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261204-3';
-import { detectQuestionLanguage, withNumaEnding } from './abiko-chat-language.mjs?v=20261204-7';
-import { directAnswer, directAnswerTopic } from './abiko-chat-direct.mjs?v=20261204-8';
+import { findSources, isTrustedSource } from './abiko-chat-search.mjs?v=20261204-9';
+import { detectQuestionLanguage, withNumaEnding } from './abiko-chat-language.mjs?v=20261204-9';
+import { directAnswer, directAnswerTopic } from './abiko-chat-direct.mjs?v=20261204-9';
 import { writeWithRuby } from './abiko-chat-ruby.mjs';
 
 const japaneseTitle = ['我孫子のことを', 'ぬまぴょんAIに聞く'];
@@ -422,7 +422,7 @@ function loadJson(path) {
 }
 
 function loadCatalog() {
-  catalogRequest ??= loadJson('assets/data/abiko-chat-sources.json?v=20261204-7').catch(error => {
+  catalogRequest ??= loadJson('assets/data/abiko-chat-sources.json?v=20261204-9').catch(error => {
     catalogRequest = undefined;
     throw error;
   });

@@ -16,20 +16,44 @@ export function detectQuestionLanguage(question, fallback = 'ja') {
   return fallback;
 }
 
-// Keep the voice consistent even on replies assembled from checked records.
+function plainNumaSentence(sentence, punctuation) {
+  if (!sentence.trim()) return sentence + punctuation;
+  let base = sentence.trimEnd().replace(/ヌマ(?:よ|ね|か)?$/u, '');
+  if (/[？?]/u.test(punctuation)) base = base.replace(/(?:です|ます)か$/u, ending => ending.slice(0, -1));
+
+  const endings = [
+    [/(て|で)ください$/u, '$1'],
+    [/ではありません(?:でした)?$/u, ending => ending.endsWith('でした') ? 'ではなかった' : 'ではない'],
+    [/できません(?:でした)?$/u, ending => ending.endsWith('でした') ? 'できなかった' : 'できない'],
+    [/ありません(?:でした)?$/u, ending => ending.endsWith('でした') ? 'なかった' : 'ない'],
+    [/(て|で)いません(?:でした)?$/u, (ending, stem) => stem + (ending.endsWith('でした') ? 'いなかった' : 'いない')],
+    [/(て|で)います$/u, '$1いる'],
+    [/(て|で)いました$/u, '$1いた'],
+    [/です$/u, 'だ'],
+    [/でした$/u, 'だった'],
+    [/(貸|出|話|渡|戻|直|示)します$/u, '$1す'],
+    [/します$/u, 'する'],
+    [/(あ|な|取|受け取|使い切|始ま|終わ|決ま|かか)ります$/u, '$1る'],
+    [/([待持])ちます$/u, '$1つ'],
+    [/([行聞])きます$/u, '$1く'],
+    [/(見|借り|起き|でき)ます$/u, '$1る'],
+    [/([えけげせぜてでねへべめれ])ます$/u, '$1る'],
+  ];
+  const ending = endings.find(([pattern]) => pattern.test(base));
+  if (ending) base = base.replace(...ending);
+  return `${base}ヌマ${punctuation}`;
+}
+
+// Leave the wording inside quoted titles, quotations and parenthetical notes intact.
 export function withNumaEnding(text) {
   const trimmed = text.trimEnd();
-  const punctuation = trimmed.match(/[。！？!?]+$/u)?.[0] ?? '。';
-  const sentence = trimmed.replace(/[。！？!?]+$/u, '');
-  if (!sentence || /ヌマ(?:よ|ね|か)?$/u.test(sentence)) return trimmed;
-
-  const question = sentence.endsWith('か') && /[？?]/u.test(punctuation);
-  const base = (question ? sentence.slice(0, -1) : sentence)
-    .replace(/してください$/u, 'して')
-    .replace(/できます$/u, 'できる')
-    .replace(/あります$/u, 'ある')
-    .replace(/しています$/u, 'している')
-    .replace(/します$/u, 'する')
-    .replace(/です$/u, 'だ');
-  return `${base}ヌマ${question ? 'か' : ''}${punctuation}`;
+  let result = '';
+  let start = 0;
+  const boundaries = /「[^」]*」|『[^』]*』|（[^）]*）|\([^)]*\)|([。！？!?]+)/gu;
+  for (const match of trimmed.matchAll(boundaries)) {
+    if (!match[1]) continue;
+    result += plainNumaSentence(trimmed.slice(start, match.index), match[1]);
+    start = match.index + match[0].length;
+  }
+  return start < trimmed.length ? result + plainNumaSentence(trimmed.slice(start), '。') : result;
 }

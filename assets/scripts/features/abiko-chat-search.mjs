@@ -20,6 +20,7 @@ const councilFollowUp = /答弁|どう答え|何と答え|(?:市|市長|教育�
 const normalize = value => value.normalize('NFKC').toLowerCase()
   .replace(/子供|こども/gu, '子ども').replace(/ゴミ/gu, 'ごみ').replace(/\s+/g, ' ').trim();
 const latin = /^[a-z0-9 ]+$/;
+const broadTerms = new Set(['人口', '世帯', '統計', '子ども', '子育て', '保育', '高齢者', '外国人', '学校', '病院', '公園', '観光', '証明書', 'statistics', 'population', 'households', 'school', 'children', 'park', 'tourism', '户数', '统计数据', 'जनसङ्ख्या', 'जनसंख्या']);
 const compact = value => normalize(value).replace(/[\s\p{P}]/gu, '');
 const councilTerms = /市議|議会|議員|議案|発言|採決|一般質問|定例会|請願|陳情|審議|council|assembly|议会|议员|议案|नगर\s*सभा/iu;
 const words = value => ' ' + value.replace(/[^a-z\d]+/g, ' ').trim() + ' ';
@@ -77,7 +78,7 @@ function councilMatches(council, query, queryWords, previousTopic) {
   return scored.length ? { topic: 'council', sources: scored.slice(0, 4).map(item => item.record) } : {};
 }
 
-export function findSources(catalog, question, previousTopic, council) {
+export function findSources(catalog, question, previousTopic, council, routedIds = []) {
   const query = normalize(question);
   if (!abiko.test(query) && elsewhere.test(query)) return { status: 'out_of_scope', sources: [] };
 
@@ -103,15 +104,18 @@ export function findSources(catalog, question, previousTopic, council) {
   const continued = query.length <= 90 && followUp.test(query)
     ? catalog.topics.find(topic => topic.id === previousTopic)
     : null;
-  if (!primary && !continued) {
+  const routed = routedIds.map(id => catalog.topics.find(topic => topic.id === id)).filter(Boolean);
+  if (!routed.length && !primary && !continued) {
     if (relevantCouncil.sources) {
       return { status: 'sources', topic: 'council', sources: relevantCouncil.sources.filter(isTrustedSource) };
     }
     return { status: 'clarify', sources: [] };
   }
 
-  const selected = continued && primary?.score === 1 ? continued : (primary?.topic ?? continued);
-  const secondary = primary && matches.find(match => match !== primary && match.score >= Math.max(5, primary.score * 0.7));
+  const selected = routed[0] ?? (continued && primary?.score === 1 ? continued : (primary?.topic ?? continued));
+  const secondary = routed.length
+    ? routed[1]
+    : matches.find(match => match !== primary && match.score >= Math.max(5, primary.score * 0.7))?.topic;
   const terms = primary?.topic === selected ? primary.terms : [];
   const rank = source => {
     const title = normalize(source.title);
@@ -120,11 +124,17 @@ export function findSources(catalog, question, previousTopic, council) {
   };
   const local = selected.sources.filter(source => source.publisher === 'city').sort((a, b) => rank(b) - rank(a));
   const extras = selected.sources.filter(source => source.publisher !== 'city');
-  const related = secondary?.topic.sources.find(source => source.publisher === 'city');
-  const sources = [...(relevantCouncil.sources ?? []), ...local.slice(0, 4), ...extras.slice(0, 3), ...(related ? [related] : [])];
+  const related = secondary?.sources.filter(source => source.publisher === 'city') ?? [];
+  const secondarySources = routed.length ? [...related.slice(0, 2), ...extras.slice(0, 3)] : [...extras.slice(0, 3), ...related.slice(0, 1)];
+  const sources = [...(relevantCouncil.sources ?? []), ...local.slice(0, 4), ...secondarySources];
+  const weakMatch = primary && (
+    primary.terms.every(term => broadTerms.has(term)) ||
+    (primary.score <= 4 && matches[1]?.score >= primary.score - 1)
+  );
   return {
     status: 'sources',
-    topic: relevantCouncil.topic ?? selected.id,
+    topic: routed.length ? selected.id : relevantCouncil.topic ?? selected.id,
+    needsRouting: Boolean(!routed.length && !relevantCouncil.sources && !continued && weakMatch),
     sources: sources.filter(isTrustedSource).slice(0, 8),
   };
 }

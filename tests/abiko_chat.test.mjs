@@ -68,8 +68,11 @@ test('question language and Japanese reply voice work independently of display p
 
   assert.equal(withNumaEnding('市の窓口の利用も可能です。'), '市の窓口の利用も可能だヌマ。');
   assert.equal(withNumaEnding('公式資料を確認してください。'), '公式資料を確認してヌマ。');
-  assert.equal(withNumaEnding('どの手続きですか？'), 'どの手続きだヌマか？');
-  assert.equal(withNumaEnding('利用も可能だヌマよ。'), '利用も可能だヌマよ。');
+  assert.equal(withNumaEnding('どの手続きですか？'), 'どの手続きだヌマ？');
+  assert.equal(withNumaEnding('利用も可能だヌマよ。'), '利用も可能だヌマ。');
+  assert.equal(withNumaEnding('子育てを支援する制度ですヌマ。申請できますヌマ。'),
+    '子育てを支援する制度だヌマ。申請できるヌマ。');
+  assert.equal(withNumaEnding('「受付できます。」という案内ですヌマ。'), '「受付できます。」という案内だヌマ。');
 });
 
 test('Numapyon backstory and dated city-wide facts bypass live fetching and inference', async context => {
@@ -101,11 +104,11 @@ test('Numapyon backstory and dated city-wide facts bypass live fetching and infe
     assert.deepEqual(result.paragraphs[0].sourceIds, [checkedPopulation.id]);
     const count = new Intl.NumberFormat(replyLanguage).format(checkedPopulation.residentRegister.population);
     assert.ok(result.paragraphs[0].text.includes(count), result.paragraphs[0].text);
-    if (replyLanguage === 'ja') assert.ok(result.paragraphs[0].text.startsWith(`我孫子市の人口のことヌマね？ ${asOf}現在`));
+    if (replyLanguage === 'ja') assert.ok(result.paragraphs[0].text.startsWith(`我孫子市の人口は、${asOf}現在`));
   }
   const simple = await worker.fetch(post('人口は？', 'ja', { simpleJapanese: true }), env).then(response => response.json());
   assert.match(simple.paragraphs[0].text, /市に住む人の記録/u);
-  for (const question of ['ヌマぴょんって何？', 'おまえだれ？', 'ぬまぴょんって誰？', 'Who is Numapyon?', 'Who are you?', 'Numapyon是什么？', '你是谁？', 'नुमाप्योन भनेको के हो?']) {
+  for (const question of ['ヌマぴょんって何？', 'おまえだれ？', 'おまえは？', 'あなたはだれ？', 'ぬまぴょんって誰？', 'Who is Numapyon?', 'Who are you?', 'Numapyon是什么？', '你是谁？', 'नुमाप्योन भनेको के हो?']) {
     const result = await worker.fetch(post(question), env).then(response => response.json());
     assert.equal(result.topic, 'numapyon', question);
     assert.deepEqual(result.sources, []);
@@ -114,6 +117,16 @@ test('Numapyon backstory and dated city-wide facts bypass live fetching and infe
   const profile = await worker.fetch(post('ぬまぴょんとは？'), env).then(response => response.json());
   assert.match(profile.paragraphs[0].text, /手賀沼.*なまず.*平将門.*市の資料/u);
   assert.doesNotMatch(profile.paragraphs[0].text, /創作|設定/u);
+  for (const question of ['こどもの人口は？', '子供は何人？', '年少人口は？']) {
+    const result = await worker.fetch(post(question), env).then(response => response.json());
+    const evidence = catalog.topics.find(topic => topic.id === 'population').sources.find(source => source.ageCounts);
+    assert.equal(result.direct, true, question);
+    assert.equal(result.sources[0].url, evidence.url);
+    const text = result.paragraphs[0].text;
+    assert.match(text, /2026年12月1日分（2026年11月30日集計）/u);
+    assert.ok(text.includes(evidence.ageCounts.under15.toLocaleString('ja')), text);
+    if (question !== '年少人口は？') assert.ok(text.includes(evidence.ageCounts.under18.toLocaleString('ja')), text);
+  }
   const certificate = await worker.fetch(post('住民票はどこで取れる？'), env).then(response => response.json());
   assert.equal(certificate.topic, 'certificates');
   assert.deepEqual(certificate.paragraphs[0].sourceIds, ['certificate-issue', 'certificate-convenience']);
@@ -134,12 +147,43 @@ test('API permits configured origins and skips inference for outside scope and i
   assert.equal((await worker.fetch(post('我孫子のごみ'), { ALLOWED_ORIGINS: 'https://example.com' })).status, 403);
   const env = { ALLOWED_ORIGINS: origin, AI: { run: () => assert.fail('Inference should not run') } };
   assert.equal((await worker.fetch(post('What is the trash schedule in Tokyo?', 'en'), env).then(r => r.json())).status, 'out_of_scope');
-  const unclear = await worker.fetch(post('どうしたらいいかな'), env).then(r => r.json());
-  assert.deepEqual(unclear, { status: 'insufficient', needsDetail: true });
+  const unclear = await worker.fetch(post('どうしたらいいかな'), {
+    ...env, AI: { run: () => ({ response: { kind: 'clarify', topics: [] } }) },
+  }).then(r => r.json());
+  assert.deepEqual(unclear, { status: 'insufficient', needsDetail: true, sources: [] });
   assert.equal((await worker.fetch(post('市議会について', 'fr'), env)).status, 400);
   assert.equal((await worker.fetch(post('x'.repeat(501)), env)).status, 400);
   assert.equal((await worker.fetch(post('我孫子のごみ', 'ja', { padding: 'x'.repeat(4096) }), env)).status, 400);
   assert.equal((await worker.fetch(post('我孫子のごみ'), { ...env, CHAT_RATE_LIMIT: { limit: () => ({ success: false }) } })).status, 429);
+});
+
+test('unmatched and broad wording uses AI to select only relevant catalog evidence', async context => {
+  context.mock.method(globalThis, 'fetch', async () => new Response('', { status: 503 }));
+  for (const [question, topic, source] of [
+    ['近所で本をタダで借りたい', 'library', 'library-guide'],
+    ['世帯ごとで、古いマットレスを手放すところは？', 'bulky-waste', 'waste-bulky'],
+    ['小さい子がいるけど診察代が出ると助かる', 'child-allowance', 'child-medical-aid'],
+  ]) {
+    const run = context.mock.fn(async (_model, payload) => {
+      const input = JSON.parse(payload.messages[1].content);
+      assert.equal(input.question, question);
+      if (input.directory) {
+        assert.ok(input.directory.some(entry => entry.id === topic));
+        return { response: { kind: 'sources', topics: [topic, 'unlisted-source'] } };
+      }
+      assert.ok(input.sources.some(entry => entry.id === source), JSON.stringify(input.sources));
+      assert.ok(!input.sources.some(entry => entry.id === 'population-2026'));
+      return { response: { status: 'answer', paragraphs: [{ text: '市が案内する制度ですヌマ。', sourceIds: [source] }] } };
+    });
+    const response = await worker.fetch(post(question), { ALLOWED_ORIGINS: origin, AI: { run } });
+    const result = await response.json();
+    assert.equal(result.status, 'answer', question);
+    assert.equal(result.topic, topic);
+    assert.equal(result.paragraphs[0].text, '市が案内する制度だヌマ。');
+    assert.deepEqual(result.sources.map(entry => entry.id), [source]);
+    assert.equal(run.mock.callCount(), 2);
+    assert.match(response.headers.get('Server-Timing'), /routing;dur=\d+/u);
+  }
 });
 
 test('everyday questions retrieve the right local and national evidence', () => {
@@ -212,6 +256,14 @@ test('Worker sends local sources, validates returned citations and handles tempo
   assert.equal((await worker.fetch(post('市議会の傍聴'), env).then(r => r.json())).status, 'insufficient');
   env.AI.run = async () => ({ response: { status: 'answer', paragraphs: [null] } });
   assert.equal((await worker.fetch(post('市議会の傍聴'), env).then(r => r.json())).status, 'insufficient');
+  env.AI.run = async () => ({ response: { status: 'answer', paragraphs: [
+    { text: '図書は10冊まで2週間借りられるヌマ。', sourceIds: ['library-guide'] },
+    { text: '一度に借りられるのは2冊だヌマ。', sourceIds: ['library-guide'] },
+  ] } });
+  const loans = await worker.fetch(post('図書館の利用方法は？'), env).then(r => r.json());
+  assert.equal(loans.status, 'answer');
+  assert.equal(loans.paragraphs.length, 1);
+  assert.match(loans.paragraphs[0].text, /10冊まで2週間/u);
   env.AI.run = async () => ({ response: { status: 'answer', paragraphs: [
     { text: '児童手当は市が手続きを案内しています。', sourceIds: ['allowance-city'] },
     { text: '出典が確認できない文章。', sourceIds: ['invented'] },

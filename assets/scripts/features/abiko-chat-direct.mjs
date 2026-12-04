@@ -1,8 +1,11 @@
-import { isTrustedSource } from './abiko-chat-search.mjs?v=20261204-3';
+import { isTrustedSource } from './abiko-chat-search.mjs?v=20261204-9';
 
 const numapyon = /[ぬヌ][まマ][ぴピ][ょョ][んン](?: *ai)?|\bnumapyon(?: ai)?\b|नुमाप्योन(?: ai)?/iu;
 const identity = /^(?:(?:って|は|とは)?(?:何者|何|なに|誰|だれ)(?:なの|ですか)?|とは|の(?:自己紹介|プロフィール|設定|由来)(?:を?教えて(?:ください)?)?|と平?将門の関係(?:は)?|(?:what|who)(?: is|'s)|是谁|是什么|是誰|是什麼|(?:भनेको )?के हो|को हो|को परिचय)?$/u;
 const asksWhoYouAre = /^(?:(?:おまえ|お前|きみ|君|あなた|あんた)(?:は|って)?[、, ]*(?:誰|だれ|何者|どなた)(?:だ|なの|ですか)?|自己紹介(?:して(?:ください)?)?|(?:who|what) are you|你是[谁誰]|你是什[么麼]|तिमी को हौ|तपाईं को हुनुहुन्छ)$/u;
+const addressesYou = /^(?:おまえ|お前|あなた|あんた|きみ|君)は$/u;
+const childCount = /^(?:(?:千葉県)?我孫子市?の?|市内の)?(?:子ども|こども|子供)(?:たち)?(?:の人口(?:は|って|を教えて)?|は(?:何人|何人いる|どのくらい|どれくらい|何人住んでる)|(?:が)?何人いる)(?:の|ですか)?$/u;
+const ageBand = /^(?:(?:我孫子市?|市内)の)?(?:(年少人口|0[〜～~-]14歳|15歳未満|14歳以下)|(0[〜～~-]17歳|18歳未満|17歳以下))(?:の)?(?:人口|人数)?(?:は|を教えて|は何人(?:ですか)?)?$/u;
 const populationQuestions = [
   /^(?:(?:千葉県)?我孫子市?の?|市の)?(?:(?:いま|今|現在|最新)の?)?(?:総)?人口(?:は|って|を)?(?:(?:何人|ど(?:れ|の)くらい)(?:ですか)?|教えて(?:ください)?|知りたい)?$/u,
   /^(?:what(?:'s| is) (?:the )?)?(?:abiko(?: city)?(?:'s)? )?(?:(?:current|latest) )?population(?: (?:of|in) abiko(?: city)?)?(?: now)?$/u,
@@ -25,8 +28,11 @@ const populationReadings = [{ word: '人口', reading: 'じんこう' }, { word:
 export function directAnswerTopic(question) {
   const text = question.normalize('NFKC').toLowerCase().trim().replace(/^[「『]+|[？?！!。．.」』]+$/gu, '').replace(/\s+/gu, ' ').trim();
   const name = text.match(numapyon);
-  if (asksWhoYouAre.test(text) || (name && identity.test(text.replace(numapyon, '').trim()))) return 'numapyon';
+  if (addressesYou.test(text) || asksWhoYouAre.test(text) || (name && identity.test(text.replace(numapyon, '').trim()))) return 'numapyon';
   const query = name?.index === 0 ? text.slice(name[0].length).replace(/^[\s、,:]+/u, '') : text;
+  if (childCount.test(query)) return 'child-population';
+  const band = query.match(ageBand);
+  if (band) return band[1] ? 'under-15-population' : 'under-18-population';
   if (populationQuestions.some(pattern => pattern.test(query)) || /^(?:我孫子市(?:には|に))?何人(?:が)?住んで(?:る|いる)(?:の|んですか)?$/u.test(query)) return 'population';
   if (certificateQuestion.test(query)) return 'certificates';
 }
@@ -44,6 +50,24 @@ export function directAnswer(topic, language, catalog, simpleJapanese = false) {
   if (topic === 'numapyon') {
     return answer(topic, simpleJapanese && language === 'ja' ? simpleProfile : profiles[language], [], language === 'ja' ? profileReadings : undefined);
   }
+  if (['child-population', 'under-15-population', 'under-18-population'].includes(topic) && language === 'ja') {
+    const source = catalog?.topics.find(entry => entry.id === 'population')?.sources.find(entry => entry.ageCounts);
+    if (!isTrustedSource(source)) return;
+    const { edition, asOf, under15, under18 } = source.ageCounts;
+    const dates = [edition, asOf].map(value => new Date(value + 'T00:00:00Z'));
+    if (dates.some(day => Number.isNaN(day.getTime())) ||
+        !Number.isSafeInteger(under15) || !Number.isSafeInteger(under18) || under15 <= 0 || under18 < under15) return;
+    const [published, counted] = dates.map(day =>
+      new Intl.DateTimeFormat('ja', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(day));
+    const younger = `0〜14歳は${under15.toLocaleString('ja')}人だヌマ。`;
+    const children = `18歳未満（0〜17歳）は${under18.toLocaleString('ja')}人だヌマ。`;
+    const text = `我孫子市の${published}分（${counted}集計）では、${topic === 'under-15-population' ? younger : children}`;
+    const comparison = topic === 'child-population' ? `統計でいう年少人口の${younger}` : '';
+    const { id, title, url, publisher, checkedOn } = source;
+    return answer('population', text + comparison, [{ id, title, url, publisher, checkedOn }], [
+      ...populationReadings, { word: '年少人口', reading: 'ねんしょうじんこう' }, { word: '集計', reading: 'しゅうけい' },
+    ]);
+  }
 
   const sources = catalog?.topics.find(entry => entry.id === topic)?.sources ?? [];
   if (topic === 'population') {
@@ -56,8 +80,8 @@ export function directAnswer(topic, language, catalog, simpleJapanese = false) {
     const count = new Intl.NumberFormat(language).format(population);
     const phrasing = {
       ja: simpleJapanese
-        ? `我孫子市の人口のことヌマね？ ${date}に、住民基本台帳（市に住む人の記録）にのっていた人は${count}人だヌマ。`
-        : `我孫子市の人口のことヌマね？ ${date}現在、住民基本台帳の人口は${count}人だヌマ。`,
+        ? `我孫子市の人口は、${date}の住民基本台帳（市に住む人の記録）で${count}人だヌマ。`
+        : `我孫子市の人口は、${date}現在の住民基本台帳で${count}人だヌマ。`,
       en: `Abiko City had ${count} registered residents as of ${date}, according to its Basic Resident Register.`,
       'zh-CN': `截至${date}，我孙子市的住民基本台账登记人口为${count}人。`,
       ne: `${date} मा अबिको नगरको आधारभूत निवासी दर्तामा ${count} जना बासिन्दा दर्ता थिए।`,

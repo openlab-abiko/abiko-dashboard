@@ -199,7 +199,9 @@ def check_api_view(browser, base, html, reports):
     day = date.fromisoformat(snapshot["asOf"])
     reference_date = f"{day.year}年{day.month}月{day.day}日"
     for text, reply in [
-        ("人口は？", re.compile(rf"我孫子市の人口のことヌマね.*{reference_date}.*{snapshot['population']:,}人")),
+        ("人口は？", re.compile(rf"我孫子市の人口は.*{reference_date}.*{snapshot['population']:,}人")),
+        ("こどもの人口は？", re.compile(r"18歳未満.*15,889人.*年少人口.*12,622人")),
+        ("おまえは？", re.compile(r"手賀沼.*なまず.*平将門")),
         ("おまえだれ？", re.compile(r"手賀沼.*なまず.*平将門.*市の資料から探す")),
         ("ぬまぴょんって誰？", re.compile(r"手賀沼.*なまず.*平将門.*市の資料から探す")),
         ("住民票はどこで取れる？", re.compile(r"市民課や行政サービスセンター.*コンビニ")),
